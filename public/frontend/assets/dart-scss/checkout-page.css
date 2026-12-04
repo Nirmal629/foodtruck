@@ -1,0 +1,605 @@
+/* ==========================================================================
+   CHECKOUT & ADDRESS PAGE — FOOD TRUCK THEME DESIGN & FULL RESPONSIVENESS
+   Pairs with cart-page.css without modifying routes, forms, or JS behavior.
+   ========================================================================== */
+
+/* Stepper Completed Step Link (Step 1: Shopping Cart) */
+.furniture_cart_wrap a.cart_stepper_item:hover {
+  color: var(--primary, #ec6100) !important;
+}
+
+.furniture_cart_wrap a.cart_stepper_item:hover .step_num {
+  background-color: #ffe8cc !important;
+  color: #c2410c !important;
+}
+
+/* ==========================================================================
+   SHIPPING & BILLING ADDRESS BLOCKS (RIGHT SIDEBAR)
+   ========================================================================== */
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks {
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  margin-bottom: 14px !important;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks.border-bottom {
+  border-bottom: 1px solid rgba(236, 97, 0, 0.16) !important;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks h3 {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  margin: 0 0 10px 0 !important;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(236, 97, 0, 0.18);
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks h3 strong {
+  font-weight: 800 !important;
+  color: #23140d !important;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks h4 {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #23140d !important;
+  margin: 0 0 4px 0 !important;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks p {
+  font-size: 13.5px !important;
+  line-height: 1.58 !important;
+  color: #5b4031 !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks .change-address-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin-top: 12px !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  background: #fff1df !important;
+  border: 1px solid rgba(236, 97, 0, 0.28) !important;
+  color: #c2410c !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: all 0.22s ease !important;
+}
+
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks .change-address-btn:hover {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.35);
+}
+
+/* ==========================================================================
+   COUPON CODE FORM & LINK
+   ========================================================================== */
+.furniture_cart_wrap #coupon-form .input-group {
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.furniture_cart_wrap #coupon-form #coupon_code {
+  height: 42px !important;
+  border-radius: 9999px 0 0 9999px !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  border-right: none !important;
+  background-color: #fffaf4 !important;
+  color: #23140d !important;
+  padding: 0 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.furniture_cart_wrap #coupon-form #coupon_code:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: none !important;
+}
+
+.furniture_cart_wrap #coupon-form button[type="submit"] {
+  height: 42px !important;
+  padding: 0 20px !important;
+  border-radius: 0 9999px 9999px 0 !important;
+  border: none !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.35) !important;
+  transition: filter 0.2s ease !important;
+}
+
+.furniture_cart_wrap #coupon-form button[type="submit"]:hover {
+  filter: brightness(1.06);
+}
+
+.furniture_cart_wrap .search-coupon a {
+  color: var(--primary, #ec6100) !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  transition: color 0.2s ease !important;
+}
+
+.furniture_cart_wrap .search-coupon a:hover {
+  color: var(--accent, #cc2823) !important;
+  text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   PAYMENT METHOD SELECTOR
+   ========================================================================== */
+.furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks.paymentMmethod {
+  margin-top: 16px !important;
+  margin-bottom: 14px !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod h2 {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  margin-bottom: 3px !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod h4 {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #8c6d5c !important;
+  margin-bottom: 12px !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 10px !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.18) !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.22s ease !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group:last-child {
+  margin-bottom: 0 !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group:hover {
+  border-color: rgba(249, 150, 3, 0.7) !important;
+  background-color: #fffcf7 !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group:has(input[type="radio"]:checked) {
+  border-color: var(--primary, #ec6100) !important;
+  background-color: #fff6ea !important;
+  box-shadow: 0 6px 16px -6px rgba(236, 97, 0, 0.28) !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group .form-check {
+  padding: 0 0 0 26px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 24px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .form-check-input {
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 0 !important;
+  border-color: rgba(236, 97, 0, 0.45) !important;
+  cursor: pointer !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .form-check-input:checked {
+  background-color: var(--primary, #ec6100) !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.16) !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .form-check-label {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #23140d !important;
+  cursor: pointer !important;
+  line-height: 1.3 !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group .icon {
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group .icon img {
+  height: 36px !important;
+  max-height: 36px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+/* ==========================================================================
+   PAY NOW BUTTON — MATCHES SITE-WIDE PILL GRADIENT CTA DESIGN
+   ========================================================================== */
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn {
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 28px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.45) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn::before {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn::after {
+  content: 'arrow_forward' !important;
+  font-family: 'Material Symbols Outlined' !important;
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  transform: none !important;
+  font-size: 19px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+  transition: transform 0.25s ease !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:disabled::after {
+  display: none !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:not(:disabled):not(.disabled):hover,
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:not(:disabled):not(.disabled):focus-visible {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.48) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:not(:disabled):not(.disabled):hover::after {
+  transform: translateX(4px) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:not(:disabled):not(.disabled):active {
+  transform: scale(0.98) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:disabled,
+.furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn.disabled {
+  background: #e5ddd5 !important;
+  color: #9e8271 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.85 !important;
+}
+
+/* ==========================================================================
+   ADDRESS & COUPON MODALS (THEME-STYLED & RESPONSIVE)
+   ========================================================================== */
+#AddressModal .modal-content,
+#AddNewAddressModal .modal-content,
+#couponModal .modal-content {
+  border-radius: 22px !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  background: #ffffff !important;
+  box-shadow: 0 28px 60px -16px rgba(35, 20, 13, 0.28) !important;
+  position: relative;
+}
+
+#AddressModal .modal-content::before,
+#AddNewAddressModal .modal-content::before,
+#couponModal .modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+#AddressModal .modal-header,
+#AddNewAddressModal .modal-header,
+#couponModal .modal-header {
+  background: #fffcf8 !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+#AddressModal .modal-title,
+#AddNewAddressModal .modal-title,
+#couponModal .modal-title {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+#AddressModal .modal_subtitle,
+#AddNewAddressModal .modal_subtitle {
+  color: #6b4e3d !important;
+}
+
+#AddressModal .modal_header_icon,
+#AddNewAddressModal .modal_header_icon {
+  background: #fff1df !important;
+  border: 1px solid rgba(236, 97, 0, 0.22) !important;
+  color: var(--primary, #ec6100) !important;
+}
+
+#AddressModal .modal_header_icon .material-symbols-outlined,
+#AddNewAddressModal .modal_header_icon .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+}
+
+#AddressModal .btn-close,
+#AddNewAddressModal .btn-close,
+#couponModal .btn-close {
+  background-color: #fff2e2 !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+}
+
+#AddressModal .btn-close:hover,
+#AddNewAddressModal .btn-close:hover,
+#couponModal .btn-close:hover {
+  background-color: #ffe3c2 !important;
+}
+
+/* Add New Address Dashed Card */
+#AddressModal .add-new-address-btn,
+#AddressModal .modern_add_new_address_card {
+  background-color: #fff9f2 !important;
+  border: 2px dashed var(--primary, #ec6100) !important;
+  color: #c2410c !important;
+  border-radius: 14px !important;
+}
+
+#AddressModal .add-new-address-btn:hover,
+#AddressModal .modern_add_new_address_card:hover {
+  background-color: #fff1df !important;
+  color: var(--accent, #cc2823) !important;
+  border-color: var(--accent, #cc2823) !important;
+}
+
+#AddressModal .add-new-address-btn .material-symbols-outlined,
+#AddressModal .modern_add_new_address_card .icon {
+  color: var(--primary, #ec6100) !important;
+}
+
+/* Saved Address Cards */
+#AddressModal .modern_address_card {
+  border: 1.5px solid rgba(236, 97, 0, 0.16) !important;
+  background-color: #ffffff !important;
+  border-radius: 14px !important;
+}
+
+#AddressModal .modern_address_card:hover {
+  border-color: rgba(249, 150, 3, 0.7) !important;
+  background-color: #fffcf7 !important;
+}
+
+#AddressModal .modern_address_card:has(input[type="radio"]:checked) {
+  border-color: var(--primary, #ec6100) !important;
+  background-color: #fff8ee !important;
+  box-shadow: 0 8px 20px -8px rgba(236, 97, 0, 0.28) !important;
+}
+
+#AddressModal .modern_address_card .modern_addr_radio {
+  accent-color: var(--primary, #ec6100) !important;
+}
+
+#AddressModal .modern_address_card .addr_name {
+  color: #23140d !important;
+}
+
+#AddressModal .modern_address_card .addr_details,
+#AddressModal .modern_address_card .addr_phone {
+  color: #5b4031 !important;
+}
+
+#AddressModal .modern_address_card .default_badge {
+  background: #fff1df !important;
+  color: #c2410c !important;
+  border: 1px solid rgba(236, 97, 0, 0.24) !important;
+  border-radius: 9999px !important;
+}
+
+/* Add Address Form Inputs */
+#AddNewAddressModal .form-element .form-label {
+  color: #3f271b !important;
+  font-weight: 600 !important;
+}
+
+#AddNewAddressModal .form-element .form-label em {
+  color: var(--accent, #cc2823) !important;
+}
+
+#AddNewAddressModal .form-element .form-field,
+#AddNewAddressModal .form-element .form-select {
+  background-color: #fffaf4 !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.2) !important;
+  border-radius: 12px !important;
+  color: #23140d !important;
+}
+
+#AddNewAddressModal .form-element .form-field:focus,
+#AddNewAddressModal .form-element .form-select:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+}
+
+#AddNewAddressModal .modern_default_check {
+  background-color: #fffaf4 !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.18) !important;
+  border-radius: 12px !important;
+}
+
+#AddNewAddressModal .modern_default_check .form-check-input:checked {
+  background-color: var(--primary, #ec6100) !important;
+  border-color: var(--primary, #ec6100) !important;
+}
+
+#AddNewAddressModal .modern_default_check .form-check-label {
+  color: #3f271b !important;
+}
+
+/* Modal Pill Gradient CTA Buttons (Save Details & Deliver to this Address) */
+#AddressModal .submit-address-btn,
+#AddNewAddressModal .modern_save_btn {
+  height: 48px !important;
+  padding: 0 26px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.42) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+#AddressModal .submit-address-btn::before,
+#AddNewAddressModal .modern_save_btn::before {
+  display: none !important;
+  content: none !important;
+}
+
+#AddressModal .submit-address-btn::after,
+#AddNewAddressModal .modern_save_btn::after {
+  content: 'arrow_forward' !important;
+  font-family: 'Material Symbols Outlined' !important;
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  transform: none !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+#AddressModal .submit-address-btn:hover,
+#AddNewAddressModal .modern_save_btn:hover {
+  color: #ffffff !important;
+  border-color: transparent !important;
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.46) !important;
+}
+
+#AddNewAddressModal .modern_cancel_btn {
+  height: 48px !important;
+  padding: 0 22px !important;
+  border-radius: 9999px !important;
+  background-color: #fff6ea !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  color: #5b4031 !important;
+  font-weight: 700 !important;
+}
+
+#AddNewAddressModal .modern_cancel_btn:hover {
+  background-color: #ffe8cc !important;
+  border-color: var(--primary, #ec6100) !important;
+  color: #23140d !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS (ALL SCREEN SIZES)
+   ========================================================================== */
+@media (max-width: 576px) {
+  .furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group {
+    padding: 10px 12px !important;
+  }
+
+  .furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group .icon img {
+    height: 30px !important;
+    max-height: 30px !important;
+  }
+
+  .furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn {
+    height: 50px !important;
+    font-size: 15px !important;
+  }
+
+  #AddressModal .modal-dialog,
+  #AddNewAddressModal .modal-dialog,
+  #couponModal .modal-dialog {
+    max-width: 96% !important;
+    margin: 0.75rem auto !important;
+  }
+
+  #AddressModal .modern_address_card {
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .furniture_cart_wrap #coupon-form #coupon_code {
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+
+  .furniture_cart_wrap #coupon-form button[type="submit"] {
+    padding: 0 15px !important;
+    font-size: 13px !important;
+  }
+
+  .furniture_cart_wrap .individual_blocks.paymentMmethod .form-check-label {
+    font-size: 13px !important;
+  }
+}

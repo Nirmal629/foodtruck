@@ -16,17 +16,27 @@
               @php
                 $settings = json_decode($login_page_banner['settings'] ?? '{}', true);
                 $imageName = $settings['image'] ?? '';
-                $altText = $settings['alt_text'] ?? 'Login';
+                $altText = $settings['alt_text'] ?? ($siteSettings['sitename'] ?? 'Ting Tong Thela');
 
-                // Check if image exists, else use default
-                $imagePath = !empty($imageName)
-                    ? asset(config('defaults.banner_image_path') . $imageName)
-                    : asset('public/frontend/assets/img/home/signup_popup_thumb.jpg');
+                $bannerRelPath = !empty($imageName) ? config('defaults.banner_image_path') . $imageName : null;
+                $bannerFsRel = $bannerRelPath ? preg_replace('/^public\//', '', $bannerRelPath) : null;
+
+                $imagePath = ($bannerFsRel && file_exists(public_path($bannerFsRel)))
+                    ? asset($bannerRelPath)
+                    : asset('public/uploads/banners/1796281269_6b1113b54f4f9.png');
               @endphp
 
               <figure class="mb-0">
                 <img src="{{ $imagePath }}" alt="{{ $altText }}" title="{{ $altText }}" class="imageFit" />
               </figure>
+              <div class="auth-visual-caption">
+                <span class="auth-visual-badge">
+                  <span class="material-symbols-outlined">local_fire_department</span>
+                  Fast Food On Wheels
+                </span>
+                <h3>{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}</h3>
+                <p>Sign in to order fresh street-food favorites and track every bite live.</p>
+              </div>
             </div>
             <div class="commonforms" id="login">
               <div class="righthead">

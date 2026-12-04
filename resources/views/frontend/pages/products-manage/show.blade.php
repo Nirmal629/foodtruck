@@ -2,6 +2,7 @@
 @push('styles')
 {{-- <!-- Lightbox2 CSS --> --}}
 <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+<link href="{{ asset('public/frontend/assets/dart-scss/product-details.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/product-details.css')) }}" rel="stylesheet">
 @endpush
 
 @php

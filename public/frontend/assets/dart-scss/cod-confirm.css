@@ -1,0 +1,238 @@
+/* ==========================================================================
+   COD CAPTCHA CONFIRMATION PAGE — FOOD TRUCK THEME DESIGN
+   Pure presentation styling; keeps all form IDs, routes, and JS intact.
+   ========================================================================== */
+
+.cod-confirm-page {
+  min-height: 68vh;
+  padding: 52px 16px 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff8f0;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(249, 150, 3, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(204, 40, 35, 0.08) 0%, transparent 42%),
+    linear-gradient(180deg, #fffaf4 0%, #fff3e4 55%, #fff8f0 100%);
+}
+
+.cod-confirm-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border: 1px solid rgba(236, 97, 0, 0.16);
+  border-radius: 22px;
+  padding: 36px 32px 32px;
+  box-shadow: 0 24px 54px -22px rgba(45, 22, 9, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.cod-confirm-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+}
+
+.cod-confirm-icon-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe6c4 100%);
+  border: 1px solid rgba(236, 97, 0, 0.22);
+  color: var(--primary, #ec6100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(236, 97, 0, 0.28);
+}
+
+.cod-confirm-icon-badge .material-symbols-outlined {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.cod-confirm-greeting {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  color: #23140d;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.cod-confirm-subtitle {
+  font-size: 13.5px;
+  color: #6b4e3d;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cod-confirm-title {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: #3f271b !important;
+  margin: 0 0 14px !important;
+}
+
+/* CAPTCHA Preview Box & Refresh Control */
+.cod-confirm-card .captcha-wrapper {
+  background: #fffaf4;
+  border: 1.5px solid #edd9c8;
+  border-radius: 14px;
+  padding: 7px 10px;
+  gap: 10px !important;
+  margin-bottom: 16px !important;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cod-confirm-card .captcha-image {
+  height: 44px;
+  width: auto;
+  max-width: 170px;
+  border-radius: 8px !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  background: #ffffff;
+  display: block;
+}
+
+.cod-confirm-card #refresh-captcha {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px !important;
+  border: none !important;
+  background: rgba(236, 97, 0, 0.12) !important;
+  color: var(--accent, #cc2823) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.25s ease;
+}
+
+.cod-confirm-card #refresh-captcha i {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.35s ease;
+}
+
+.cod-confirm-card #refresh-captcha:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+}
+
+.cod-confirm-card #refresh-captcha:hover:not(:disabled) i {
+  transform: rotate(180deg);
+}
+
+.cod-confirm-card #refresh-captcha.loading i {
+  animation: codRefreshSpin 0.7s linear infinite;
+}
+
+@keyframes codRefreshSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Input Field */
+.cod-confirm-card #captcha {
+  height: 50px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #edd9c8 !important;
+  background-color: #fffaf4 !important;
+  color: #23140d !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  padding: 0 16px !important;
+  box-shadow: none !important;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.cod-confirm-card #captcha::placeholder {
+  color: #9a7d6b;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+.cod-confirm-card #captcha:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+  outline: none !important;
+}
+
+/* Submit Pill CTA Button — Matches Site-Wide Theme Buttons */
+.cod-confirm-card #confirmBtn {
+  width: 100% !important;
+  height: 50px !important;
+  margin-top: 8px;
+  padding: 0 28px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.45) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease !important;
+}
+
+.cod-confirm-card #confirmBtn::before,
+.cod-confirm-card #confirmBtn::after {
+  display: none !important;
+  content: none !important;
+}
+
+.cod-confirm-card #confirmBtn:hover:not(:disabled) {
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.48) !important;
+}
+
+.cod-confirm-card #confirmBtn:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.cod-confirm-card #confirmBtn:disabled {
+  opacity: 0.72 !important;
+  cursor: not-allowed !important;
+}
+
+@media (max-width: 576px) {
+  .cod-confirm-page {
+    padding: 32px 14px 56px;
+  }
+
+  .cod-confirm-card {
+    padding: 28px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .cod-confirm-card .captcha-image {
+    height: 40px;
+    max-width: 150px;
+  }
+}

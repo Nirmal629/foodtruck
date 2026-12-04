@@ -14,7 +14,7 @@
       </ul>
     </div>
   </section>
-  <section class="furniture_myaccount_wrap pt-2 pb-5">
+  <section class="furniture_myaccount_wrap account-theme-section pt-2 pb-5">
     <div class="container">
       <div class="row mb-4">
         <div class="col-lg-12">
@@ -138,6 +138,7 @@
 @endsection
 
 @push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/account-profile.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/account-profile.css')) }}" rel="stylesheet">
   <style>
     .modern_profile_form .modern_phone_field_wrap {
       position: static !important;

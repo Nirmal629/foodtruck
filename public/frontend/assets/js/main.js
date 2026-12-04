@@ -299,27 +299,60 @@ function initOthers() {
       }
     });
 
-    var swiper2 = new Swiper(".swiper--product-thumbs", {
-      spaceBetween: 10,
-      slidesPerView: 4,
-      slidesPerGroup: 3,
-      freeMode: true,
-      scrollbar: {
-        el: ".swiper-scrollbar",
-        hide: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
-    var swiper = new Swiper(".swiper--product-detail", {
-      slidesPerView: 1,
-      watchSlidesProgress: true,
-      thumbs: {
-        swiper: swiper2,
-      },
-    });
+    var productThumbsEl = document.querySelector(".swiper--product-thumbs");
+    var productDetailEl = document.querySelector(".swiper--product-detail");
+
+    if (productDetailEl) {
+      var swiper2 = productThumbsEl
+        ? new Swiper(productThumbsEl, {
+            spaceBetween: 10,
+            slidesPerView: 5,
+            watchSlidesProgress: true,
+            centerInsufficientSlides: true,
+            slideToClickedSlide: true,
+            grabCursor: true,
+            breakpoints: {
+              0: {
+                slidesPerView: 4,
+                spaceBetween: 8,
+              },
+              576: {
+                slidesPerView: 5,
+                spaceBetween: 10,
+              },
+            },
+          })
+        : null;
+
+      var swiper = new Swiper(productDetailEl, {
+        slidesPerView: 1,
+        spaceBetween: 12,
+        speed: 420,
+        rewind: true,
+        grabCursor: true,
+        keyboard: {
+          enabled: true,
+          onlyInViewport: true,
+        },
+        navigation: {
+          nextEl: ".product-gallery-next",
+          prevEl: ".product-gallery-prev",
+        },
+        thumbs: swiper2
+          ? {
+              swiper: swiper2,
+              autoScrollOffset: 1,
+            }
+          : undefined,
+        on: {
+          slideChange: function () {
+            productDetailEl.querySelectorAll("video").forEach(function (vid) {
+              vid.pause();
+            });
+          },
+        },
+      });
+    }
 
     // Instantiate EasyZoom instances
     //var $easyzoom = $('.easyzoom').easyZoom();

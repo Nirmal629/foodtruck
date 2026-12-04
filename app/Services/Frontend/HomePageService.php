@@ -6,14 +6,18 @@ use App\Http\Resources\Api\Frontend\BasicBlogResource;
 use App\Http\Resources\Api\Frontend\BlogResource;
 use App\Http\Resources\Api\Frontend\LimitedDealResource;
 use App\Models\Blog;
+use App\Models\Currency;
 use App\Models\EmailSubscribe;
+use App\Models\HomeMenu;
 use App\Models\ProductCategory;
 use App\Models\ProductVariant;
 use App\Models\SearchQuery;
+use App\Models\SiteSetting;
 use App\Models\Store;
 use App\Services\Frontend\BannerService;
 use App\Traits\PaginatesResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Vinkla\Hashids\Facades\Hashids;
 
 class HomePageService
@@ -170,8 +174,21 @@ class HomePageService
             ->get();
     }
 
+    $homeMenus = HomeMenu::getActiveForHome();
+    $menuCurrency = Cache::remember('home_menu_currency_meta', now()->addHours(6), function () {
+      $currencyId = SiteSetting::where('key', 'currency_id')->value('value');
+      $currency = $currencyId ? Currency::find($currencyId) : null;
+
+      return [
+        'symbol'   => $currency?->symbol ?? '₹',
+        'position' => $currency?->position ?? 'left',
+      ];
+    });
+
     return [
       'title'                    => 'Home',
+      'homeMenus'               => $homeMenus,
+      'menuCurrency'            => $menuCurrency,
       'productCategories'       => $topFourProductCategoriesData,
       'mainSliders'             => $homePageBannerSlider->take(4),
       'homePageOfferBanners'    => $homePageOfferBanners,

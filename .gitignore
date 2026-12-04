@@ -11,6 +11,7 @@ old/error_log
 old/
 stubs
 .env
+.env.example
 .env.backup
 .env.production
 .phpactor.json

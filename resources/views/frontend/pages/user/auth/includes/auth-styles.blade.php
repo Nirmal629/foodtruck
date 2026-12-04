@@ -633,3 +633,6 @@
     }
   }
 </style>
+<link
+  href="{{ asset('public/frontend/assets/dart-scss/auth-theme.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/auth-theme.css')) }}"
+  rel="stylesheet">

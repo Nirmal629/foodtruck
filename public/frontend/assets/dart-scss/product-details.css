@@ -1,0 +1,971 @@
+/* ==========================================================================
+   PRODUCT DETAILS PAGE — FOOD TRUCK THEME DESIGN & UX
+   Scoped cleanly for product-details page without altering core behavior.
+   ========================================================================== */
+
+/* Warm Breadcrumb Bar on Product Details */
+body:has(.product-details-page-section) .breadcrumb-wrapper {
+  background: linear-gradient(180deg, #fff8ee 0%, #fff4e4 100%) !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.1) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+body:has(.product-details-page-section) .breadcrumbs {
+  color: #23140d !important;
+  font-size: 13.5px !important;
+  row-gap: 6px;
+}
+
+body:has(.product-details-page-section) .breadcrumbs li {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+body:has(.product-details-page-section) .breadcrumbs li a {
+  color: #7c5c49 !important;
+  font-weight: 500 !important;
+  transition: color 0.2s ease;
+}
+
+body:has(.product-details-page-section) .breadcrumbs li a:hover,
+body:has(.product-details-page-section) .breadcrumbs li a:focus {
+  color: var(--primary, #ec6100) !important;
+  text-decoration: none !important;
+}
+
+body:has(.product-details-page-section) .breadcrumbs li:not(:last-child)::after {
+  color: rgba(236, 97, 0, 0.55) !important;
+  font-weight: 600 !important;
+}
+
+/* Main Page Canvas */
+.product-details-page-section {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(249, 150, 3, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(204, 40, 35, 0.05) 0%, transparent 38%),
+    linear-gradient(180deg, #fffaf4 0%, #fff3e4 55%, #fff8f0 100%) !important;
+  padding: 36px 0 72px !important;
+}
+
+/* Balanced 2-Column Grid (Fixes 50%+50%+gap overflow) */
+.product-details-page-section .product-details-grid-wrapper {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr) !important;
+  gap: 32px !important;
+  align-items: start !important;
+}
+
+/* Sticky Gallery Positioned Cleanly Below Fixed Header */
+.product-details-page-section .product-details-gallery-col {
+  position: sticky !important;
+  top: 96px !important;
+  min-width: 0;
+}
+
+.product-details-page-section .product-details-info-col {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   LEFT GALLERY — SINGLE BOX SURROUNDING IMAGE, FULL IMAGE FIT, COMPACT HEIGHT
+   ========================================================================== */
+.product-details-page-section .modern_product_gallery_card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.product-details-page-section .modern_main_slider {
+  border-radius: 18px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  margin-bottom: 14px !important;
+  overflow: hidden !important;
+  position: relative;
+  box-shadow: 0 18px 40px -18px rgba(45, 22, 9, 0.14) !important;
+}
+
+.product-details-page-section .modern_main_slider .swiper-slide {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #ffffff !important;
+  border: none !important;
+  height: 350px !important;
+  max-height: 350px !important;
+}
+
+.product-details-page-section .modern_main_slider .easyzoom,
+.product-details-page-section .modern_main_slider .swiper-slide > div {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+}
+
+.product-details-page-section .modern_main_slider .easyzoom > a {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+}
+
+.product-details-page-section .modern_main_slider .swiper-slide img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 10px !important;
+  display: block !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-details-page-section .modern_main_slider .swiper-slide:hover img {
+  transform: scale(1.02);
+}
+
+.product-details-page-section .modern_main_slider .swiper-slide video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: #140b06;
+  display: block !important;
+}
+
+/* Thumbnails Strip — 5-Image Centered Slider with Clean Side Navigation Arrows */
+.product-details-page-section .modern-thumbs-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.product-details-page-section .modern-thumb-nav-btn {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  background: #ffffff !important;
+  color: #23140d !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 14px -4px rgba(45, 22, 9, 0.16) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.product-details-page-section .modern-thumb-nav-btn .material-symbols-outlined {
+  font-size: 21px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.product-details-page-section .modern-thumb-nav-btn:hover {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: scale(1.07);
+  box-shadow: 0 10px 20px -6px rgba(236, 97, 0, 0.42) !important;
+}
+
+.product-details-page-section .modern-thumb-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.product-details-page-section .modern-thumb-nav-btn.swiper-button-lock {
+  display: none !important;
+}
+
+.product-details-page-section .modern_thumbs_slider {
+  position: relative;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 8px 2px !important;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide {
+  width: calc((100% - 40px) / 5) !important;
+  height: 76px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 13px !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.14) !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  position: relative !important;
+  opacity: 0.72 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 14px -6px rgba(45, 22, 9, 0.14) !important;
+  transition: opacity 0.25s ease,
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide > div {
+  padding: 5px !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide:hover {
+  opacity: 1 !important;
+  border-color: rgba(249, 150, 3, 0.8) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(236, 97, 0, 0.25) !important;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide-thumb-active {
+  opacity: 1 !important;
+  background: #fff8ef !important;
+  border: 2px solid var(--primary, #ec6100) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.14), 0 10px 22px -8px rgba(236, 97, 0, 0.34) !important;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide-thumb-active::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide img,
+.product-details-page-section .modern_thumbs_slider .swiper-slide video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  border: none !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide video {
+  pointer-events: none;
+}
+
+.product-details-page-section .modern_thumbs_slider .swiper-slide:hover img {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   RIGHT PRODUCT INFO CARD
+   ========================================================================== */
+.product-details-page-section .modern_product_info_card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 22px !important;
+  padding: 34px !important;
+  box-shadow: 0 24px 50px -22px rgba(45, 22, 9, 0.14) !important;
+}
+
+.product-details-page-section .modern_product_info_card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+}
+
+/* Header Pills & Title */
+.product-details-page-section .modern-product-header-top {
+  gap: 10px !important;
+}
+
+.product-details-page-section .modern-category-pill {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%) !important;
+  color: #c2410c !important;
+  border: 1px solid rgba(236, 97, 0, 0.22) !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+}
+
+.product-details-page-section .modern-sku-pill {
+  background: #faf4ec !important;
+  color: #7c5c49 !important;
+  border: 1px solid rgba(124, 92, 73, 0.16) !important;
+  padding: 5px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.product-details-page-section .modern-product-title {
+  font-size: clamp(1.45rem, 2.3vw, 2rem) !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 10px !important;
+}
+
+.product-details-page-section .modern-product-desc {
+  color: #6b4e3d !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  margin-bottom: 18px !important;
+}
+
+/* Rating Pill & Wishlist Heart */
+.product-details-page-section .modern-rating-wishlist-row {
+  padding-bottom: 18px !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.product-details-page-section .modern-rating-box {
+  background: #fff8ed !important;
+  border: 1px solid rgba(249, 150, 3, 0.3) !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  gap: 8px !important;
+}
+
+.product-details-page-section .modern-rating-stars svg[fill="#f0b334"] {
+  fill: var(--primary-glow, #f99603) !important;
+}
+
+.product-details-page-section .modern-rating-val {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.product-details-page-section .modern-rating-count {
+  color: #7c5c49 !important;
+  font-weight: 600 !important;
+  transition: color 0.2s ease !important;
+}
+
+.product-details-page-section .modern-rating-count:hover {
+  color: var(--primary, #ec6100) !important;
+}
+
+.product-details-page-section .modern-wishlist-btn {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 9999px !important;
+  background: #fff9f2 !important;
+  border: 1px solid rgba(236, 97, 0, 0.22) !important;
+  color: #6b4e3d !important;
+  box-shadow: 0 4px 12px rgba(45, 22, 9, 0.06) !important;
+}
+
+.product-details-page-section .modern-wishlist-btn:hover {
+  background: #fff0e6 !important;
+  border-color: var(--primary, #ec6100) !important;
+  color: var(--accent, #cc2823) !important;
+  transform: translateY(-1px) scale(1.04) !important;
+}
+
+.product-details-page-section .modern-wishlist-btn.active {
+  background: #fff1f2 !important;
+  border-color: rgba(204, 40, 35, 0.35) !important;
+  color: var(--accent, #cc2823) !important;
+}
+
+/* ==========================================================================
+   APPETIZING PRICE CARD
+   ========================================================================== */
+.product-details-page-section .modern-price-card {
+  background: linear-gradient(135deg, #fffaf3 0%, #fff1df 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.2) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  margin-bottom: 22px !important;
+}
+
+.product-details-page-section .modern-price-row {
+  gap: 12px !important;
+}
+
+.product-details-page-section .modern-selling-price {
+  font-size: clamp(1.6rem, 2.2vw, 1.95rem) !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  letter-spacing: -0.02em !important;
+}
+
+.product-details-page-section .modern-original-price {
+  font-size: 16px !important;
+  color: #8c6d5c !important;
+  font-weight: 500 !important;
+}
+
+.product-details-page-section .modern-discount-badge {
+  background: rgba(204, 40, 35, 0.1) !important;
+  color: var(--accent, #cc2823) !important;
+  border: 1px solid rgba(204, 40, 35, 0.2) !important;
+  padding: 4px 11px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.product-details-page-section .modern-offer-badge {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  padding: 4px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 4px 10px -2px rgba(236, 97, 0, 0.35);
+}
+
+/* ==========================================================================
+   ATTRIBUTE / VARIANT SELECTOR CARDS & CHIPS
+   ========================================================================== */
+.product-details-page-section .modern-attribute-label {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #23140d !important;
+  margin-bottom: 10px !important;
+}
+
+.product-details-page-section .modern-attribute-label .fw-semibold.text-dark {
+  color: var(--primary, #ec6100) !important;
+  font-weight: 700 !important;
+}
+
+.product-details-page-section .modern-po-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.product-details-page-section .modern-swatch-card {
+  width: 66px !important;
+  padding: 5px !important;
+  border-radius: 14px !important;
+  border: 2px solid rgba(35, 20, 13, 0.12) !important;
+  background: #fffdfb !important;
+  transition: all 0.22s ease !important;
+}
+
+.product-details-page-section .modern-swatch-img-box {
+  height: 54px !important;
+  border-radius: 9px !important;
+  background: #fff7ed !important;
+}
+
+.product-details-page-section .modern-swatch-card:hover {
+  border-color: var(--primary-glow, #f99603) !important;
+  transform: translateY(-2px);
+}
+
+.product-details-page-section .po-items input[type="radio"]:checked + label .modern-swatch-card {
+  border-color: var(--primary, #ec6100) !important;
+  background: #fff6ea !important;
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.16) !important;
+}
+
+.product-details-page-section .modern-swatch-text {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #23140d !important;
+}
+
+.product-details-page-section .modern-chip-card {
+  min-width: 72px !important;
+  padding: 9px 16px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(35, 20, 13, 0.14) !important;
+  background: #fffdfb !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #4b3123 !important;
+  transition: all 0.22s ease !important;
+}
+
+.product-details-page-section .modern-chip-card:hover {
+  border-color: var(--primary-glow, #f99603) !important;
+  background: #fff7eb !important;
+  color: #23140d !important;
+  transform: translateY(-1px);
+}
+
+.product-details-page-section .po-items input[type="radio"]:checked + label .modern-chip-card {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 58%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px -4px rgba(236, 97, 0, 0.42) !important;
+}
+
+/* ==========================================================================
+   DELIVERY / PINCODE CHECK CARD
+   ========================================================================== */
+.product-details-page-section .modern-pincode-card {
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  margin-bottom: 22px !important;
+}
+
+.product-details-page-section .modern-pincode-title {
+  color: #23140d !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+}
+
+.product-details-page-section .modern-pincode-input-group {
+  display: grid !important;
+  grid-template-columns: 1.35fr 0.65fr !important;
+  gap: 10px !important;
+}
+
+.product-details-page-section .modern-pincode-input {
+  height: 48px !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid rgba(35, 20, 13, 0.14) !important;
+  background: #ffffff !important;
+  padding: 0 18px !important;
+  font-size: 14px !important;
+  color: #23140d !important;
+  transition: all 0.25s ease !important;
+}
+
+.product-details-page-section .modern-pincode-input::placeholder {
+  color: #9e8271 !important;
+}
+
+.product-details-page-section .modern-pincode-input:focus {
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+  outline: none !important;
+}
+
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn {
+  height: 48px !important;
+  width: 100% !important;
+  padding: 0 22px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  color: #ffffff !important;
+  border: 1.5px solid transparent !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.42) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease !important;
+}
+
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn::before,
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn::after,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn::before,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn::after {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn .material-symbols-outlined,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn .material-symbols-outlined {
+  font-size: 19px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn:hover,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn:hover,
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn:focus-visible,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn:focus-visible {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.48) !important;
+}
+
+.product-details-page-section .product-details-content-info .modern-pincode-card .modern-pincode-btn:active,
+.product-details-page-section .product-details-content-info .modern-pincode-card .pincode-apply-btn:active {
+  transform: scale(0.98) !important;
+}
+
+.product-details-page-section .modern-pincode-card .estimate_days {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  margin-top: 8px !important;
+}
+
+/* ==========================================================================
+   PRIMARY BUY / CART CTA PILL BUTTONS (THEME-MATCHED OVERRIDES)
+   ========================================================================== */
+.product-details-page-section .product-details-content-info #cart-btn-wrapper.modern-buy-actions-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  margin-bottom: 22px !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn {
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 24px !important;
+  border-radius: 9999px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  text-decoration: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              filter 0.25s ease,
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              color 0.25s ease !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn::before,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn::after,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn::before,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn::after,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn::before,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn::after {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn .material-symbols-outlined {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+/* Secondary Theme Pill: Add to Cart / View Cart */
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .add-to-cart-btn,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .view-cart-btn {
+  background-color: #fff6ea !important;
+  background-image: none !important;
+  color: #c2410c !important;
+  border: 2px solid var(--primary, #ec6100) !important;
+  box-shadow: 0 6px 16px -6px rgba(236, 97, 0, 0.22) !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn:not([disabled]):hover,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .add-to-cart-btn:not([disabled]):hover,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .view-cart-btn:not([disabled]):hover,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn:not([disabled]):focus-visible,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .add-to-cart-btn:not([disabled]):focus-visible,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .view-cart-btn:not([disabled]):focus-visible {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 24px -6px rgba(236, 97, 0, 0.42) !important;
+}
+
+/* Primary Theme Gradient Pill: Buy Now */
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .buy-now-btn {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  color: #ffffff !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.45) !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn:not([disabled]):hover,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .buy-now-btn:not([disabled]):hover,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn:not([disabled]):focus-visible,
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .buy-now-btn:not([disabled]):focus-visible {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.48) !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn:not([disabled]):active {
+  transform: scale(0.98) !important;
+}
+
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .btn[disabled],
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-add-to-cart-btn[disabled],
+.product-details-page-section .product-details-content-info #cart-btn-wrapper .modern-buy-now-btn[disabled] {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   TRUST BADGES, ACCORDIONS & CUSTOMER REVIEWS
+   ========================================================================== */
+.product-details-page-section .modern-trust-badges-row {
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 15px 14px !important;
+  margin-bottom: 24px !important;
+}
+
+.product-details-page-section .modern-trust-badge-item {
+  padding: 4px 6px !important;
+}
+
+.product-details-page-section .modern-trust-badge-item .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+  font-size: 23px !important;
+  background: #fff1df;
+  padding: 7px;
+  border-radius: 9999px;
+}
+
+.product-details-page-section .modern-trust-badge-item span.text {
+  color: #4b3123 !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+}
+
+/* Accordion */
+.product-details-page-section .modern-product-accordion {
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+.product-details-page-section .modern-product-accordion .accordion-item {
+  border-bottom: 1px solid rgba(236, 97, 0, 0.1) !important;
+}
+
+.product-details-page-section .modern-product-accordion .accordion-button {
+  background: #ffffff !important;
+  color: #23140d !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 16px 20px !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.product-details-page-section .modern-product-accordion .accordion-button .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+}
+
+.product-details-page-section .modern-product-accordion .accordion-button:not(.collapsed) {
+  background: linear-gradient(90deg, #fff8ed 0%, #fffaf4 100%) !important;
+  color: #c2410c !important;
+}
+
+.product-details-page-section .modern-product-accordion .accordion-body {
+  background: #ffffff !important;
+  color: #5b4031 !important;
+  font-size: 14.25px !important;
+  line-height: 1.72 !important;
+}
+
+/* Customer Reviews Block */
+.product-details-page-section .modern_product_reviews_block {
+  margin-top: 28px !important;
+  padding-top: 24px !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.14);
+}
+
+.product-details-page-section .modern_product_reviews_block .review-header {
+  border-bottom-color: rgba(236, 97, 0, 0.14) !important;
+}
+
+.product-details-page-section .modern_product_reviews_block h3 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.product-details-page-section .modern_product_reviews_block .review-header p.text-muted {
+  color: #7c5c49 !important;
+}
+
+.product-details-page-section .modern_product_reviews_block .open-review-modal.modern_edit_profile_btn {
+  border-radius: 9999px !important;
+  padding: 9px 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 58%, var(--accent, #cc2823) 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -4px rgba(236, 97, 0, 0.35) !important;
+  text-decoration: none !important;
+  transition: all 0.25s ease !important;
+}
+
+.product-details-page-section .modern_product_reviews_block .open-review-modal.modern_edit_profile_btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+.product-details-page-section .modern_product_reviews_block .review-items:not(:last-child) {
+  border-bottom-color: rgba(236, 97, 0, 0.12) !important;
+}
+
+.product-details-page-section .modern_product_reviews_block .loadmore {
+  padding-left: 0 !important;
+}
+
+.product-details-page-section .modern_product_reviews_block #loadMoreBtn {
+  border-radius: 9999px !important;
+  border: 1.5px solid var(--primary, #ec6100) !important;
+  color: #c2410c !important;
+  background: #fff8ed !important;
+  text-transform: none !important;
+  opacity: 1 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  padding: 9px 22px !important;
+  transition: all 0.25s ease !important;
+}
+
+.product-details-page-section .modern_product_reviews_block #loadMoreBtn:hover {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 58%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 991px) {
+  .product-details-page-section {
+    padding: 24px 0 54px !important;
+  }
+
+  .product-details-page-section .product-details-grid-wrapper {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+  }
+
+  .product-details-page-section .product-details-gallery-col {
+    position: static !important;
+  }
+
+  .product-details-page-section .modern_product_gallery_card {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .product-details-page-section .modern_product_info_card {
+    padding: 22px 20px !important;
+    border-radius: 18px !important;
+  }
+
+  .product-details-page-section .modern_main_slider .swiper-slide {
+    height: 310px !important;
+    max-height: 310px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .product-details-page-section .modern_product_info_card {
+    padding: 20px 16px !important;
+  }
+
+  .product-details-page-section .modern_main_slider .swiper-slide {
+    height: 260px !important;
+    max-height: 260px !important;
+  }
+
+  .product-details-page-section .modern-pincode-input-group {
+    grid-template-columns: 1fr !important;
+  }
+
+  .product-details-page-section .product-details-content-info #cart-btn-wrapper.modern-buy-actions-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .product-details-page-section .modern-trust-badges-row {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .product-details-page-section .modern-thumbs-row {
+    gap: 8px !important;
+  }
+
+  .product-details-page-section .modern-thumb-nav-btn {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .product-details-page-section .modern_thumbs_slider .swiper-slide {
+    width: calc((100% - 24px) / 4) !important;
+    height: 64px !important;
+  }
+}
