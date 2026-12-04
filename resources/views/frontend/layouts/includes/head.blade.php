@@ -59,6 +59,9 @@
 <link
   href="{{ asset('public/frontend/assets/dart-scss/style.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/style.css')) }}"
   rel="stylesheet">
+<link
+  href="{{ asset('public/frontend/assets/dart-scss/custom-footer.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/custom-footer.css')) }}"
+  rel="stylesheet">
 
 <link rel="stylesheet" href="{{ asset('/public/backend/assetss/intlTelInput/intlTelInput.min.css') }}">
 <style>

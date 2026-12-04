@@ -1,0 +1,862 @@
+/* ==========================================================================
+   ORDERS & ORDER DETAILS PAGES — FOOD TRUCK THEME DESIGN & EASY ACCESS UX
+   Scoped under .orders-page-section and #HelpModal without modifying logic.
+   ========================================================================== */
+
+/* Warm Breadcrumb Bar on Orders Pages */
+body:has(.orders-page-section) .breadcrumb-wrapper {
+  background: linear-gradient(180deg, #fff8ee 0%, #fff4e4 100%) !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.1) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+body:has(.orders-page-section) .breadcrumbs {
+  color: #23140d !important;
+  font-size: 13.5px !important;
+}
+
+body:has(.orders-page-section) .breadcrumbs li {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+body:has(.orders-page-section) .breadcrumbs li a {
+  color: #7c5c49 !important;
+  font-weight: 500 !important;
+  transition: color 0.2s ease;
+}
+
+body:has(.orders-page-section) .breadcrumbs li a:hover {
+  color: var(--primary, #ec6100) !important;
+  text-decoration: none !important;
+}
+
+/* Warm Page Canvas */
+.orders-page-section {
+  padding: 34px 0 72px !important;
+  background-color: #fff8f0 !important;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(249, 150, 3, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(204, 40, 35, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #fffaf4 0%, #fff3e4 55%, #fff8f0 100%) !important;
+  min-height: 68vh;
+  overflow-x: hidden;
+}
+
+/* Account Page Heading */
+.orders-page-section .account-page-header h1,
+.orders-page-section h1.font45 {
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem) !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  letter-spacing: -0.025em !important;
+  margin-bottom: 4px !important;
+}
+
+.orders-page-section .account-page-header p {
+  color: #6b4e3d !important;
+  font-size: 14.5px !important;
+}
+
+/* ==========================================================================
+   LEFT ACCOUNT SIDEBAR — THEME STYLED & MOBILE-FRIENDLY PILL NAV
+   ========================================================================== */
+.orders-page-section .my_account_wrap {
+  gap: 26px !important;
+  align-items: flex-start !important;
+}
+
+.orders-page-section .my_account_wrap .modern_profile_sidebar {
+  width: 300px !important;
+  min-width: 300px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 42px -20px rgba(45, 22, 9, 0.14) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: sticky;
+  top: 96px;
+}
+
+.orders-page-section .my_account_wrap .left_content_wrap .left_content_inside {
+  position: static !important;
+}
+
+.orders-page-section .modern_profile_usercard {
+  background: linear-gradient(135deg, #fffaf3 0%, #fff1df 100%) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.14) !important;
+  padding: 22px 20px !important;
+}
+
+.orders-page-section .user_avatar_figure {
+  border: 2.5px solid var(--primary, #ec6100) !important;
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.3) !important;
+}
+
+.orders-page-section .modern_profile_usercard h4 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.orders-page-section .modern_profile_usercard p {
+  color: #7c5c49 !important;
+}
+
+.orders-page-section .user-member-badge {
+  background: #fff0dd !important;
+  color: #c2410c !important;
+  border: 1px solid rgba(236, 97, 0, 0.25) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+}
+
+.orders-page-section .profile_nav_list {
+  list-style: none !important;
+  padding: 12px !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orders-page-section .profile_nav_list li {
+  border: none !important;
+  margin: 0 !important;
+}
+
+.orders-page-section .profile_nav_link {
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  color: #5b4031 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  gap: 10px;
+  transition: all 0.22s ease !important;
+}
+
+.orders-page-section .profile_nav_link .nav_icon {
+  margin-right: 0 !important;
+  color: #8c6d5c !important;
+  font-size: 20px !important;
+}
+
+.orders-page-section .profile_nav_link:hover {
+  background: #fff7eb !important;
+  color: var(--primary, #ec6100) !important;
+  transform: translateX(3px) !important;
+}
+
+.orders-page-section .profile_nav_link:hover .nav_icon {
+  color: var(--primary, #ec6100) !important;
+}
+
+.orders-page-section .profile_nav_link.active {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 52%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.42) !important;
+}
+
+.orders-page-section .profile_nav_link.active .nav_icon {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   RIGHT ORDERS PANEL & ORDER CARDS
+   ========================================================================== */
+.orders-page-section .right_content .profile_details {
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 22px 46px -22px rgba(45, 22, 9, 0.14) !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+.my_account_wrap .right_content .profile_details {
+  padding: 2rem 1.5rem;
+}
+
+.orders-page-section .right_content .profile_details::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orders-page-section .right_content .profile_details>.heading {
+  padding: 22px 28px 16px !important;
+  background: #fffcf8;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.orders-page-section .right_content .profile_details>.heading h2 {
+  color: #23140d !important;
+  font-size: 1.3rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em;
+}
+
+.orders-page-section .right_content .profile_details>.info {
+  padding: 24px 10px !important;
+}
+
+/* Order Card Box */
+.orders-page-section .profile_order_return_box {
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 18px !important;
+  padding: 0 !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 12px 28px -18px rgba(45, 22, 9, 0.14) !important;
+  overflow: hidden !important;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.orders-page-section .profile_order_return_box:last-child {
+  margin-bottom: 0 !important;
+}
+
+.orders-page-section .profile_order_return_box:hover {
+  border-color: rgba(236, 97, 0, 0.36) !important;
+  box-shadow: 0 18px 38px -18px rgba(236, 97, 0, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+/* Order Header Strip */
+.orders-page-section .order_status_wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+  background: linear-gradient(135deg, #fffaf3 0%, #fff3e3 100%) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.14) !important;
+  padding: 18px 22px !important;
+}
+
+.orders-page-section .order_status_wrap .status_wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.orders-page-section .status_wrap .icon,
+.orders-page-section .status_wrap .icon.active {
+  width: 44px !important;
+  height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.38);
+}
+
+.orders-page-section .status_wrap .txts .txt {
+  display: block !important;
+  padding-top: 0 !important;
+}
+
+.orders-page-section .status_wrap .txts .txt h4 {
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  margin: 0 0 3px 0 !important;
+}
+
+.orders-page-section .status_wrap .txts .txt .date {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  border-left: none !important;
+  font-size: 13px !important;
+  color: #7c5c49 !important;
+  display: block;
+}
+
+.orders-page-section .status_wrap .txts .txt .date .text-dark {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+/* Friendly View Details Pill Button */
+.orders-page-section .viewdetails {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.orders-page-section .viewdetails a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 8px 16px !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.28) !important;
+  color: #c2410c !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 10px -4px rgba(236, 97, 0, 0.18);
+  transition: all 0.22s ease !important;
+}
+
+.orders-page-section .viewdetails a:hover {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 16px -4px rgba(236, 97, 0, 0.38);
+}
+
+/* Product Line Row Inside Orders */
+.orders-page-section .profile_order_return_box .product_details {
+  display: grid !important;
+  grid-template-columns: 92px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 18px 22px !important;
+  margin: 0 !important;
+  position: relative !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.08);
+}
+
+.orders-page-section .profile_order_return_box .product_details.edit {
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  padding: 20px 22px !important;
+}
+
+.orders-page-section .profile_order_return_box .product_details figure {
+  width: 92px !important;
+  height: 92px !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  border-radius: 14px !important;
+  background: #fff9f2 !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden !important;
+}
+
+.orders-page-section .profile_order_return_box .product_details.edit figure {
+  width: 112px !important;
+  height: 112px !important;
+}
+
+.orders-page-section .profile_order_return_box .product_details figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.orders-page-section .profile_order_return_box .product_details .details {
+  padding: 0 !important;
+  min-width: 0;
+}
+
+.orders-page-section .profile_order_return_box .product_details .details h3 {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #23140d !important;
+  line-height: 1.35 !important;
+  margin: 0 0 6px 0 !important;
+  overflow-wrap: anywhere;
+}
+
+.orders-page-section .profile_order_return_box .product_details .details p {
+  font-size: 13.5px !important;
+  color: #6b4e3d !important;
+  font-weight: 500;
+}
+
+.orders-page-section .profile_order_return_box .product_details .details .bottom h2 {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  margin: 8px 0 0 !important;
+}
+
+/* Rate & Review Strip */
+.orders-page-section .profile_order_return_box .rate_write {
+  padding: 12px 22px 14px !important;
+  background: #fffcf8;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.1);
+}
+
+.orders-page-section .profile_order_return_box .rate_write .stars .star {
+  font-size: 1.45rem !important;
+  color: var(--primary-glow, #f99603);
+}
+
+.orders-page-section .profile_order_return_box .rate_write p.c--primary {
+  color: var(--primary, #ec6100) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+/* Order Card Bottom Action Bar */
+.orders-page-section .profile_order_return_box .exchange {
+  background: #fffaf4 !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.12) !important;
+  padding: 14px 22px !important;
+}
+
+.orders-page-section .profile_order_return_box .exchange span.text-muted {
+  color: #6b4e3d !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   ORDER DETAILS: DELIVERY ADDRESS, TRACKING TIMELINE, TOTAL & INVOICE
+   ========================================================================== */
+.orders-page-section .delivery_address {
+  margin: 18px 22px 0 !important;
+  padding: 16px 18px !important;
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 14px !important;
+}
+
+.orders-page-section .delivery_address h4 {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #c2410c !important;
+  margin-bottom: 8px !important;
+}
+
+.orders-page-section .delivery_address address {
+  margin: 0 !important;
+  color: #5b4031 !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.orders-page-section .delivery_address address p.fw-semibold {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+/* Status Tracking Timeline */
+.orders-page-section .profile_trak_wrap {
+  margin: 18px 22px 0 !important;
+  padding: 18px 18px 6px !important;
+  background: #fffcf8 !important;
+  border: 1px solid rgba(236, 97, 0, 0.12) !important;
+  border-radius: 14px !important;
+}
+
+.orders-page-section .track_card_wrap .track_card:before {
+  background-color: rgba(236, 97, 0, 0.18) !important;
+}
+
+.orders-page-section .track_card_wrap .track_card.active:before {
+  background: linear-gradient(180deg, var(--primary, #ec6100), rgba(236, 97, 0, 0.25)) !important;
+}
+
+.orders-page-section .track_card_wrap .track_card:last-child:before,
+.orders-page-section .track_card_wrap .track_card .blk {
+  padding-bottom: 24px !important;
+}
+
+.orders-page-section .track_card_wrap .track_card .blk .icon {
+  background-color: #ece2d8 !important;
+  color: #7c5c49 !important;
+}
+
+.orders-page-section .track_card_wrap .track_card.active .blk .icon {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -2px rgba(236, 97, 0, 0.35);
+}
+
+.orders-page-section .track_card_wrap .track_card .blk .txt h4 {
+  color: #7c5c49 !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+}
+
+.orders-page-section .track_card_wrap .track_card.active .blk .txt h4 {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.orders-page-section .track_card_wrap .track_card .blk .txt p {
+  color: #8c6d5c !important;
+  font-size: 12.5px !important;
+  margin-top: 2px !important;
+}
+
+.orders-page-section #toggleTrackLog {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 14px !important;
+  margin-bottom: 12px;
+  border-radius: 9999px !important;
+  background: #fff1df !important;
+  color: #c2410c !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* Total & Download Invoice Bar */
+.orders-page-section .total_item_wrap {
+  margin: 18px 22px 0 !important;
+  padding: 16px 0 12px !important;
+  border-top: 1px dashed rgba(236, 97, 0, 0.22) !important;
+}
+
+.orders-page-section .total_item_wrap h4 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #5b4031 !important;
+}
+
+.orders-page-section .total_item_wrap h3 {
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+}
+
+.orders-page-section .download_invoicewrap {
+  padding: 16px 22px 22px !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+.orders-page-section .download_invoicewrap .payment_method {
+  background: #fff6ea;
+  border: 1px solid rgba(236, 97, 0, 0.2);
+  color: #23140d !important;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   SIGNATURE THEME PILL CTA BUTTONS (CANCEL/RETURN, DOWNLOAD INVOICE, SHOPPING)
+   ========================================================================== */
+.orders-page-section .order-action-btn,
+.orders-page-section .exchange .custom-submit-btn,
+.orders-page-section .download .custom-submit-btn,
+.orders-page-section .empty-orders-card .learnmore_btn {
+  height: 44px !important;
+  padding: 0 22px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 8px 18px -5px rgba(236, 97, 0, 0.42) !important;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease !important;
+}
+
+.orders-page-section .order-action-btn::before,
+.orders-page-section .exchange .custom-submit-btn::before,
+.orders-page-section .download .custom-submit-btn::before,
+.orders-page-section .empty-orders-card .learnmore_btn::before {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.orders-page-section .order-action-btn::after,
+.orders-page-section .exchange .custom-submit-btn::after,
+.orders-page-section .empty-orders-card .learnmore_btn::after {
+  content: 'arrow_forward' !important;
+  font-family: 'Material Symbols Outlined' !important;
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  transform: none !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.orders-page-section .download .custom-submit-btn::after {
+  content: 'download' !important;
+  font-family: 'Material Symbols Outlined' !important;
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  transform: none !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.orders-page-section .order-action-btn:hover,
+.orders-page-section .exchange .custom-submit-btn:hover,
+.orders-page-section .download .custom-submit-btn:hover,
+.orders-page-section .empty-orders-card .learnmore_btn:hover {
+  color: #ffffff !important;
+  border-color: transparent !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 24px -6px rgba(204, 40, 35, 0.45) !important;
+}
+
+/* ==========================================================================
+   EMPTY ORDERS STATE & HELP / REVIEW MODALS
+   ========================================================================== */
+.orders-page-section .empty-orders-card {
+  background: #fffcf8 !important;
+  border: 1.5px dashed rgba(236, 97, 0, 0.28) !important;
+  border-radius: 18px !important;
+  padding: 48px 24px !important;
+}
+
+.orders-page-section .empty-orders-card .empty-icon {
+  font-size: 56px !important;
+  color: var(--primary, #ec6100) !important;
+  background: #fff1df;
+  padding: 16px;
+  border-radius: 9999px;
+}
+
+.orders-page-section .empty-orders-card h4 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.orders-page-section .empty-orders-card p {
+  color: #6b4e3d !important;
+}
+
+/* Help Modal (#HelpModal) */
+#HelpModal .modal-dialog {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 2rem);
+}
+
+#HelpModal .modal-content {
+  border-radius: 22px !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+#HelpModal .modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  z-index: 3;
+}
+
+#HelpModal .modal-header {
+  background: #fffcf8 !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+#HelpModal .modal-title {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+#HelpModal #help_text {
+  border-radius: 12px !important;
+  border: 1.5px solid #edd9c8 !important;
+  background-color: #fffaf4 !important;
+  color: #23140d !important;
+  min-height: 110px;
+  resize: none;
+}
+
+#HelpModal #help_text:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+}
+
+#HelpModal .modal-submit-btn {
+  height: 46px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px -5px rgba(236, 97, 0, 0.42);
+}
+
+#HelpModal .modal-submit-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+#HelpModal .modal-cancel-btn {
+  height: 46px !important;
+  border-radius: 9999px !important;
+  background-color: #fff6ea !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  color: #5b4031 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ALL TABLET & MOBILE SCREENS)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .orders-page-section {
+    padding: 24px 0 54px !important;
+  }
+
+  .orders-page-section .my_account_wrap {
+    gap: 20px !important;
+  }
+
+  .orders-page-section .my_account_wrap .modern_profile_sidebar {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  /* Compact Horizontal Scrollable Nav Tabs on Tablet/Mobile for Easy Order Access */
+  .orders-page-section .profile_nav_list {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+    scrollbar-width: none;
+  }
+
+  .orders-page-section .profile_nav_list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .orders-page-section .profile_nav_list li {
+    flex-shrink: 0 !important;
+  }
+
+  .orders-page-section .profile_nav_link {
+    padding: 8px 14px !important;
+    border-radius: 9999px !important;
+    background: #fff9f2 !important;
+    border: 1px solid rgba(236, 97, 0, 0.14);
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  .orders-page-section .profile_nav_link:hover {
+    transform: none !important;
+  }
+
+  .orders-page-section .profile_nav_link.active {
+    border-color: transparent !important;
+  }
+
+  .orders-page-section .right_content .profile_details>.heading,
+  .orders-page-section .right_content .profile_details>.info {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .orders-page-section {
+    padding: 18px 0 46px !important;
+  }
+
+  .orders-page-section .right_content .profile_details>.heading {
+    padding: 18px 16px 14px !important;
+  }
+
+  .orders-page-section .right_content .profile_details>.info {
+    padding: 16px !important;
+  }
+
+  .orders-page-section .order_status_wrap {
+    padding: 14px 16px !important;
+    align-items: flex-start !important;
+  }
+
+  .orders-page-section .viewdetails {
+    width: 100%;
+    text-align: left !important;
+  }
+
+  .orders-page-section .viewdetails a {
+    width: 100%;
+    justify-content: space-between !important;
+  }
+
+  .orders-page-section .profile_order_return_box .product_details,
+  .orders-page-section .profile_order_return_box .product_details.edit {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 14px 16px !important;
+  }
+
+  .orders-page-section .profile_order_return_box .product_details figure,
+  .orders-page-section .profile_order_return_box .product_details.edit figure {
+    width: 76px !important;
+    height: 76px !important;
+  }
+
+  .orders-page-section .profile_order_return_box .product_details .details h3 {
+    font-size: 15px !important;
+  }
+
+  .orders-page-section .profile_order_return_box .exchange,
+  .orders-page-section .download_invoicewrap {
+    padding: 14px 16px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: center;
+  }
+
+  .orders-page-section .order-action-btn,
+  .orders-page-section .exchange .custom-submit-btn,
+  .orders-page-section .download .custom-submit-btn {
+    width: 100% !important;
+    height: 46px !important;
+  }
+
+  .orders-page-section .delivery_address,
+  .orders-page-section .profile_trak_wrap,
+  .orders-page-section .total_item_wrap {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  .my_account_wrap .right_content .profile_details {
+    padding: 2rem 0.5rem;
+  }
+}

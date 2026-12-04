@@ -1,0 +1,678 @@
+/* ==========================================================================
+   MY ACCOUNT & PROFILE PAGES — FOOD TRUCK THEME DESIGN & EASY ACCESS UX
+   Scoped under .account-theme-section and #createOrUpdateAddressModal.
+   ========================================================================== */
+
+/* Warm Breadcrumb Bar on Account Pages */
+body:has(.account-theme-section) .breadcrumb-wrapper {
+  background: linear-gradient(180deg, #fff8ee 0%, #fff4e4 100%) !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.1) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+body:has(.account-theme-section) .breadcrumbs {
+  color: #23140d !important;
+  font-size: 13.5px !important;
+}
+
+body:has(.account-theme-section) .breadcrumbs li {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+body:has(.account-theme-section) .breadcrumbs li a {
+  color: #7c5c49 !important;
+  font-weight: 500 !important;
+  transition: color 0.2s ease;
+}
+
+body:has(.account-theme-section) .breadcrumbs li a:hover {
+  color: var(--primary, #ec6100) !important;
+  text-decoration: none !important;
+}
+
+/* Warm Page Canvas */
+.account-theme-section {
+  padding: 34px 0 72px !important;
+  background-color: #fff8f0 !important;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(249, 150, 3, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(204, 40, 35, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #fffaf4 0%, #fff3e4 55%, #fff8f0 100%) !important;
+  min-height: 68vh;
+  overflow-x: hidden;
+}
+
+.account-theme-section .account-page-header h1,
+.account-theme-section h1.font45 {
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem) !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+  letter-spacing: -0.025em !important;
+  margin-bottom: 4px !important;
+}
+
+.account-theme-section .account-page-header p {
+  color: #6b4e3d !important;
+  font-size: 14.5px !important;
+}
+
+/* ==========================================================================
+   LEFT ACCOUNT SIDEBAR — STICKY DESKTOP, HORIZONTAL PILLS ON MOBILE
+   ========================================================================== */
+.account-theme-section .my_account_wrap {
+  gap: 26px !important;
+  align-items: flex-start !important;
+}
+
+.account-theme-section .my_account_wrap .modern_profile_sidebar {
+  width: 300px !important;
+  min-width: 300px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 42px -20px rgba(45, 22, 9, 0.14) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: sticky;
+  top: 96px;
+}
+
+.account-theme-section .my_account_wrap .left_content_wrap .left_content_inside {
+  position: static !important;
+}
+
+.account-theme-section .modern_profile_usercard {
+  background: linear-gradient(135deg, #fffaf3 0%, #fff1df 100%) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.14) !important;
+  padding: 22px 20px !important;
+}
+
+.account-theme-section .user_avatar_figure {
+  border: 2.5px solid var(--primary, #ec6100) !important;
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.3) !important;
+}
+
+.account-theme-section .modern_profile_usercard h4 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.account-theme-section .modern_profile_usercard p {
+  color: #7c5c49 !important;
+}
+
+.account-theme-section .user-member-badge {
+  background: #fff0dd !important;
+  color: #c2410c !important;
+  border: 1px solid rgba(236, 97, 0, 0.25) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+}
+
+.account-theme-section .profile_nav_list {
+  list-style: none !important;
+  padding: 12px !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-theme-section .profile_nav_list li {
+  border: none !important;
+  margin: 0 !important;
+}
+
+.account-theme-section .profile_nav_link {
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  color: #5b4031 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  gap: 10px;
+  transition: all 0.22s ease !important;
+}
+
+.account-theme-section .profile_nav_link .nav_icon {
+  margin-right: 0 !important;
+  color: #8c6d5c !important;
+  font-size: 20px !important;
+}
+
+.account-theme-section .profile_nav_link:hover {
+  background: #fff7eb !important;
+  color: var(--primary, #ec6100) !important;
+  transform: translateX(3px) !important;
+}
+
+.account-theme-section .profile_nav_link:hover .nav_icon {
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .profile_nav_link.active {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 52%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.42) !important;
+}
+
+.account-theme-section .profile_nav_link.active .nav_icon {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   ACCOUNT OVERVIEW DASHBOARD CARDS
+   ========================================================================== */
+.account-theme-section .modern_overview_grid {
+  gap: 20px !important;
+}
+
+.account-theme-section .overview-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 20px !important;
+  padding: 26px 26px 24px !important;
+  box-shadow: 0 16px 36px -22px rgba(45, 22, 9, 0.14) !important;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.account-theme-section .overview-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.account-theme-section .overview-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(236, 97, 0, 0.38) !important;
+  box-shadow: 0 22px 44px -20px rgba(236, 97, 0, 0.24) !important;
+}
+
+.account-theme-section .overview-card:hover::before {
+  opacity: 1;
+}
+
+.account-theme-section .overview-card .card-icon-wrap {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe6c4 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.18);
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .overview-card:hover .card-icon-wrap {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px -5px rgba(236, 97, 0, 0.42) !important;
+}
+
+.account-theme-section .overview-card .card-title {
+  color: #23140d !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+}
+
+.account-theme-section .overview-card .card-subtitle {
+  color: #6b4e3d !important;
+}
+
+.account-theme-section .overview-card .card-arrow-action {
+  color: #9e8271 !important;
+}
+
+.account-theme-section .overview-card:hover .card-arrow-action {
+  color: var(--primary, #ec6100) !important;
+  transform: translateX(5px) !important;
+}
+
+/* ==========================================================================
+   RIGHT PANEL CARDS (DETAILS, EDIT FORM, ADDRESSES, REWARDS)
+   ========================================================================== */
+.account-theme-section .modern_profile_card,
+.account-theme-section .right_content .profile_details {
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 22px !important;
+  padding: 30px 32px !important;
+  box-shadow: 0 22px 46px -22px rgba(45, 22, 9, 0.14) !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+.account-theme-section .modern_profile_card::before,
+.account-theme-section .right_content .profile_details::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.account-theme-section .modern_profile_card .heading,
+.account-theme-section .right_content .profile_details .heading {
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.account-theme-section .modern_profile_card .heading h2,
+.account-theme-section .right_content .profile_details .heading h2 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+  font-size: 1.35rem !important;
+}
+
+.account-theme-section .modern_profile_card .heading p {
+  color: #6b4e3d !important;
+}
+
+/* Profile Details Info Tiles */
+.account-theme-section .profile_info_box {
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+}
+
+.account-theme-section .profile_info_box:hover {
+  background: #ffffff !important;
+  border-color: rgba(236, 97, 0, 0.35) !important;
+  box-shadow: 0 10px 22px -12px rgba(236, 97, 0, 0.22) !important;
+}
+
+.account-theme-section .profile_info_box .info_label {
+  color: #7c5c49 !important;
+}
+
+.account-theme-section .profile_info_box .info_icon {
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .profile_info_box .info_value {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+/* Edit Profile Form Controls */
+.account-theme-section .modern_profile_form .modern_form_label {
+  color: #3f271b !important;
+  font-weight: 600 !important;
+}
+
+.account-theme-section .modern_profile_form .modern_form_label .text-danger {
+  color: var(--accent, #cc2823) !important;
+}
+
+.account-theme-section .modern_profile_form .modern_input_icon {
+  color: #9a7d6b !important;
+}
+
+.account-theme-section .modern_profile_form .modern_form_control,
+.account-theme-section .modern_profile_form .modern_phone_field_wrap .phone-input-container input.form-field,
+.account-theme-section .modern_profile_form .modern_phone_field_wrap input#phone {
+  border-radius: 12px !important;
+  border: 1.5px solid #edd9c8 !important;
+  background-color: #fffaf4 !important;
+  color: #23140d !important;
+}
+
+.account-theme-section .modern_profile_form .modern_form_control:focus,
+.account-theme-section .modern_profile_form .modern_phone_field_wrap .phone-input-container input.form-field:focus,
+.account-theme-section .modern_profile_form .modern_phone_field_wrap input#phone:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+}
+
+.account-theme-section .modern_profile_form .modern_form_group:focus-within .modern_input_icon {
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .modern_profile_form .modern_input_readonly {
+  background-color: #f6efe7 !important;
+  color: #7c5c49 !important;
+  border-color: rgba(124, 92, 73, 0.2) !important;
+}
+
+/* Signature Theme Pill CTA Buttons (Edit, Save, Add Address, Cancel, Back) */
+.account-theme-section .modern_edit_profile_btn {
+  height: 44px !important;
+  padding: 0 22px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px -5px rgba(236, 97, 0, 0.42) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+}
+
+.account-theme-section .modern_edit_profile_btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 24px -6px rgba(204, 40, 35, 0.45) !important;
+}
+
+.account-theme-section .modern_cancel_profile_btn {
+  height: 44px !important;
+  padding: 0 20px !important;
+  border-radius: 9999px !important;
+  background-color: #fff6ea !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  color: #5b4031 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.account-theme-section .modern_cancel_profile_btn:hover {
+  background-color: #ffe8cc !important;
+  border-color: var(--primary, #ec6100) !important;
+  color: #23140d !important;
+}
+
+/* ==========================================================================
+   SAVED ADDRESS CARDS & MODAL ON ADDRESS PAGE
+   ========================================================================== */
+.account-theme-section .modern_address_card {
+  border: 1.5px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+}
+
+.account-theme-section .modern_address_card:hover {
+  border-color: rgba(236, 97, 0, 0.42) !important;
+  box-shadow: 0 14px 28px -14px rgba(236, 97, 0, 0.24) !important;
+}
+
+.account-theme-section .modern_address_card.is-default {
+  background: linear-gradient(180deg, #fffaf3 0%, #ffffff 100%) !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 12px 26px -14px rgba(236, 97, 0, 0.25) !important;
+}
+
+.account-theme-section .modern_address_card_header {
+  border-bottom-color: rgba(236, 97, 0, 0.12) !important;
+}
+
+.account-theme-section .address_card_icon_wrap {
+  background: #fff1df !important;
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .address_recipient_name {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.account-theme-section .address_body_text {
+  color: #5b4031 !important;
+}
+
+.account-theme-section .address_phone_info {
+  background-color: #fff9f2 !important;
+  color: #5b4031 !important;
+  border: 1px solid rgba(236, 97, 0, 0.12);
+}
+
+.account-theme-section .address_phone_info .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+}
+
+.account-theme-section .modern_address_actions {
+  border-top-color: rgba(236, 97, 0, 0.12) !important;
+}
+
+.account-theme-section .modern_address_btn {
+  border-radius: 9999px !important;
+  padding: 7px 16px !important;
+}
+
+.account-theme-section .modern_address_btn.edit-btn {
+  background-color: #fff8ee !important;
+  border: 1px solid rgba(236, 97, 0, 0.24) !important;
+  color: #c2410c !important;
+}
+
+.account-theme-section .modern_address_btn.edit-btn:hover {
+  background: var(--primary, #ec6100) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.account-theme-section .modern_address_btn.edit-btn:hover .material-symbols-outlined {
+  color: #ffffff !important;
+}
+
+.account-theme-section .modern_empty_address_box {
+  background: #fffcf8 !important;
+  border: 1.5px dashed rgba(236, 97, 0, 0.28) !important;
+}
+
+.account-theme-section .modern_empty_address_box .empty-icon-wrap {
+  background: #fff1df !important;
+  color: var(--primary, #ec6100) !important;
+}
+
+/* Address Create/Edit Modal on Profile Address Page */
+#createOrUpdateAddressModal .modal-content {
+  border-radius: 22px !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  position: relative;
+}
+
+#createOrUpdateAddressModal .modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  z-index: 3;
+}
+
+#createOrUpdateAddressModal .modal_header_icon {
+  background: #fff1df !important;
+  color: var(--primary, #ec6100) !important;
+}
+
+#createOrUpdateAddressModal .modal_header_icon .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+}
+
+#createOrUpdateAddressModal .form-field,
+#createOrUpdateAddressModal .form-select {
+  background-color: #fffaf4 !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.2) !important;
+  border-radius: 12px !important;
+}
+
+#createOrUpdateAddressModal .form-field:focus,
+#createOrUpdateAddressModal .form-select:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 4px rgba(236, 97, 0, 0.12) !important;
+}
+
+#createOrUpdateAddressModal .modern_save_btn {
+  height: 48px !important;
+  border-radius: 9999px !important;
+  padding: 0 26px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.42) !important;
+}
+
+#createOrUpdateAddressModal .modern_save_btn::before {
+  display: none !important;
+  content: none !important;
+}
+
+#createOrUpdateAddressModal .modern_save_btn::after {
+  position: static !important;
+  transform: none !important;
+  margin-left: 8px;
+}
+
+#createOrUpdateAddressModal .modern_cancel_btn {
+  height: 48px !important;
+  border-radius: 9999px !important;
+  background-color: #fff6ea !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  color: #5b4031 !important;
+}
+
+/* Rewards Card & Table */
+.account-theme-section .reward_box {
+  background: linear-gradient(135deg, #fffaf3 0%, #fff1df 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.18);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.account-theme-section .reward_box .left_side {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account-theme-section .reward_box .icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-theme-section .reward_box .icon .material-symbols-outlined {
+  font-size: 32px !important;
+}
+
+.account-theme-section .transaction_history {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.account-theme-section .transaction_history table thead th {
+  background: #fff9f2;
+  color: #23140d;
+  font-weight: 700;
+  border-bottom: 1.5px solid rgba(236, 97, 0, 0.16);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ALL TABLET & MOBILE SCREENS)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .account-theme-section {
+    padding: 24px 0 54px !important;
+  }
+
+  .account-theme-section .my_account_wrap {
+    gap: 20px !important;
+  }
+
+  .account-theme-section .my_account_wrap .modern_profile_sidebar {
+    position: static !important;
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  /* Compact Horizontal Scrollable Pill Tabs on Tablet/Mobile for Easy Access */
+  .account-theme-section .profile_nav_list {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+    scrollbar-width: none;
+  }
+
+  .account-theme-section .profile_nav_list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .account-theme-section .profile_nav_list li {
+    flex-shrink: 0 !important;
+  }
+
+  .account-theme-section .profile_nav_link {
+    padding: 8px 14px !important;
+    border-radius: 9999px !important;
+    background: #fff9f2 !important;
+    border: 1px solid rgba(236, 97, 0, 0.14);
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  .account-theme-section .profile_nav_link:hover {
+    transform: none !important;
+  }
+
+  .account-theme-section .profile_nav_link.active {
+    border-color: transparent !important;
+  }
+
+  .account-theme-section .modern_profile_card,
+  .account-theme-section .right_content .profile_details {
+    padding: 24px 20px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .account-theme-section {
+    padding: 18px 0 46px !important;
+  }
+
+  .account-theme-section .overview-card {
+    padding: 20px !important;
+    border-radius: 16px !important;
+  }
+
+  .account-theme-section .modern_profile_card,
+  .account-theme-section .right_content .profile_details {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .account-theme-section .modern_profile_card .heading {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .account-theme-section .modern_edit_profile_btn,
+  .account-theme-section .modern_cancel_profile_btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .account-theme-section .modern_profile_form .d-flex.gap-3 {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+}

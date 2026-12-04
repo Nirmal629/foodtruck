@@ -13,6 +13,8 @@
       border-top-color: #333;
     }
   </style>
+  <link href="{{ asset('public/frontend/assets/dart-scss/cart-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/cart-page.css')) }}" rel="stylesheet">
+  <link href="{{ asset('public/frontend/assets/dart-scss/checkout-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/checkout-page.css')) }}" rel="stylesheet">
 @endpush
 @section('title', @$title)
 
@@ -36,13 +38,6 @@
           <span class="step_num">3</span>
           <span class="step_text">Confirmation</span>
         </div>
-      </div>
-
-      <div class="cart-page-header">
-        <h1 class="cart-title">
-          Checkout & Address
-        </h1>
-        <p class="text-muted font15 m-0">Select shipping & billing address and complete your order.</p>
       </div>
 
       <div class="furniture_cart_inside_wrap">

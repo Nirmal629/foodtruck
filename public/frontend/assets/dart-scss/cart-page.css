@@ -1,0 +1,749 @@
+/* ==========================================================================
+   SHOPPING CART PAGE — FOOD TRUCK THEME DESIGN & USER-FRIENDLY UX
+   Scoped under .furniture_cart_wrap without altering functional markup.
+   ========================================================================== */
+
+/* Warm Page Canvas */
+.furniture_cart_wrap {
+  padding: 36px 0 76px !important;
+  background-color: #fff8f0 !important;
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(249, 150, 3, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(204, 40, 35, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, #fffaf4 0%, #fff3e4 55%, #fff8f0 100%) !important;
+  min-height: 68vh;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   CHECKOUT STEPPER
+   ========================================================================== */
+.furniture_cart_wrap .cart_stepper_wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin-bottom: 30px !important;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(236, 97, 0, 0.14);
+  border-radius: 9999px;
+  padding: 10px 26px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 10px 26px -14px rgba(45, 22, 9, 0.14);
+}
+
+.furniture_cart_wrap .cart_stepper_item {
+  color: #8c6d5c !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  gap: 9px !important;
+}
+
+.furniture_cart_wrap .cart_stepper_item.active {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.furniture_cart_wrap .cart_stepper_item .step_num {
+  width: 28px !important;
+  height: 28px !important;
+  background-color: #f6ebe0 !important;
+  color: #7c5c49 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.furniture_cart_wrap .cart_stepper_item.active .step_num {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 52%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.45) !important;
+}
+
+.furniture_cart_wrap .cart_stepper_divider {
+  width: 36px !important;
+  height: 2px !important;
+  background: rgba(236, 97, 0, 0.2) !important;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE 2-COLUMN GRID (AUTO FULL-WIDTH ON EMPTY CART)
+   ========================================================================== */
+.furniture_cart_wrap .furniture_cart_inside_wrap {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr) !important;
+  gap: 28px !important;
+  align-items: start !important;
+}
+
+.furniture_cart_wrap .furniture_cart_inside_wrap:has(.furniture__cartsummery-right.d-none) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.furniture_cart_wrap .furniture_cart_inside_wrap .furniture_cart_left,
+.furniture_cart_wrap .furniture_cart_inside_wrap .furniture__cartsummery-right,
+.furniture_cart_wrap .cart_page_block>* {
+  min-width: 0 !important;
+}
+
+.furniture_cart_wrap .furniture_cart_inside_wrap .furniture_cart_left .inside {
+  position: static !important;
+}
+
+/* ==========================================================================
+   CART ITEM CARDS
+   ========================================================================== */
+.furniture_cart_wrap .cart_items_container {
+  gap: 16px !important;
+}
+
+.furniture_cart_wrap .cart_page_block {
+  display: grid !important;
+  grid-template-columns: 126px 1fr !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 32px -18px rgba(45, 22, 9, 0.14) !important;
+  overflow: hidden !important;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.furniture_cart_wrap .cart_page_block:hover {
+  border-color: rgba(236, 97, 0, 0.34) !important;
+  box-shadow: 0 18px 38px -18px rgba(45, 22, 9, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+.furniture_cart_wrap .cart_page_block .product_thumb {
+  background: #fff9f2 !important;
+  border-right: 1px solid rgba(236, 97, 0, 0.1) !important;
+  padding: 14px !important;
+}
+
+.furniture_cart_wrap .cart_page_block .product_thumb figure {
+  max-width: 98px !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+}
+
+.furniture_cart_wrap .cart_page_block .product_info {
+  padding: 18px 22px !important;
+}
+
+.furniture_cart_wrap .cart_page_block .product_name_category {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.furniture_cart_wrap .cart_page_block .product_name_category h5 {
+  font-size: 1.08rem !important;
+  font-weight: 700 !important;
+  color: #23140d !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.furniture_cart_wrap .cart_page_block .product_name_category h5:hover {
+  color: var(--primary, #ec6100) !important;
+}
+
+.furniture_cart_wrap .cart_page_block .product_name_category span.text-muted {
+  color: #8c6d5c !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.furniture_cart_wrap .cart_page_block .cart-action {
+  flex-shrink: 0 !important;
+}
+
+/* Remove Item Pill */
+.furniture_cart_wrap .cart_page_block .action_remove {
+  color: #8c6d5c !important;
+  background: #faf5ef !important;
+  border: 1px solid rgba(140, 109, 92, 0.16);
+  border-radius: 9999px !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.furniture_cart_wrap .cart_page_block .action_remove:hover {
+  color: var(--accent, #cc2823) !important;
+  background: #fff1f2 !important;
+  border-color: rgba(204, 40, 35, 0.25);
+}
+
+.furniture_cart_wrap .cart_page_block .border-top {
+  border-top-color: rgba(236, 97, 0, 0.1) !important;
+}
+
+/* Item Pricing */
+.furniture_cart_wrap .cart_item_pricing .current_price {
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  color: #23140d !important;
+}
+
+.furniture_cart_wrap .cart_item_pricing .old_price {
+  color: #9a7d6b !important;
+}
+
+.furniture_cart_wrap .cart_item_pricing .discount_badge {
+  background: rgba(204, 40, 35, 0.1) !important;
+  color: var(--accent, #cc2823) !important;
+  border: 1px solid rgba(204, 40, 35, 0.2) !important;
+  border-radius: 9999px !important;
+  padding: 3px 9px !important;
+  font-weight: 700 !important;
+}
+
+/* Sleek Modern Quantity Stepper */
+.furniture_cart_wrap .cart_custom_qty_box {
+  min-width: 118px !important;
+  justify-content: space-between !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.24) !important;
+  border-radius: 9999px !important;
+  padding: 4px 6px !important;
+  gap: 6px;
+  box-shadow: 0 3px 10px -4px rgba(45, 22, 9, 0.1) !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box:hover {
+  border-color: rgba(236, 97, 0, 0.45) !important;
+  background-color: #ffffff !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn {
+  width: 24px !important;
+  height: 24px !important;
+  flex-shrink: 0 !important;
+  border-radius: 9999px !important;
+  border: none !important;
+  background: #fff4e6 !important;
+  color: #c2410c !important;
+  box-shadow: none !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn .material-symbols-outlined {
+  font-size: 14px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn.qty_plus:not(.disabled):not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 8px -2px rgba(236, 97, 0, 0.4) !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn.qty_minus:hover:not(.disabled):not(:disabled) {
+  background: #ffe4c4 !important;
+  color: #9a3412 !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn.qty_plus:hover:not(.disabled):not(:disabled) {
+  filter: brightness(1.07);
+  transform: scale(1.05);
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn.disabled,
+.furniture_cart_wrap .cart_custom_qty_box .qty_btn:disabled {
+  background: #f5efe8 !important;
+  color: #b8a395 !important;
+  opacity: 0.6 !important;
+}
+
+.furniture_cart_wrap .cart_custom_qty_box .qty_val_input {
+  width: 44px !important;
+  height: 24px !important;
+  color: #23140d !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+}
+
+.furniture_cart_wrap .cart-itemadd-less .fw-bold.text-dark {
+  color: #23140d !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   RIGHT ORDER SUMMARY SIDEBAR
+   ========================================================================== */
+.furniture_cart_wrap .furniture_cart_inside_wrap .furniture__cartsummery-right .furniture__cartsummery-inside {
+  position: sticky !important;
+  top: 96px !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: 0 22px 46px -22px rgba(45, 22, 9, 0.15) !important;
+  overflow: hidden !important;
+}
+
+.furniture_cart_wrap .furniture_cart_inside_wrap .furniture__cartsummery-right .furniture__cartsummery-inside::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  pointer-events: none;
+}
+
+.furniture_cart_wrap .cart_summery .summary_header {
+  padding-top: 6px !important;
+  padding-bottom: 14px !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_title {
+  color: #23140d !important;
+  font-weight: 800 !important;
+  font-size: 1.25rem !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_count_badge {
+  background: #fff5e6 !important;
+  color: #c2410c !important;
+  border: 1px solid rgba(236, 97, 0, 0.24) !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  padding: 4px 12px !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_items_list {
+  margin-top: 10px;
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  padding-right: 0 !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_item_row {
+  padding: 7px 0 !important;
+  gap: 10px;
+}
+
+.furniture_cart_wrap .cart_summery .summary_item_row .item_title {
+  color: #23140d !important;
+  font-weight: 600 !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_item_row .item_title:hover {
+  color: var(--primary, #ec6100) !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_item_row .item_qty {
+  color: #8c6d5c !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_item_row .item_price {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_calc_list {
+  border-top: 1px dashed rgba(236, 97, 0, 0.2) !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_calc_row .calc_label {
+  color: #6b4e3d !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_calc_row .calc_val {
+  color: #23140d !important;
+  font-weight: 700 !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_total_row {
+  border-top: 2px solid rgba(236, 97, 0, 0.16) !important;
+  padding-top: 16px !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_total_row .total_label_group .total_label {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_total_row .total_label_group .tax_note {
+  color: #8c6d5c !important;
+}
+
+.furniture_cart_wrap .cart_summery .summary_total_row .total_val {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+/* ==========================================================================
+   PROCEED TO CHECKOUT BUTTON — SITE-WIDE PILL GRADIENT THEME CTA
+   ========================================================================== */
+.furniture_cart_wrap .cart_summary_action_area {
+  padding-top: 18px !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn {
+  width: 100% !important;
+  height: 52px !important;
+  padding: 0 28px !important;
+  border-radius: 9999px !important;
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-origin: border-box !important;
+  border: 1.5px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.45) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease !important;
+}
+
+.furniture_cart_wrap .empty-cart-card .learnmore_btn {
+  width: auto !important;
+  min-width: 210px;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout::before,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn::before,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn::before {
+  display: none !important;
+  content: none !important;
+  transform: none !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout::after,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn::after,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn::after {
+  content: 'arrow_forward' !important;
+  font-family: 'Material Symbols Outlined' !important;
+  position: static !important;
+  top: unset !important;
+  right: unset !important;
+  transform: none !important;
+  font-size: 19px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+  transition: transform 0.25s ease !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout:not(.disabled):hover,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn:not(.disabled):hover,
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout:not(.disabled):focus-visible,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn:not(.disabled):focus-visible,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn:hover,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn:focus-visible {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  filter: brightness(1.06) saturate(1.05) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 28px -6px rgba(204, 40, 35, 0.48) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout:not(.disabled):hover::after,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn:not(.disabled):hover::after,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn:hover::after {
+  transform: translateX(4px) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout:not(.disabled):active,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn:not(.disabled):active,
+.furniture_cart_wrap .empty-cart-card .learnmore_btn:active {
+  transform: scale(0.98) !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout.disabled,
+.furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn.disabled {
+  background: #e5ddd5 !important;
+  color: #9e8271 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Continue Shopping Link */
+.furniture_cart_wrap .cart_summary_action_area .continue_shopping_link {
+  color: #7c5c49 !important;
+  font-weight: 600 !important;
+  margin-top: 14px !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.furniture_cart_wrap .cart_summary_action_area .continue_shopping_link:hover {
+  color: var(--primary, #ec6100) !important;
+  transform: translateX(-2px);
+}
+
+/* Trust Badges Footer Box */
+.furniture_cart_wrap .cart_trust_badges_box {
+  margin-top: 18px !important;
+  background: #fff9f2 !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
+  gap: 10px !important;
+}
+
+.furniture_cart_wrap .cart_trust_badge_item {
+  padding-bottom: 0 !important;
+  color: #5b4031 !important;
+  font-weight: 600 !important;
+  gap: 10px !important;
+}
+
+.furniture_cart_wrap .cart_trust_badge_item .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+  font-size: 18px !important;
+}
+
+/* ==========================================================================
+   EMPTY CART STATE
+   ========================================================================== */
+.furniture_cart_wrap .empty-cart-card {
+  max-width: 560px;
+  margin: 12px auto 0;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 22px !important;
+  padding: 54px 32px !important;
+  box-shadow: 0 22px 48px -22px rgba(45, 22, 9, 0.14) !important;
+}
+
+.furniture_cart_wrap .empty-cart-card .empty-icon-box {
+  background: linear-gradient(135deg, #fff5e6 0%, #ffe6c4 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.2);
+}
+
+.furniture_cart_wrap .empty-cart-card .empty-icon-box .material-symbols-outlined {
+  color: var(--primary, #ec6100) !important;
+}
+
+.furniture_cart_wrap .empty-cart-card h3 {
+  color: #23140d !important;
+  font-weight: 800 !important;
+}
+
+.furniture_cart_wrap .empty-cart-card p {
+  color: #6b4e3d !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ALL TABLET & MOBILE SCREENS)
+   ========================================================================== */
+@media (max-width: 991px) {
+  .furniture_cart_wrap {
+    padding: 26px 0 56px !important;
+  }
+
+  .furniture_cart_wrap .cart_stepper_wrap {
+    max-width: 100%;
+    padding: 10px 20px;
+    margin-bottom: 24px !important;
+  }
+
+  .furniture_cart_wrap .furniture_cart_inside_wrap {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  .furniture_cart_wrap .furniture_cart_inside_wrap .furniture__cartsummery-right .furniture__cartsummery-inside {
+    position: static !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .furniture_cart_wrap .cart_page_block {
+    grid-template-columns: 108px minmax(0, 1fr) !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_info {
+    padding: 16px !important;
+  }
+
+  .furniture_cart_wrap .cart_custom_qty_box {
+    min-width: 120px !important;
+  }
+
+  .furniture_cart_wrap .cart_custom_qty_box .qty_btn {
+    width: 25px !important;
+    height: 25px !important;
+    min-height: 25px !important;
+  }
+
+  .furniture_cart_wrap .cart_item_pricing {
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .furniture_cart_wrap {
+    padding: 20px 0 46px !important;
+  }
+
+  /* Keep Stepper Labels Readable on Mobile */
+  .furniture_cart_wrap .cart_stepper_wrap {
+    width: 100% !important;
+    padding: 10px 12px !important;
+    border-radius: 16px !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+    margin-bottom: 20px !important;
+  }
+
+  .furniture_cart_wrap .cart_stepper_item {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 4px !important;
+    flex: 1 1 0;
+  }
+
+  .furniture_cart_wrap .cart_stepper_item .step_num {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 12px !important;
+  }
+
+  .furniture_cart_wrap .cart_stepper_item span.step_text {
+    display: block !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  .furniture_cart_wrap .cart_stepper_divider {
+    width: 20px !important;
+    flex-shrink: 0;
+    margin-top: -14px;
+  }
+
+  /* Stacked Mobile Cart Card (<= 576px): Image Top, All Details Below */
+  .furniture_cart_wrap .cart_page_block {
+    grid-template-columns: minmax(0, 1fr) !important;
+    border-radius: 18px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_thumb {
+    width: 100% !important;
+    padding: 16px !important;
+    background: #fff9f2 !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_thumb figure {
+    width: 100% !important;
+    max-width: 190px !important;
+    height: 150px !important;
+    aspect-ratio: auto !important;
+    border-radius: 14px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_thumb figure a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_info {
+    padding: 16px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_name_category h5 {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .action_remove {
+    padding: 5px 11px !important;
+    font-size: 12px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .border-top {
+    gap: 12px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+  }
+
+  /* Summary Card & Empty State on Mobile */
+  .furniture_cart_wrap .furniture_cart_inside_wrap .furniture__cartsummery-right .furniture__cartsummery-inside {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .furniture_cart_wrap .cart_summery .summary_total_row .total_val {
+    font-size: 1.38rem !important;
+  }
+
+  .furniture_cart_wrap .cart_summary_action_area .cart_action #proceed-to-checkout,
+  .furniture_cart_wrap .cart_summary_action_area .cart_action .cart_checkout_btn {
+    height: 50px !important;
+    font-size: 14.5px !important;
+  }
+
+  .furniture_cart_wrap .empty-cart-card {
+    padding: 36px 20px !important;
+    border-radius: 18px !important;
+  }
+
+  .furniture_cart_wrap .empty-cart-card .empty-icon-box {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .furniture_cart_wrap .empty-cart-card .empty-icon-box .material-symbols-outlined {
+    font-size: 36px !important;
+  }
+
+  .furniture_cart_wrap .empty-cart-card .learnmore_btn {
+    width: 100% !important;
+    max-width: 280px !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .furniture_cart_wrap .cart_page_block .product_thumb {
+    padding: 14px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_thumb figure {
+    max-width: 165px !important;
+    height: 135px !important;
+  }
+
+  .furniture_cart_wrap .cart_page_block .product_info {
+    padding: 14px !important;
+  }
+
+  .furniture_cart_wrap .cart_summery .summary_item_row {
+    font-size: 13px !important;
+  }
+}

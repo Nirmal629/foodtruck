@@ -1,4 +1,7 @@
 @extends('frontend.layouts.app')
+@push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/account-profile.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/account-profile.css')) }}" rel="stylesheet">
+@endpush
 
 @section('title', @$title)
 
@@ -12,7 +15,7 @@
       </ul>
     </div>
   </section> -->
-  <section class="furniture_myaccount_wrap pt-4">
+  <section class="furniture_myaccount_wrap account-theme-section pt-4">
     <div class="container flow-rootX3">
       <div class="row">
         <div class="col-lg-12">

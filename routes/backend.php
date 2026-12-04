@@ -31,6 +31,7 @@ use App\Http\Controllers\Backend\ContentManage\{
   BannerController,
   CMSPagesController,
   CustomBannerController,
+  HomeMenuController,
   MenuBuilderController
 };
 use App\Http\Controllers\Backend\FaqManage\FaqCategoryController;
@@ -165,6 +166,7 @@ Route::group(['middleware' => 'preventBackButton', 'prefix' => 'admin'], functio
           'roles' => RoleController::class,
           'users' => AdminUserController::class,
           'cms-pages' => CMSPagesController::class,
+          'home-menus' => HomeMenuController::class,
           'newsletter' => NewsletterController::class,
           'product-categories' => CategoryController::class,
           'product-attributes' => AttributeController::class,

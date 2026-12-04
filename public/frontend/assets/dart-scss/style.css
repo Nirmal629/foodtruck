@@ -7604,7 +7604,7 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 .custom-old-header .furniture__headerlogo {
   background-color: #fff;
   box-shadow: 0px 0px 5px 0px #ccc;
-  padding: 4px 10px;
+  /* padding: 4px 10px; */
   border-radius: 5px;
 }
 
@@ -12856,6 +12856,7 @@ body.modal-open {
 }
 
 @media (max-width: 576px) {
+
   .modal.right .modal-dialog,
   #sidefilter .modal-dialog {
     width: 100% !important;
@@ -12926,6 +12927,7 @@ div#searchModal .searchable-dropdown-menu {
 }
 
 @media (max-width: 576px) {
+
   #searchModal .modal-dialog,
   div#searchModal .modal-dialog {
     margin: 1rem auto !important;
@@ -15054,6 +15056,7 @@ button[type="submit"],
     opacity: 0;
     transform: translateY(-20px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -15065,6 +15068,7 @@ button[type="submit"],
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+
   to {
     opacity: 0;
     transform: translateY(-16px) scale(0.96);
@@ -15072,10 +15076,27 @@ button[type="submit"],
 }
 
 @keyframes panToastShake {
-  10%, 90% { transform: translate3d(-2px, 0, 0); }
-  20%, 80% { transform: translate3d(4px, 0, 0); }
-  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-  40%, 60% { transform: translate3d(4px, 0, 0); }
+
+  10%,
+  90% {
+    transform: translate3d(-2px, 0, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
 }
 
 @media (max-width: 576px) {

@@ -1,32 +1,41 @@
 @extends('frontend.layouts.app')
+@push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/cod-confirm.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/cod-confirm.css')) }}" rel="stylesheet">
+@endpush
 @section('title', @$title)
 
 @section('content')
-  <main class="min-vh-50 d-flex flex-column justify-content-center align-items-center py-5">
-    <div class="text-center mb-4">
-      <h3 class="fw-bold">Hello {{ userNameById('', user()->id) ?? 'Guest' }}</h3>
-      {{-- <p class="text-muted">{{ $order_number }}</p> --}}
-    </div>
-
-    <form id="confirm-form" class="w-100" style="max-width: 400px;">
-      @csrf
-      <div class="form-group mb-3 text-center">
-        <h5 for="captcha" class="form-label">Enter the CAPTCHA to Confirm COD</h5>
-        <div class="captcha-wrapper d-flex justify-content-center align-items-center gap-2 mb-2">
-          <img src="{{ captcha_src('flat') }}" class="captcha-image border rounded" alt="captcha" height="40">
-          <button type="button" class="btn btn-outline-secondary btn-sm" id="refresh-captcha" title="Refresh CAPTCHA">
-            <i class="ri-refresh-line"></i>
-          </button>
+  <main class="cod-confirm-page">
+    <div class="cod-confirm-card">
+      <div class="text-center mb-2">
+        <div class="cod-confirm-icon-badge">
+          <span class="material-symbols-outlined">verified_user</span>
         </div>
-        <input type="text" name="captcha" id="captcha" class="form-control text-center" placeholder="Enter CAPTCHA">
-        @error('captcha')
-          <span class="text-danger small d-block mt-2">{{ $message }}</span>
-        @enderror
+        <h3 class="cod-confirm-greeting">Hello {{ userNameById('', user()->id) ?? 'Guest' }}</h3>
+        <p class="cod-confirm-subtitle">Verify your Cash on Delivery order below to finish</p>
+        {{-- <p class="text-muted">{{ $order_number }}</p> --}}
       </div>
-      <div class="text-center">
-        <button type="submit" id="confirmBtn" class="btn btn-dark px-4">Submit</button>
-      </div>
-    </form>
+
+      <form id="confirm-form" class="w-100">
+        @csrf
+        <div class="form-group mb-3 text-center">
+          <h5 for="captcha" class="form-label cod-confirm-title">Enter the CAPTCHA to Confirm COD</h5>
+          <div class="captcha-wrapper d-flex justify-content-center align-items-center gap-2 mb-2">
+            <img src="{{ captcha_src('flat') }}" class="captcha-image border rounded" alt="captcha" height="40">
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="refresh-captcha" title="Refresh CAPTCHA">
+              <i class="ri-refresh-line"></i>
+            </button>
+          </div>
+          <input type="text" name="captcha" id="captcha" class="form-control text-center" placeholder="Enter CAPTCHA">
+          @error('captcha')
+            <span class="text-danger small d-block mt-2">{{ $message }}</span>
+          @enderror
+        </div>
+        <div class="text-center">
+          <button type="submit" id="confirmBtn" class="btn btn-dark px-4">Submit</button>
+        </div>
+      </form>
+    </div>
   </main>
 
 @endsection

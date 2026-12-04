@@ -46,6 +46,7 @@
       opacity: 1;
     }
   </style>
+  <link href="{{ asset('public/frontend/assets/dart-scss/cart-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/cart-page.css')) }}" rel="stylesheet">
 @endpush
 
 @section('title', @$title)
@@ -79,16 +80,6 @@
           <span class="step_num">3</span>
           <span class="step_text">Confirmation</span>
         </div>
-      </div>
-
-      <div class="cart-page-header">
-        <h1 class="cart-title">
-          Shopping Cart
-          @if(cartCount() > 0)
-            <span class="cart-count-badge">{{ cartCount() }} {{ cartCount() == 1 ? 'item' : 'items' }}</span>
-          @endif
-        </h1>
-        <p class="text-muted font15 m-0">Review your selected pharmaceutical & healthcare items and proceed to checkout.</p>
       </div>
 
       <div class="furniture_cart_inside_wrap">
