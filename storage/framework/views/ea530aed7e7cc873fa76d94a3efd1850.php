@@ -1,42 +1,102 @@
-<div class="row">
-  <?php $__empty_1 = true; $__currentLoopData = $blogs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-    <div class="col-lg-4 mb-4">
-      <figure class="pb-2">
-        <img
-          src="<?php echo e(!empty($item->image) ? asset('public/uploads/blogs/' . $item->image) : asset('public/backend/assetss/images/products/product_thumb.jpg')); ?>"
-          alt="<?php echo e($item->title); ?>" title="<?php echo e($item->title); ?>" class="" />
-      </figure>
-      <div class="info">
-        <div class="author">
-          <span class="font16"><strong>Author:</strong> <?php echo e(userNameById('admin', $item->created_by)); ?>, </span>
-          <br>
-          <span class="font16"><strong>Created On:</strong>
-            <?php echo e(formatDate($item->created_at, 'd M, Y')); ?></span>
-        </div>
-        <h5 class="fw-normal c--blackc font25 mb-0 py-4"><?php echo e($item->title); ?></h5>
-        <p class="font16">
-          <?php
-            $description = $item->short_description ?? '';
-            $description =
-                !empty($description) && strlen($description) > 100
-                    ? substr($description, 0, 100) . '...'
-                    : $description;
-          ?>
-          <?php echo $description; ?>
+<?php
+  $hasBlogDetailsRoute = \Illuminate\Support\Facades\Route::has('blog.details');
+?>
 
-        </p>
-        <a href="<?php echo e(route('blog.details', $item->slug)); ?>" class="btn btn-outline-dark">Read More</a>
-      </div>
+<div class="row g-4">
+  <?php $__empty_1 = true; $__currentLoopData = $blogs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+    <?php
+      $imgRel = !empty($item->image) ? 'public/uploads/blogs/' . $item->image : '';
+      $thumbRel = !empty($item->image) ? 'public/uploads/blogs/thumbnail/' . $item->image : '';
+      if ($thumbRel && file_exists(public_path('uploads/blogs/thumbnail/' . $item->image))) {
+        $blogImgUrl = asset($thumbRel);
+      } elseif ($imgRel) {
+        $blogImgUrl = asset($imgRel);
+      } else {
+        $blogImgUrl = asset('public/frontend/assets/img/default_thumb.jpg');
+      }
+
+      $plainDesc = trim(strip_tags((string) ($item->short_description ?? '')));
+      $excerpt = mb_strlen($plainDesc) > 125
+        ? mb_substr($plainDesc, 0, 125) . '...'
+        : $plainDesc;
+
+      $detailsUrl = $hasBlogDetailsRoute ? route('blog.details', $item->slug) : 'javascript:void(0);';
+      $authorName = $item->created_by ? userNameById('admin', $item->created_by) : 'Ting Tong Team';
+    ?>
+
+    <div class="col-lg-4 col-md-6">
+      <article class="blog-post-card">
+        <figure class="blog-post-media">
+          <img
+            src="<?php echo e($blogImgUrl); ?>"
+            alt="<?php echo e($item->title); ?>"
+            title="<?php echo e($item->title); ?>"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="blog-post-date-badge">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <?php echo e(formatDate($item->created_at, 'd M, Y')); ?>
+
+          </span>
+        </figure>
+
+        <div class="blog-post-body">
+          <div class="blog-post-author">
+            <span class="material-symbols-outlined">person</span>
+            <?php echo e($authorName); ?>
+
+          </div>
+
+          <h2 class="blog-post-title"><?php echo e($item->title); ?></h2>
+
+          <?php if($excerpt !== ''): ?>
+            <p class="blog-post-excerpt"><?php echo e($excerpt); ?></p>
+          <?php endif; ?>
+
+          <div class="blog-post-footer">
+            <a href="<?php echo e($detailsUrl); ?>" class="blog-read-btn">
+              Read More
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
   <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-    <div class="col-12"><p>No blogs found.</p></div>
+    <div class="col-12">
+      <div class="blog-empty-card">
+        <div class="blog-empty-icon">
+          <span class="material-symbols-outlined">newspaper</span>
+        </div>
+        <h3 class="blog-empty-title">No Blogs Found</h3>
+        <p class="blog-empty-text">
+          <?php if(request('search') || request('from_date') || request('to_date')): ?>
+            No stories match your current search or date filters. Reset your filters to browse all articles.
+          <?php else: ?>
+            Fresh kitchen stories, street food specials, and updates are cooking right now. Check back soon!
+          <?php endif; ?>
+        </p>
+        <?php if(request('search') || request('from_date') || request('to_date')): ?>
+          <button type="button" class="blog-read-btn border-0" onclick="resetFilters()">
+            <span class="material-symbols-outlined">refresh</span>
+            Clear Filters
+          </button>
+        <?php else: ?>
+          <a href="<?php echo e(route('category.list')); ?>" class="blog-read-btn">
+            Explore Our Menu
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        <?php endif; ?>
+      </div>
+    </div>
   <?php endif; ?>
 </div>
 
-<div class="col-12">
-  <div class="d-flex justify-content-center mt-4">
+<?php if(method_exists($blogs, 'hasPages') && $blogs->hasPages()): ?>
+  <div class="blog-pagination-wrap">
     <?php echo e($blogs->appends(request()->query())->links()); ?>
 
   </div>
-</div>
+<?php endif; ?>
 <?php /**PATH C:\xampp\htdocs\foodtruck\resources\views/frontend/pages/blog/blog-list.blade.php ENDPATH**/ ?>

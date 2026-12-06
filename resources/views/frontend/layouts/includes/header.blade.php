@@ -246,26 +246,26 @@
 /* Toggle Button in Header */
 .header-sidebar-toggle-btn {
   display: none;
-  background-color: #ffffff !important;
-  border: 1.5px solid #d1d5db !important;
-  border-radius: 8px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
+  border-radius: 10px !important;
   padding: 6px 10px !important;
-  color: #111827 !important;
+  color: #23140d !important;
   cursor: pointer !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.22s ease !important;
   outline: none !important;
   line-height: 1 !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 6px 16px -8px rgba(35, 20, 13, 0.22) !important;
   z-index: 10 !important;
 }
 
 .header-sidebar-toggle-btn:hover,
 .header-sidebar-toggle-btn:focus {
-  background-color: #f3f4f6 !important;
-  color: #f0b334 !important;
-  border-color: #f0b334 !important;
+  background: #fff5ea !important;
+  color: var(--primary, #ec6100) !important;
+  border-color: var(--primary, #ec6100) !important;
 }
 
 .header-sidebar-toggle-btn .material-symbols-outlined {
@@ -281,7 +281,7 @@
   left: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
-  background: rgba(15, 23, 42, 0.65) !important;
+  background: rgba(20, 10, 5, 0.58) !important;
   backdrop-filter: blur(4px) !important;
   -webkit-backdrop-filter: blur(4px) !important;
   z-index: 999998 !important;
@@ -302,19 +302,32 @@
   position: fixed !important;
   top: 0 !important;
   right: 0 !important;
-  width: 330px !important;
+  width: 332px !important;
   max-width: 86vw !important;
   height: 100vh !important;
   height: 100dvh !important;
-  background: #ffffff !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf3 100%) !important;
+  border-left: 1px solid rgba(236, 97, 0, 0.16) !important;
   z-index: 999999 !important;
-  box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: -14px 0 40px -12px rgba(35, 20, 13, 0.28) !important;
   transform: translateX(100%) !important;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
   display: flex !important;
   flex-direction: column !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
+}
+
+.custom-mobile-sidebar-drawer::before {
+  content: "" !important;
+  position: sticky !important;
+  top: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 4px !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  z-index: 5 !important;
 }
 
 .custom-mobile-sidebar-drawer.active {
@@ -325,62 +338,221 @@ body.sidebar-open {
   overflow: hidden !important;
 }
 
-/* Logout Confirmation Modal Layering */
+/* Logout Confirmation Modal Layering & Theme Design */
 #logoutConfirmModal {
   z-index: 1000005 !important;
+  padding: 16px !important;
+  background: rgba(20, 10, 5, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 #logoutConfirmModal.show {
   display: block !important;
 }
 
-/* body.modal-open .modal-backdrop,
-.modal-backdrop.logout-modal-backdrop {
-  z-index: 1000000 !important;
-} */
+#logoutConfirmModal .modal-dialog {
+  max-width: 410px !important;
+  margin: 1.5rem auto !important;
+}
+
+#logoutConfirmModal .logout-theme-content {
+  position: relative;
+  border-radius: 22px !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  background: #ffffff !important;
+  box-shadow: 0 28px 60px -16px rgba(35, 20, 13, 0.34) !important;
+  overflow: hidden !important;
+}
+
+#logoutConfirmModal .logout-theme-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  z-index: 3;
+}
+
+#logoutConfirmModal .logout-modal-hero {
+  position: relative;
+  padding: 26px 24px 20px;
+  background: linear-gradient(135deg, #fff8ef 0%, #ffebd6 100%);
+  border-bottom: 1px solid rgba(236, 97, 0, 0.14);
+  text-align: center;
+}
+
+#logoutConfirmModal .logout-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 97, 0, 0.22);
+  background: #ffffff;
+  color: #6b4e3d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+#logoutConfirmModal .logout-modal-close:hover {
+  background: var(--accent, #cc2823);
+  border-color: transparent;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+#logoutConfirmModal .logout-modal-close .material-symbols-outlined {
+  font-size: 18px;
+  line-height: 1;
+}
+
+#logoutConfirmModal .logout-modal-icon-badge {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 10px 22px -6px rgba(236, 97, 0, 0.48),
+    0 0 0 6px rgba(236, 97, 0, 0.12);
+}
+
+#logoutConfirmModal .logout-modal-icon-badge .material-symbols-outlined {
+  font-size: 29px;
+  line-height: 1;
+}
+
+#logoutConfirmModal .logout-modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #23140d;
+}
+
+#logoutConfirmModal .logout-modal-body {
+  padding: 22px 24px 26px;
+  text-align: center;
+  background: #ffffff;
+}
+
+#logoutConfirmModal .logout-modal-text {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #6b4e3d;
+}
+
+#logoutConfirmModal .logout-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#logoutConfirmModal .logout-btn-cancel,
+#logoutConfirmModal .logout-btn-confirm {
+  flex: 1 1 0;
+  min-width: 118px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px !important;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+#logoutConfirmModal .logout-btn-cancel {
+  border: 1.5px solid #edd9c8;
+  background: #fffcf8;
+  color: #23140d;
+}
+
+#logoutConfirmModal .logout-btn-cancel:hover {
+  border-color: var(--primary, #ec6100);
+  background: #fff5ea;
+  color: var(--primary, #ec6100);
+}
+
+#logoutConfirmModal .logout-btn-confirm {
+  border: none;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(236, 97, 0, 0.55);
+}
+
+#logoutConfirmModal .logout-btn-confirm:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -8px rgba(236, 97, 0, 0.65);
+}
+
+#logoutConfirmModal .logout-btn-confirm .material-symbols-outlined {
+  font-size: 17px;
+  line-height: 1;
+}
 
 /* Sidebar Header */
 .sidebar-drawer-header {
-  padding: 1.2rem 1.25rem !important;
-  border-bottom: 1px solid #f1f5f9 !important;
-  background: #ffffff !important;
+  padding: 1.05rem 1.25rem !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.14) !important;
+  background: linear-gradient(135deg, #fff8ef 0%, #ffebd6 100%) !important;
   position: sticky !important;
-  top: 0 !important;
+  top: 4px !important;
   z-index: 2 !important;
 }
 
 .sidebar-close-btn {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.22) !important;
   border-radius: 50% !important;
-  width: 38px !important;
-  height: 38px !important;
+  width: 36px !important;
+  height: 36px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #64748b !important;
+  color: #6b4e3d !important;
   cursor: pointer !important;
   transition: all 0.25s ease !important;
   outline: none !important;
+  box-shadow: 0 4px 10px -4px rgba(35, 20, 13, 0.15) !important;
 }
 
 .sidebar-close-btn:hover {
-  background: #fee2e2 !important;
-  color: #ef4444 !important;
-  border-color: #fca5a5 !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
   transform: rotate(90deg) !important;
 }
 
 .sidebar-close-btn .material-symbols-outlined {
-  font-size: 20px !important;
+  font-size: 19px !important;
 }
 
 /* Sidebar Body */
 .sidebar-drawer-body {
-  padding: 1.25rem !important;
+  padding: 1.15rem 1.1rem 1.25rem !important;
   flex: 1 !important;
   display: flex !important;
   flex-direction: column !important;
+  gap: 14px !important;
 }
 
 .sidebar-menu-list {
@@ -389,11 +561,11 @@ body.sidebar-open {
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 6px !important;
+  gap: 8px !important;
 }
 
 .sidebar-menu-item {
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   overflow: hidden !important;
 }
 
@@ -401,29 +573,41 @@ body.sidebar-open {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  padding: 12px 14px !important;
-  color: #334155 !important;
+  padding: 12px 15px !important;
+  color: #23140d !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.11) !important;
   text-decoration: none !important;
-  font-weight: 500 !important;
-  font-size: 1rem !important;
-  border-radius: 12px !important;
-  transition: all 0.2s ease !important;
+  font-weight: 600 !important;
+  font-size: 0.98rem !important;
+  border-radius: 14px !important;
+  transition: all 0.22s ease !important;
 }
 
-.sidebar-menu-link:hover,
+.sidebar-menu-link:hover {
+  background: #fff4e6 !important;
+  border-color: rgba(236, 97, 0, 0.3) !important;
+  color: var(--primary, #ec6100) !important;
+}
+
 .sidebar-menu-item.active > .sidebar-menu-link {
-  background: #f0b334 !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  border-color: transparent !important;
   color: #ffffff !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 20px -10px rgba(236, 97, 0, 0.58) !important;
 }
 
 .sidebar-menu-link .menu-icon {
-  font-size: 22px !important;
-  color: #94a3b8 !important;
+  font-size: 21px !important;
+  color: var(--primary, #ec6100) !important;
   transition: color 0.2s ease !important;
 }
 
-.sidebar-menu-link:hover .menu-icon,
+.sidebar-menu-link:hover .menu-icon {
+  color: var(--primary, #ec6100) !important;
+}
+
 .sidebar-menu-item.active > .sidebar-menu-link .menu-icon {
   color: #ffffff !important;
 }
@@ -431,18 +615,18 @@ body.sidebar-open {
 /* Submenu */
 .sidebar-dropdown-toggle .dropdown-arrow {
   font-size: 20px !important;
-  color: #94a3b8 !important;
+  color: #7c5c49 !important;
   transition: transform 0.3s ease !important;
 }
 
 .sidebar-dropdown-toggle.expanded .dropdown-arrow {
   transform: rotate(180deg) !important;
-  color: #f0b334 !important;
+  color: var(--primary, #ec6100) !important;
 }
 
 .sidebar-submenu {
   list-style: none !important;
-  padding: 0 0 0 2.5rem !important;
+  padding: 0 0 0 2.25rem !important;
   margin: 0 !important;
   max-height: 0 !important;
   overflow: hidden !important;
@@ -453,7 +637,7 @@ body.sidebar-open {
 .sidebar-submenu.open {
   max-height: 200px !important;
   opacity: 1 !important;
-  padding-top: 4px !important;
+  padding-top: 6px !important;
   padding-bottom: 6px !important;
 }
 
@@ -462,56 +646,86 @@ body.sidebar-open {
   align-items: center !important;
   gap: 10px !important;
   padding: 8px 12px !important;
-  color: #64748b !important;
+  color: #6b4e3d !important;
   text-decoration: none !important;
-  font-size: 0.95rem !important;
+  font-size: 0.94rem !important;
   font-weight: 500 !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   transition: all 0.2s ease !important;
 }
 
 .sidebar-submenu-link:hover {
-  color: #f0b334 !important;
-  background: #f8fafc !important;
+  color: var(--primary, #ec6100) !important;
+  background: #fff4e6 !important;
 }
 
 .sidebar-submenu-link .submenu-dot {
   width: 6px !important;
   height: 6px !important;
   border-radius: 50% !important;
-  background: #cbd5e1 !important;
+  background: rgba(236, 97, 0, 0.45) !important;
   transition: background 0.2s ease !important;
 }
 
 .sidebar-submenu-link:hover .submenu-dot {
-  background: #f0b334 !important;
+  background: var(--primary, #ec6100) !important;
 }
 
 /* Footer Links */
 .sidebar-drawer-footer {
   margin-top: auto !important;
+  padding-top: 14px !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.16) !important;
+}
+
+.sidebar-footer-links {
+  gap: 6px !important;
 }
 
 .sidebar-footer-item {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
-  padding: 10px 12px !important;
-  color: #64748b !important;
+  gap: 11px !important;
+  padding: 10px 13px !important;
+  color: #23140d !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.11) !important;
   text-decoration: none !important;
   font-size: 0.92rem !important;
-  font-weight: 500 !important;
-  border-radius: 8px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
   transition: all 0.2s ease !important;
 }
 
 .sidebar-footer-item:hover {
-  color: #f0b334 !important;
-  background: #f1f5f9 !important;
+  color: var(--primary, #ec6100) !important;
+  background: #fff4e6 !important;
+  border-color: rgba(236, 97, 0, 0.28) !important;
+}
+
+.sidebar-footer-item.text-danger {
+  color: var(--accent, #cc2823) !important;
+  background: #fff8f7 !important;
+  border: 1px solid rgba(204, 40, 35, 0.18) !important;
+}
+
+.sidebar-footer-item.text-danger:hover {
+  color: #ffffff !important;
+  background: var(--accent, #cc2823) !important;
+  border-color: transparent !important;
+}
+
+.sidebar-footer-item.text-danger:hover .material-symbols-outlined {
+  color: #ffffff !important;
 }
 
 .sidebar-footer-item .material-symbols-outlined {
   font-size: 20px !important;
+  color: var(--primary, #ec6100) !important;
+}
+
+.sidebar-footer-item.text-danger .material-symbols-outlined {
+  color: var(--accent, #cc2823) !important;
 }
 
 /* =========================================================
@@ -1144,6 +1358,19 @@ body {
   }
 }
 
+@media (max-width: 576px) {
+  .unified-modern-header .header-right-actions .itemswrp,
+  .unified-modern-header .header-right-actions .top_accounts_wrap,
+  .unified-modern-header .top-nav-item.search-icon,
+  .unified-modern-header .top-nav-item.cart-icon,
+  .unified-modern-header .modern-header-login-btn {
+    display: none !important;
+  }
+  .unified-modern-header .header-right-actions {
+    gap: 0 !important;
+  }
+}
+
 @media (max-width: 575.98px) {
   .container, .container-fluid, .container-xxl {
     padding-left: 14px !important;
@@ -1447,19 +1674,52 @@ body {
 </script>
 
 @if (auth()->guard('web')->check() || auth()->check())
-<!-- Logout Confirmation Modal -->
+<!-- Logout Confirmation Modal (Food Truck Theme) -->
 <div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-labelledby="logoutConfirmModalLabel" aria-hidden="true" style="z-index: 1000005;">
-  <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
-    <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden; background: #ffffff;">
-      <div class="modal-body text-center p-4">
-        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background-color: #fee2e2; color: #dc2626;">
-          <span class="material-symbols-outlined" style="font-size: 32px;">logout</span>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content logout-theme-content border-0">
+      <div class="logout-modal-hero">
+        <button
+          type="button"
+          class="logout-modal-close"
+          data-bs-dismiss="modal"
+          onclick="closeLogoutConfirmModal()"
+          aria-label="Close"
+          title="Close"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <div class="logout-modal-icon-badge" aria-hidden="true">
+          <span class="material-symbols-outlined">logout</span>
         </div>
-        <h5 class="fw-bold text-dark mb-2 font18" id="logoutConfirmModalLabel">Log Out</h5>
-        <p class="text-muted mb-4 font14">Are you sure you want to log out?</p>
-        <div class="d-flex justify-content-center gap-2">
-          <button type="button" class="btn btn-light px-4 py-2 fw-semibold text-secondary" data-bs-dismiss="modal" onclick="closeLogoutConfirmModal()" style="border-radius: 0 !important; font-size: 14px; min-width: 105px; border: 1px solid #e2e8f0;">Cancel</button>
-          <button type="button" class="btn btn-danger px-4 py-2 fw-semibold" id="confirmLogoutModalBtn" onclick="submitHeaderLogout()" style="border-radius: 0 !important; font-size: 14px; min-width: 105px; background-color: #dc2626; border-color: #dc2626;">Yes</button>
+
+        <h5 class="logout-modal-title" id="logoutConfirmModalLabel">Log Out</h5>
+      </div>
+
+      <div class="logout-modal-body">
+        <p class="logout-modal-text">
+          Are you sure you want to log out of your account? You can sign back in anytime.
+        </p>
+
+        <div class="logout-modal-actions">
+          <button
+            type="button"
+            class="logout-btn-cancel"
+            data-bs-dismiss="modal"
+            onclick="closeLogoutConfirmModal()"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="logout-btn-confirm"
+            id="confirmLogoutModalBtn"
+            onclick="submitHeaderLogout()"
+          >
+            <span class="material-symbols-outlined">logout</span>
+            Yes, Log Out
+          </button>
         </div>
       </div>
     </div>

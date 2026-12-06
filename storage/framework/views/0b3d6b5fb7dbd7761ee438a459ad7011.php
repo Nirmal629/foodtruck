@@ -26,7 +26,7 @@
 
     <?php echo $__env->make('frontend.includes.featured-category-slider', ['category' => $featuredCategory ?? null], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-    <?php echo $__env->make('frontend.includes.home-video-showcase', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <?php echo $__env->make('frontend.includes.home-video-showcase', ['foodTruckVideos' => $foodTruckVideos ?? collect()], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
     
 

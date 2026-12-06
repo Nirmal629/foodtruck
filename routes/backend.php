@@ -31,6 +31,7 @@ use App\Http\Controllers\Backend\ContentManage\{
   BannerController,
   CMSPagesController,
   CustomBannerController,
+  FoodTruckVideoController,
   HomeMenuController,
   MenuBuilderController
 };
@@ -167,6 +168,7 @@ Route::group(['middleware' => 'preventBackButton', 'prefix' => 'admin'], functio
           'users' => AdminUserController::class,
           'cms-pages' => CMSPagesController::class,
           'home-menus' => HomeMenuController::class,
+          'food-truck-videos' => FoodTruckVideoController::class,
           'newsletter' => NewsletterController::class,
           'product-categories' => CategoryController::class,
           'product-attributes' => AttributeController::class,

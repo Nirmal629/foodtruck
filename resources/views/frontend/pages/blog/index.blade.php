@@ -1,236 +1,280 @@
 @extends('frontend.layouts.app')
-@section('title', @$title)
-@push('styles')
-  <link rel="stylesheet" href="{{ asset('/public/backend/assetss/daterangepicker.css') }}">
-  <style>
-    .reset-button {
-      padding: 4px 8px;
-      height: 38px;
-    }
+@section('title', @$title ?: 'News & Blogs')
 
-    .reset-button i {
-      line-height: 1;
-    }
-  </style>
+@push('styles')
+  <link
+    href="{{ asset('public/frontend/assets/dart-scss/blog-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/blog-page.css')) }}"
+    rel="stylesheet">
 @endpush
+
 @section('content')
   @php
-    $settings = json_decode($page->settings ?? '{}', true);
+    $settings = json_decode($page->settings ?? '{}', true) ?: [];
+    $configuredImage = $settings['image'] ?? null;
+    $configuredRelativePath = $configuredImage
+      ? config('defaults.banner_image_path') . $configuredImage
+      : null;
+    $bannerRelativeFs = $configuredRelativePath
+      ? preg_replace('/^public\//', '', $configuredRelativePath)
+      : null;
+    $heroImageUrl = ($bannerRelativeFs && file_exists(public_path($bannerRelativeFs)))
+      ? asset($configuredRelativePath)
+      : asset('public/uploads/banners/1796281269_6b1113b54f4f9.png');
 
+    $rawTitle = trim((string) ($page->title ?? ''));
+    $showCustomTitle = $rawTitle !== '' && strcasecmp($rawTitle, 'Blogs') !== 0;
+    $rawContentText = trim(strip_tags((string) ($settings['content'] ?? '')));
+    $heroDesc = ($rawContentText !== '' && strcasecmp($rawContentText, 'test') !== 0)
+      ? $rawContentText
+      : 'Behind-the-scenes stories, chef recipes, seasonal street specials, and live updates straight from our rolling kitchen.';
+
+    $hasActiveFilter = request('search') || request('from_date') || request('to_date');
   @endphp
 
-  <section class="innerstaticBanner">
-    <figure>
-      <img
-        src="{{ !empty($settings['image']) ? asset(config('defaults.banner_image_path') . $settings['image']) : asset('public/frontend/assets/img/about/banner.jpg') }}"
-        alt="{{ $page->title ?? '' }}" title="{{ $page->title ?? '' }}" class="imageFit" />
-    </figure>
-    <div class="container">
-      <h1 class="fw-normal c--whitec title font64">{{ $page->title ?? 'Blogs' }}</h1>
-    </div>
-  </section>
-  <section class="scc">
-    <div class="container">
-      <!-- Filter Form -->
-      <div class="row mb-4">
-        <form id="blog-filter-form" action="{{ route('blogs') }}" method="GET">
-          <div class="row align-items-end">
-            <div class="col-lg-3 mb-2">
-              <div class="d-flex me-2">
-                <div class="input-group input-group-text font-14 bg-white" id="daterange" style="cursor: pointer;">
-                  <i class="mdi mdi-calendar-range font-14 d-flex me-2"></i>
-                  <span class="date-label">Select a Date</span>
-                </div>
-                <input type="hidden" name="from_date" id="from_date" value="{{ request('from_date') }}">
-                <input type="hidden" name="to_date"   id="to_date"   value="{{ request('to_date') }}">
-              </div>
+  <main class="blog-theme-page">
+    {{-- Full-Width Full-Image Theme Hero Section --}}
+    <section class="blog-hero-section" aria-label="Blog Showcase Hero">
+      <div class="blog-hero-shell">
+        <img
+          class="blog-hero-bg-img"
+          src="{{ $heroImageUrl }}"
+          alt="{{ $rawTitle ?: 'Food Truck News & Blogs' }}"
+          decoding="async"
+          fetchpriority="high"
+        >
+        <div class="blog-hero-overlay" aria-hidden="true"></div>
+
+        <div class="container-xxl blog-hero-inner">
+          <div class="blog-hero-content">
+            <span class="blog-hero-eyebrow">
+              <span class="material-symbols-outlined">newspaper</span>
+              Kitchen Journal &amp; Stories
+            </span>
+
+            <h1 class="blog-hero-title">
+              @if ($showCustomTitle)
+                {{ $rawTitle }}
+              @else
+                Food Truck <span class="blog-hero-accent">News &amp; Blogs</span>
+              @endif
+            </h1>
+
+            <p class="blog-hero-desc">{{ $heroDesc }}</p>
+
+            <div class="blog-hero-highlights">
+              <span class="blog-hero-chip">
+                <span class="material-symbols-outlined">local_fire_department</span>
+                Street Stories
+              </span>
+              <span class="blog-hero-chip">
+                <span class="material-symbols-outlined">restaurant</span>
+                Chef Specials
+              </span>
+              <span class="blog-hero-chip">
+                <span class="material-symbols-outlined">campaign</span>
+                Truck Updates
+              </span>
             </div>
 
-            <div class="col-lg-4 mb-2 position-relative">
-              <div class="d-flex">
-                <div class="input-group w-100">
-                  <input type="text" class="form-control font-14" placeholder="Search..." name="search"
-                          value="{{ request('search') }}">
-                  {{-- SEARCH ICON = SUBMIT BUTTON --}}
-                  <button class="btn btn-dark btn-lg" type="submit">
-                    <i class="ri-search-2-line font-18"></i>
-                  </button>
-                </div>
-
-                <button type="button" id="reset-btn" class="btn btn-dark btn-sm reset-button ms-2 {{ request('search') || request('from_date') || request('to_date') ? '' : 'd-none' }}"
-                      onclick="resetFilters()">
-                  <i class="ri-close-line font-18"></i>
-                </button>
-              </div>
-            </div>
-
-            {{-- APPLY FILTERS BUTTON REMOVED – search icon now does the job --}}
-          </div>
-          </form>
-      </div>
-      <!-- End Filter Form -->
-      {{-- <div class="row">
-        @forelse ($blogs as $item)
-          <div class="col-lg-4 mb-4">
-            <figure class="pb-2">
-              <img
-                src="{{ !empty($item->image) ? asset('public/uploads/blogs/' . $item->image) : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
-                alt="{{ $item->title }}" title="{{ $item->title }}" class="" />
-            </figure>
-            <div class="info">
-              <div class="author">
-                <span class="font16"><strong>Author:</strong> {{ userNameById('admin', $item->created_by) }}, </span>
-                <br>
-                <span class="font16"><strong>Created On:</strong>
-                  {{ \Carbon\Carbon::parse($item->created_at)->format('d M, Y') }}</span>
-              </div>
-              <h5 class="fw-normal c--blackc font25 mb-0 py-4">{{ $item->title }}</h5>
-              <p class="font16">
-                @php
-                  $description = $item->short_description ?? '';
-                  $description =
-                      !empty($description) && strlen($description) > 100
-                          ? substr($description, 0, 100) . '...'
-                          : $description;
-                @endphp
-                {!! $description !!}
-              </p>
-              <a href="{{ route('blog.details', $item->slug) }}" class="btn btn-outline-dark">Read More</a>
-            </div>
-          </div>
-        @empty
-          <div class="col-12">
-            <p>No blogs found.</p>
-          </div>
-        @endforelse
-        <!-- Pagination -->
-        <div class="col-12">
-          <div class="d-flex justify-content-center mt-4">
-            {{ $blogs->links() }}
+            <a href="#blog-toolbar-section" class="blog-hero-cta">
+              Browse Articles
+              <span class="material-symbols-outlined">arrow_downward</span>
+            </a>
           </div>
         </div>
-      </div> --}}
+      </div>
+    </section>
 
-      <div id="blog-list-container">
-          @include('frontend.pages.blog.blog-list')
+    <div class="container-xxl" id="blog-toolbar-section">
+      {{-- Fast Lightweight Filter Toolbar (Zero heavy daterangepicker / moment.js overhead) --}}
+      <div class="blog-toolbar-card">
+        <form id="blog-filter-form" action="{{ route('blogs') }}" method="GET">
+          <div class="blog-filter-grid">
+            <div class="blog-search-col">
+              <label for="blog_search_input" class="blog-filter-label">Search Articles</label>
+              <div class="blog-search-box">
+                <input
+                  type="text"
+                  id="blog_search_input"
+                  name="search"
+                  class="blog-filter-input"
+                  placeholder="Search by article title..."
+                  value="{{ request('search') }}"
+                >
+                <div class="blog-search-submit" type="submit" aria-label="Search blogs" title="Search">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="from_date" class="blog-filter-label">From Date</label>
+              <input
+                type="date"
+                name="from_date"
+                id="from_date"
+                class="blog-filter-input js-blog-date-input"
+                value="{{ request('from_date') }}"
+              >
+            </div>
+
+            <div>
+              <label for="to_date" class="blog-filter-label">To Date</label>
+              <input
+                type="date"
+                name="to_date"
+                id="to_date"
+                class="blog-filter-input js-blog-date-input"
+                value="{{ request('to_date') }}"
+              >
+            </div>
+
+            <div class="blog-filter-actions">
+              <button
+                type="button"
+                id="reset-btn"
+                class="blog-btn-reset {{ $hasActiveFilter ? '' : 'd-none' }}"
+                onclick="resetFilters()"
+              >
+                <span class="material-symbols-outlined">close</span>
+                Reset
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
 
+      <div id="blog-list-container">
+        @include('frontend.pages.blog.blog-list')
+      </div>
     </div>
-  </section>
+  </main>
 @endsection
 
-@push('styles')
-    <style>
-      #blog-list-container img{
-        width: 100%;
-        height: 350px;
-      }
-    </style>
-@endpush
 @push('scripts')
-<script src="{{ asset('/public/backend/assetss/js/moment.min.js') }}"></script>
-<script src="{{ asset('/public/backend/assetss/js/daterangepicker.js') }}"></script>
-
 <script>
-    // ---------- 1. Load blogs via AJAX ----------
-    function loadBlogs(url = null) {
-        const $form = $('#blog-filter-form');
-        const data  = $form.serialize();
-        const targetUrl = url ?? $form.attr('action');
+  (function () {
+    const form = document.getElementById('blog-filter-form');
+    const container = document.getElementById('blog-list-container');
+    const resetBtn = document.getElementById('reset-btn');
+    const fromInput = document.getElementById('from_date');
+    const toInput = document.getElementById('to_date');
+    const searchInput = document.getElementById('blog_search_input');
 
-        $.ajax({
-            url: targetUrl,
-            data: data,
-            method: 'GET',
-            success: function (response) {
-                $('#blog-list-container').html(response.html);
-                attachPagination();
-            },
-            error: function () {
-              iziNotify("Oops!", 'Failed to load blogs. Please try again.', "error");
-            }
+    if (!form || !container) {
+      return;
+    }
+
+    let activeController = null;
+
+    function toggleResetVisibility() {
+      if (!resetBtn) {
+        return;
+      }
+      const hasFilter = Boolean(
+        (searchInput && searchInput.value.trim()) ||
+        (fromInput && fromInput.value) ||
+        (toInput && toInput.value)
+      );
+      resetBtn.classList.toggle('d-none', !hasFilter);
+    }
+
+    function loadBlogs(targetUrl = null, pushState = true) {
+      if (activeController) {
+        activeController.abort();
+      }
+      activeController = new AbortController();
+
+      const params = new URLSearchParams(new FormData(form));
+      for (const [k, v] of [...params.entries()]) {
+        if (!v || !v.trim()) {
+          params.delete(k);
+        }
+      }
+
+      let requestUrl;
+      if (targetUrl) {
+        requestUrl = new URL(targetUrl, window.location.origin);
+      } else {
+        requestUrl = new URL(form.getAttribute('action') || window.location.pathname, window.location.origin);
+        requestUrl.search = params.toString();
+      }
+
+      container.classList.add('is-loading');
+
+      fetch(requestUrl.toString(), {
+        method: 'GET',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Accept': 'application/json'
+        },
+        signal: activeController.signal
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Request failed');
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          if (typeof data.html === 'string') {
+            container.innerHTML = data.html;
+          }
+          if (pushState && window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', requestUrl.toString());
+          }
+          toggleResetVisibility();
+        })
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            return;
+          }
+          if (typeof iziNotify === 'function') {
+            iziNotify('Oops!', 'Failed to load blogs. Please try again.', 'error');
+          }
+        })
+        .finally(function () {
+          container.classList.remove('is-loading');
         });
     }
 
-    // ---------- 2. Form submit (search icon) ----------
-    $('#blog-filter-form').on('submit', function (e) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      loadBlogs();
+    });
+
+    [fromInput, toInput].forEach(function (input) {
+      if (input) {
+        input.addEventListener('change', function () {
+          loadBlogs();
+        });
+      }
+    });
+
+    /* Single delegated listener handles both initial & AJAX-refreshed pagination links */
+    container.addEventListener('click', function (e) {
+      const link = e.target.closest('nav a');
+      if (!link) {
+        return;
+      }
+      const href = link.getAttribute('href');
+      if (href && href !== '#') {
         e.preventDefault();
-        loadBlogs();
-        $('#reset-btn').removeClass('d-none');
+        loadBlogs(href);
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
-    // ---------- 3. Date range picker ----------
-    var from = "{{ request('from_date') }}";
-    var to   = "{{ request('to_date') }}";
-
-    var start = from ? moment(from) : moment();
-    var end   = to   ? moment(to)   : moment();
-
-    function cb(start, end) {
-        $('#daterange .date-label').html(start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-        $('#from_date').val(start.format('YYYY-MM-DD'));
-        $('#to_date').val(end.format('YYYY-MM-DD'));
-    }
-
-    $('#daterange').daterangepicker({
-        autoUpdateInput: false,
-        startDate: start,
-        endDate: end,
-        locale: { cancelLabel: 'Clear' },
-        ranges: {
-            'Today': [moment(), moment()],
-            'Yesterday': [moment().subtract(1,'days'), moment().subtract(1,'days')],
-            'Last 7 Days': [moment().subtract(6,'days'), moment()],
-            'Last 30 Days': [moment().subtract(29,'days'), moment()],
-            'This Month': [moment().startOf('month'), moment().endOf('month')],
-            'Last Month': [moment().subtract(1,'month').startOf('month'), moment().subtract(1,'month').endOf('month')]
-        }
-    }, cb);
-
-    $('#daterange').on('apply.daterangepicker', function (ev, picker) {
-        cb(picker.startDate, picker.endDate);
-        loadBlogs();           // auto-submit
-        $('#reset-btn').removeClass('d-none'); // Show reset button
-    });
-
-    $('#daterange').on('cancel.daterangepicker', function () {
-        $('#daterange .date-label').html('Select a Date');
-        $('#from_date').val('');
-        $('#to_date').val('');
-        loadBlogs();
-        $('#reset-btn').removeClass('d-none'); // Still show reset button
-    });
-
-    if (from && to) cb(moment(from), moment(to));
-
-    // ---------- 4. Reset ----------
     window.resetFilters = function () {
-        $('#from_date, #to_date').val('');
-        $('#daterange .date-label').html('Select a Date');
-        $('input[name="search"]').val('');
-        loadBlogs('{{ route('blogs') }}');
-        $('#reset-btn').addClass('d-none'); // Hide reset button again
+      if (fromInput) fromInput.value = '';
+      if (toInput) toInput.value = '';
+      if (searchInput) searchInput.value = '';
+      loadBlogs('{{ route('blogs') }}');
     };
 
-    // ---------- 5. Pagination (delegated & safe) ----------
-    function attachPagination() {
-        $(document).off('click', '#blog-list-container nav[aria-label="Pagination"] a');
-        $(document).on('click', '#blog-list-container nav[aria-label="Pagination"] a', function (e) {
-            e.preventDefault();
-            const url = $(this).attr('href');
-            if (url && url !== '#') {
-                loadBlogs(url);
-                // $('#reset-btn').removeClass('d-none');
-            }
-        });
-    }
-
-    // Initial attach
-    attachPagination();
-
-    // Optional: back/forward button support
-    $(window).on('popstate', function () {
-        loadBlogs(location.href);
+    window.addEventListener('popstate', function () {
+      loadBlogs(window.location.href, false);
     });
+  })();
 </script>
 @endpush

@@ -101,7 +101,7 @@
 
     @include('frontend.includes.featured-category-slider', ['category' => $featuredCategory ?? null])
 
-    @include('frontend.includes.home-video-showcase')
+    @include('frontend.includes.home-video-showcase', ['foodTruckVideos' => $foodTruckVideos ?? collect()])
 
     {{-- @include('frontend.includes.get-in-touch') --}}
 
