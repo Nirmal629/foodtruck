@@ -4,7 +4,7 @@
 @endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[0] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.submodules'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.submodules'" :headerFilters="true" :filterModalTarget="'#submoduleFilterModal'">
     <livewire:system.sub-module-table />
   </x-list-card>
 @endsection

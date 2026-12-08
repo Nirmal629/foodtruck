@@ -33,6 +33,20 @@
     </div>
   </div>
   <div class="card-body">
+    <div class="chart-summary-strip" id="salesStatusSummary">
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Total Revenue</span>
+        <strong class="chart-summary-value" id="salesSummaryRevenue">--</strong>
+      </div>
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Paid Orders</span>
+        <strong class="chart-summary-value" id="salesSummaryOrders">--</strong>
+      </div>
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Avg Order Value</span>
+        <strong class="chart-summary-value" id="salesSummaryAov">--</strong>
+      </div>
+    </div>
     <div id="salesStatusChart"></div>
   </div>
 </div>
@@ -79,21 +93,125 @@
           })
           .then(r => r.ok ? r.json() : Promise.reject(r))
           .then(options => {
-            if (options.dataLabels) options.dataLabels.formatter = val => val?.toLocaleString() || '';
-            if (options.yaxis)(Array.isArray(options.yaxis) ? options.yaxis : [options.yaxis]).forEach(axis => {
-              if (axis.labels) axis.labels.formatter = val => val?.toLocaleString() || '';
-            });
-            options.tooltip = {
-              y: {
-                formatter: (val, {
-                    seriesIndex
-                  }) =>
-                  Number(val).toLocaleString(undefined, {
-                    minimumFractionDigits: seriesIndex === 0 ? 2 : 0,
-                    maximumFractionDigits: seriesIndex === 0 ? 2 : 0
+            const getPointVal = v => Array.isArray(v) ? Number(v[1] || 0) : Number(v || 0);
+            const revEl = document.getElementById('salesSummaryRevenue');
+            const ordEl = document.getElementById('salesSummaryOrders');
+            const aovEl = document.getElementById('salesSummaryAov');
+            const salesArr = (options.series && options.series[0] && Array.isArray(options.series[0].data)) ? options.series[0].data : [];
+            const ordersArr = (options.series && options.series[1] && Array.isArray(options.series[1].data)) ? options.series[1].data : [];
+            const totalRev = salesArr.reduce((acc, v) => acc + getPointVal(v), 0);
+            const totalOrders = ordersArr.reduce((acc, v) => acc + getPointVal(v), 0);
+            const avgOrder = totalOrders > 0 ? (totalRev / totalOrders) : 0;
+            const isDaily = options.meta?.granularity === 'daily';
+
+            if (revEl) revEl.textContent = '₹ ' + totalRev.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (ordEl) ordEl.textContent = totalOrders.toLocaleString('en-IN');
+            if (aovEl) aovEl.textContent = '₹ ' + avgOrder.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const hasData = Array.isArray(options.series) && options.series.some(
+              s => Array.isArray(s.data) && s.data.some(v => getPointVal(v) > 0)
+            );
+            if (!hasData) {
+              if (chart) {
+                chart.destroy();
+                chart = null;
+              }
+              chartElement.innerHTML = '<div class="dashboard-chart-empty"><i class="mdi mdi-chart-line"></i><span>No sales recorded in selected period</span></div>';
+              return;
+            }
+            chartElement.innerHTML = '';
+            if (options.series[0]) options.series[0].name = 'Revenue (₹)';
+            if (options.series[1]) options.series[1].name = 'Paid Orders';
+            options.colors = ['#182230', '#0f766e'];
+            options.chart = Object.assign({}, options.chart || {}, {
+              height: 315,
+              zoom: {
+                enabled: true,
+                type: 'x',
+                autoScaleYaxis: false
+              },
+              toolbar: Object.assign({}, options.chart?.toolbar || {}, {
+                show: true,
+                offsetY: -2,
+                autoSelected: 'zoom',
+                export: Object.assign({}, options.chart?.toolbar?.export || {}, {
+                  csv: Object.assign({}, options.chart?.toolbar?.export?.csv || {}, {
+                    headerCategory: isDaily ? 'Date' : 'Month',
+                    dateFormatter: ts => isDaily ? moment.utc(ts).format('YYYY-MM-DD') : moment.utc(ts).format('MMM YYYY')
                   })
+                }),
+                tools: {
+                  download: false,
+                  selection: true,
+                  zoom: true,
+                  zoomin: true,
+                  zoomout: true,
+                  pan: true,
+                  reset: true
+                }
+              })
+            });
+            options.xaxis = Object.assign({}, options.xaxis || {}, {
+              type: 'datetime',
+              tooltip: { enabled: false },
+              labels: {
+                datetimeUTC: true,
+                datetimeFormatter: {
+                  year: 'yyyy',
+                  month: 'MMM',
+                  day: 'dd MMM',
+                  hour: 'dd MMM'
+                }
+              }
+            });
+            options.plotOptions = Object.assign({}, options.plotOptions || {}, {
+              bar: { columnWidth: isDaily ? '58%' : '46%', borderRadius: 4 }
+            });
+            options.dataLabels = {
+              enabled: true,
+              enabledOnSeries: [0, 1],
+              formatter: (val, { seriesIndex }) => {
+                const num = Number(val || 0);
+                if (num <= 0) return '';
+                return seriesIndex === 0
+                  ? '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                  : num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
               }
             };
+            options.yaxis = [
+              {
+                title: { text: 'Revenue (₹)' },
+                min: 0,
+                labels: {
+                  formatter: val => '₹' + Number(val).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                }
+              },
+              {
+                opposite: true,
+                title: { text: 'Paid Orders' },
+                min: 0,
+                labels: {
+                  formatter: val => Number(val).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                }
+              }
+            ];
+            options.tooltip = {
+              shared: true,
+              intersect: false,
+              x: {
+                format: isDaily ? 'dd MMM yyyy' : 'MMMM yyyy'
+              },
+              y: {
+                formatter: (val, { seriesIndex }) => seriesIndex === 0
+                  ? '₹ ' + Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                  : Number(val || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 }) + ' orders'
+              }
+            };
+            options.legend = Object.assign({}, options.legend || {}, {
+              position: 'top',
+              horizontalAlign: 'left',
+              offsetY: 2
+            });
             if (chart) chart.destroy();
             chart = new ApexCharts(chartElement, options);
             chart.render();

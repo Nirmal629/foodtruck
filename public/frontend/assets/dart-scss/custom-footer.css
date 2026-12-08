@@ -43,17 +43,24 @@
 .modern-theme-footer .footer-brand-logo {
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(236, 97, 0, 0.14);
-  box-shadow: 0 8px 20px -10px rgba(138, 63, 25, 0.18);
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid rgba(236, 97, 0, 0.22);
+  box-shadow: 0 10px 24px -12px rgba(138, 63, 25, 0.24);
 }
 
 .modern-theme-footer .footer-brand-logo img {
-  max-height: 62px;
+  height: auto;
+  max-height: 68px;
   width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 6px;
   display: block;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.04) saturate(1.04);
 }
 
 .modern-theme-footer .cdc_text {

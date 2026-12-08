@@ -12,10 +12,12 @@ class ListCard extends Component
   public $addBtn;
   public $exportUrl;
   public $addBtnShow;
+  public $headerFilters;
+  public $filterModalTarget;
   /**
    * Create a new component instance.
    */
-  public function __construct(string $cardHeader = '', string $baseRoute = '', bool $addBtnShow = true)
+  public function __construct(string $cardHeader = '', string $baseRoute = '', bool $addBtnShow = true, bool $headerFilters = false, string $filterModalTarget = '')
   {
     $this->cardHeader = $cardHeader;
     if ($baseRoute != '') {
@@ -28,6 +30,8 @@ class ListCard extends Component
 
 
     $this->addBtnShow = $addBtnShow;
+    $this->headerFilters = $headerFilters;
+    $this->filterModalTarget = $filterModalTarget;
   }
 
   /**

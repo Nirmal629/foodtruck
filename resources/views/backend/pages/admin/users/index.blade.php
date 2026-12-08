@@ -3,7 +3,7 @@
 @endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.users'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.users'" :headerFilters="true">
     <livewire:admin.admin-user-table />
   </x-list-card>
 @endsection

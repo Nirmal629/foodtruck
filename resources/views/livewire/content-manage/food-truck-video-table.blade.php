@@ -1,163 +1,168 @@
 <div>
-  <div class="d-flex filter-small justify-content-end align-items-center mb-2">
-    <div class="d-flex me-2">
-      <div class="input-group input-group-text font-14 bg-white" id="reportrange" wire:ignore>
-        <i class="mdi mdi-calendar-range font-14 d-flex me-2"></i>
-        <span class=""></span>
-      </div>
-    </div>
-
-    @include('livewire.includes.datatable-search')
-  </div>
-
-  @include('livewire.includes.datatable-pagecount')
-
-  <div class="table-responsive">
-    <table class="table table-centered mb-0">
-      @php
-        $canEdit = hasUserPermission('admin.food-truck-videos.edit');
-        $canDelete = hasUserPermission('admin.food-truck-videos.delete');
-      @endphp
-      <thead>
-        <tr>
-          <th>Sl.</th>
-          <th>Action</th>
-          <th>Preview</th>
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'title',
-              'displayName' => 'Title',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'badge',
-              'displayName' => 'Badge / Tag',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'sort_order',
-              'displayName' => 'Order',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'status',
-              'displayName' => 'Status',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'created_by',
-              'displayName' => 'Created By',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'updated_by',
-              'displayName' => 'Updated By',
-          ])
-        </tr>
-      </thead>
-      <tbody>
-        @if ($videos->count() > 0)
-          @foreach ($videos as $item)
-            @php $hashedID = Hashids::encode($item->id); @endphp
-            <tr id="row_{{ $hashedID }}">
-              <td>{{ $serialNumber++ }}</td>
-              <td class="table-action">
-                <div class="d-flex">
-                  <a href="{{ $canEdit ? route('admin.food-truck-videos.edit', $hashedID) : 'javascript:void(0);' }}"
-                    class="action-icon text-info {{ $canEdit ? '' : 'disabled-link' }}" title="Edit">
-                    <i class="ri-pencil-line"></i>
-                  </a>
-                  <a href="javascript:void(0);" class="action-icon text-danger {{ $canDelete ? '' : 'disabled-link' }}"
-                    title="Delete" onclick="{{ $canDelete ? 'deleteRecord(' . json_encode($hashedID) . ')' : '' }}">
-                    <i class="ri-delete-bin-line"></i>
-                  </a>
-                </div>
-              </td>
-              <td>
-                <button
-                  type="button"
-                  class="btn p-0 border-0 position-relative rounded overflow-hidden js-admin-video-preview"
-                  style="width: 78px; height: 52px; background: #1a0f0a;"
-                  data-video-url="{{ $item->video_url }}"
-                  data-poster-url="{{ $item->poster_url }}"
-                  data-video-title="{{ $item->title }}"
-                  title="Preview Video"
-                >
-                  <img
-                    src="{{ $item->poster_thumbnail_url }}"
-                    alt="{{ $item->title }}"
-                    loading="lazy"
-                    style="width: 100%; height: 100%; object-fit: cover; opacity: 0.88;"
-                  />
-                  <span
-                    class="position-absolute top-50 start-50 translate-middle d-inline-flex align-items-center justify-content-center rounded-circle text-white"
-                    style="width: 24px; height: 24px; background: rgba(236, 97, 0, 0.92);"
-                  >
-                    <i class="ri-play-fill" style="font-size: 13px; margin-left: 1px;"></i>
-                  </span>
-                </button>
-              </td>
-              <td>
-                <div class="fw-semibold text-dark">{{ $item->title }}</div>
-                <small class="text-muted d-block text-truncate" style="max-width: 240px;">
-                  {{ $item->description }}
-                </small>
-              </td>
-              <td>
-                <span class="badge bg-light text-dark border mb-1">{{ $item->badge }}</span>
-                <div class="small text-muted">{{ $item->tag }}</div>
-              </td>
-              <td>{{ $item->sort_order }}</td>
-              <td>
-                <div class="d-flex justify-content-start align-items-center">
-                  <span
-                    class="badge badge-{{ $item->status ? 'success' : 'danger' }}-lighten"
-                    title="{{ $item->status ? 'Active' : 'Inactive' }}"
-                    id="status_{{ $hashedID }}"
-                    @if ($canEdit)
-                      role="button"
-                      tabindex="0"
-                      onclick="changeStatus('{{ $hashedID }}')"
-                    @endif
-                  >
-                    {{ $item->status ? 'Active' : 'Inactive' }}
-                  </span>
-                </div>
-              </td>
-              <td class="updatedby">
-                <div class="thumb">
-                  <span class="account-user-avatar">
-                    <img src="{{ userImageById('admin', $item->created_by)['thumbnail'] }}" alt="user-image"
-                      width="32" class="rounded-circle">
-                  </span>
-                  <div class="inf">
-                    {{ $item->created_by ? userNameById('admin', $item->created_by) : 'System' }}
-                    <span>{{ convertDateTimeHours($item->created_at) }}</span>
+  <div class="order-summary-table-wrap">
+    <div class="table-responsive">
+      <table class="table table-centered mb-0">
+        @php
+          $canEdit = hasUserPermission('admin.food-truck-videos.edit');
+          $canDelete = hasUserPermission('admin.food-truck-videos.delete');
+        @endphp
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Action</th>
+            <th>Preview</th>
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'title',
+                'displayName' => 'Title',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'badge',
+                'displayName' => 'Badge / Tag',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'sort_order',
+                'displayName' => 'Order',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'status',
+                'displayName' => 'Status',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'created_by',
+                'displayName' => 'Created By',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'updated_by',
+                'displayName' => 'Updated By',
+            ])
+          </tr>
+        </thead>
+        <tbody>
+          @if ($videos->count() > 0)
+            @foreach ($videos as $item)
+              @php $hashedID = Hashids::encode($item->id); @endphp
+              <tr id="row_{{ $hashedID }}">
+                <td>{{ $serialNumber++ }}</td>
+                <td class="table-action">
+                  <div class="d-flex">
+                    <a href="{{ $canEdit ? route('admin.food-truck-videos.edit', $hashedID) : 'javascript:void(0);' }}"
+                      class="action-icon text-info {{ $canEdit ? '' : 'disabled-link' }}" title="Edit">
+                      <i class="ri-pencil-line"></i>
+                    </a>
+                    <a href="javascript:void(0);" class="action-icon text-danger {{ $canDelete ? '' : 'disabled-link' }}"
+                      title="Delete" onclick="{{ $canDelete ? 'deleteRecord(' . json_encode($hashedID) . ')' : '' }}">
+                      <i class="ri-delete-bin-line"></i>
+                    </a>
                   </div>
-                </div>
-              </td>
-              <td class="updatedby">
-                <div class="thumb">
-                  <span class="account-user-avatar">
-                    <img src="{{ userImageById('admin', $item->updated_by)['thumbnail'] }}" alt="user-image"
-                      width="32" class="rounded-circle">
-                  </span>
-                  <div class="inf">
-                    {{ $item->updated_by ? userNameById('admin', $item->updated_by) : 'System' }}
-                    <span>{{ convertDateTimeHours($item->updated_at) }}</span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn p-0 border-0 position-relative rounded overflow-hidden js-admin-video-preview"
+                    style="width: 78px; height: 52px; background: #1a0f0a;"
+                    data-video-url="{{ $item->video_url }}"
+                    data-poster-url="{{ $item->poster_url }}"
+                    data-video-title="{{ $item->title }}"
+                    title="Preview Video"
+                  >
+                    <img
+                      src="{{ $item->poster_thumbnail_url }}"
+                      alt="{{ $item->title }}"
+                      loading="lazy"
+                      style="width: 100%; height: 100%; object-fit: cover; opacity: 0.88;"
+                    />
+                    <span
+                      class="position-absolute top-50 start-50 translate-middle d-inline-flex align-items-center justify-content-center rounded-circle text-white"
+                      style="width: 24px; height: 24px; background: rgba(236, 97, 0, 0.92);"
+                    >
+                      <i class="ri-play-fill" style="font-size: 13px; margin-left: 1px;"></i>
+                    </span>
+                  </button>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">{{ $item->title }}</div>
+                  <small class="text-muted d-block text-truncate" style="max-width: 240px;">
+                    {{ $item->description }}
+                  </small>
+                </td>
+                <td>
+                  <span class="badge bg-light text-dark border mb-1">{{ $item->badge }}</span>
+                  <div class="small text-muted">{{ $item->tag }}</div>
+                </td>
+                <td>{{ $item->sort_order }}</td>
+                <td>
+                  <div class="d-flex justify-content-start align-items-center">
+                    <span
+                      class="badge badge-{{ $item->status ? 'success' : 'danger' }}-lighten"
+                      title="{{ $item->status ? 'Active' : 'Inactive' }}"
+                      id="status_{{ $hashedID }}"
+                      @if ($canEdit)
+                        role="button"
+                        tabindex="0"
+                        onclick="changeStatus('{{ $hashedID }}')"
+                      @endif
+                    >
+                      {{ $item->status ? 'Active' : 'Inactive' }}
+                    </span>
                   </div>
+                </td>
+                <td class="updatedby">
+                  <div class="thumb">
+                    <span class="account-user-avatar">
+                      <img src="{{ userImageById('admin', $item->created_by)['thumbnail'] }}" alt="user-image"
+                        width="32" class="rounded-circle">
+                    </span>
+                    <div class="inf">
+                      {{ $item->created_by ? userNameById('admin', $item->created_by) : 'System' }}
+                      <span>{{ convertDateTimeHours($item->created_at) }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="updatedby">
+                  <div class="thumb">
+                    <span class="account-user-avatar">
+                      <img src="{{ userImageById('admin', $item->updated_by)['thumbnail'] }}" alt="user-image"
+                        width="32" class="rounded-circle">
+                    </span>
+                    <div class="inf">
+                      {{ $item->updated_by ? userNameById('admin', $item->updated_by) : 'System' }}
+                      <span>{{ convertDateTimeHours($item->updated_at) }}</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            @endforeach
+          @else
+            <tr>
+              <td colspan="9" class="table-empty-cell">
+                <div class="table-empty-card">
+                  <div class="table-empty-icon">
+                    <i class="mdi mdi-video-outline"></i>
+                  </div>
+                  <h6 class="table-empty-title">No Food Truck Videos Found</h6>
+                  <p class="table-empty-desc">No video records match the current date range or search filter.</p>
                 </div>
               </td>
             </tr>
-          @endforeach
-        @else
-          <tr>
-            <td colspan="9">
-              <div role="alert" class="alert alert-warning text-center mb-0">
-                No Food Truck Videos found.
-              </div>
-            </td>
-          </tr>
-        @endif
-      </tbody>
-    </table>
+          @endif
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer-bar">
+      <div class="table-footer-rows">
+        <label class="mb-0 fw-semibold">Show rows:</label>
+        <select class="form-select w-auto" wire:model.live.delay="perPage">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div class="table-footer-pagination">
+        {{ $videos->links('vendor.livewire.bootstrap') }}
+      </div>
+    </div>
   </div>
-
-  {{ $videos->links('vendor.livewire.bootstrap') }}
 
   {{-- On-Demand Video Preview Modal (Zero video preloading in table rows) --}}
   <div class="modal fade" id="adminFoodTruckVideoPreviewModal" tabindex="-1" aria-hidden="true" wire:ignore>

@@ -141,15 +141,59 @@ class DashboardService
 
   public function getRevenue($dateRange)
   {
-    $monthlyData = Order::revenueGenerate([$dateRange->start_date, $dateRange->end_date . ' 23:59:59']);
-    $categories = [];
-    $orderCounts = [];
-    $totalSales = [];
+    $start = Carbon::parse($dateRange->start_date)->startOfDay();
+    $end = Carbon::parse($dateRange->end_date)->endOfDay();
+    $isDaily = $start->diffInDays($end) <= 45;
 
-    foreach ($monthlyData as $row) {
-      $categories[] = $row->month_name;
-      $orderCounts[] = (int) $row->order_count;
-      $totalSales[] = (float) $row->total_sales;
+    if ($isDaily) {
+      $rows = Order::query()
+        ->selectRaw('DATE(created_at) as period_key')
+        ->selectRaw('COUNT(*) as order_count')
+        ->selectRaw('SUM(net_total) as total_sales')
+        ->where('payment_status', 1)
+        ->whereIn('order_status', [1, 5])
+        ->whereBetween('created_at', [$start, $end])
+        ->groupByRaw('DATE(created_at)')
+        ->orderByRaw('DATE(created_at)')
+        ->get()
+        ->keyBy('period_key');
+
+      $totalSales = [];
+      $orderCounts = [];
+      $cursor = $start->copy();
+      while ($cursor->lte($end)) {
+        $key = $cursor->format('Y-m-d');
+        $ts = Carbon::createFromFormat('Y-m-d H:i:s', $key . ' 12:00:00', 'UTC')->getTimestampMs();
+        $row = $rows->get($key);
+        $totalSales[] = [$ts, $row ? round((float) $row->total_sales, 2) : 0];
+        $orderCounts[] = [$ts, $row ? (int) $row->order_count : 0];
+        $cursor->addDay();
+      }
+    } else {
+      $rows = Order::query()
+        ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as period_key")
+        ->selectRaw('COUNT(*) as order_count')
+        ->selectRaw('SUM(net_total) as total_sales')
+        ->where('payment_status', 1)
+        ->whereIn('order_status', [1, 5])
+        ->whereBetween('created_at', [$start, $end])
+        ->groupByRaw("DATE_FORMAT(created_at, '%Y-%m')")
+        ->orderByRaw("DATE_FORMAT(created_at, '%Y-%m')")
+        ->get()
+        ->keyBy('period_key');
+
+      $totalSales = [];
+      $orderCounts = [];
+      $cursor = $start->copy()->startOfMonth();
+      $endMonth = $end->copy()->startOfMonth();
+      while ($cursor->lte($endMonth)) {
+        $key = $cursor->format('Y-m');
+        $ts = Carbon::createFromFormat('Y-m-d H:i:s', $key . '-15 12:00:00', 'UTC')->getTimestampMs();
+        $row = $rows->get($key);
+        $totalSales[] = [$ts, $row ? round((float) $row->total_sales, 2) : 0];
+        $orderCounts[] = [$ts, $row ? (int) $row->order_count : 0];
+        $cursor->addMonthNoOverflow();
+      }
     }
 
     return response()->json([
@@ -165,40 +209,59 @@ class DashboardService
           'data' => $orderCounts
         ]
       ],
+      'meta' => [
+        'granularity' => $isDaily ? 'daily' : 'monthly',
+      ],
       'chart' => [
-        'height' => 350,
+        'height' => 340,
         'type' => 'line',
+        'zoom' => [
+          'enabled' => true,
+          'type' => 'x',
+          'autoScaleYaxis' => false,
+        ],
         'toolbar' => [
           'show' => true,
+          'autoSelected' => 'zoom',
           'export' => [
             'csv' => [
               'filename' => 'revenue-overview-' . date('Y-m-d H:i:s')
             ],
           ],
           'tools' => [
-            'download' => false
+            'download' => false,
+            'selection' => true,
+            'zoom' => true,
+            'zoomin' => true,
+            'zoomout' => true,
+            'pan' => true,
+            'reset' => true,
           ]
         ]
       ],
       'stroke' => [
-        'width' => [0, 4]  // No stroke for column, 4px for line
+        'width' => [0, 3],
+        'curve' => 'smooth',
+      ],
+      'markers' => [
+        'size' => [0, 4],
       ],
       'dataLabels' => [
         'enabled' => true
       ],
       'xaxis' => [
-        'categories' => $categories
+        'type' => 'datetime',
       ],
       'yaxis' => [
         [
-          'title' => ['text' => 'Total Sales']
+          'title' => ['text' => 'Revenue (₹)']
         ],
         [
           'opposite' => true,
           'title' => ['text' => 'Order Count']
         ]
       ],
-      'colors' => ['#0062d0', '#00E396'],
+      'colors' => ['#182230', '#0f766e'],
       'legend' => [
         'position' => 'top',
         'horizontalAlign' => 'left'

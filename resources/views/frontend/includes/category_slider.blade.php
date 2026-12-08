@@ -1,3 +1,38 @@
+@php
+  $requestedCategoryId = request()->query('category_id');
+
+  // Fetch active dishes uploaded from Admin -> Products (cached filter categories + eager-loaded dishes)
+  $latestProductsQuery = \App\Models\ProductVariant::where('status', 1)
+      ->whereHas('product', static function ($q) use ($requestedCategoryId) {
+          $q->where('status', 1)->whereNull('deleted_at');
+          if ($requestedCategoryId) {
+              $q->where('category_id', $requestedCategoryId);
+          }
+      })
+      ->with([
+          'product',
+          'images' => static function ($q) {
+              $q->orderByDesc('is_default')->orderBy('id')->with('gallery');
+          },
+          'inventory',
+      ])
+      ->orderByDesc('id');
+
+  $latestProducts = $latestProductsQuery->paginate(12)->appends(request()->query());
+
+  $filterCategories = \Illuminate\Support\Facades\Cache::remember(
+      'frontend_menu_filter_categories',
+      now()->addHours(2),
+      static function () {
+          return \App\Models\ProductCategory::where('status', 1)
+              ->where('parent_id', 0)
+              ->whereHas('products', static fn($q) => $q->where('status', 1)->whereNull('deleted_at'))
+              ->with(['children' => static fn($q) => $q->where('status', 1)])
+              ->get();
+      }
+  );
+@endphp
+
 <section class="furniture__products_scroller_wrap flow-rootX3 menu-catalogue-section">
   <div class="container-xxl">
     <div class="menu-catalogue-header">
@@ -10,56 +45,39 @@
         </p>
       </div>
 
-      <div class="position-relative d-inline-block">
-        <button class="filter-btn-custom rounded-pill d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="modal" data-bs-target="#filterOffcanvas" aria-controls="filterOffcanvas">
-          <span class="material-symbols-outlined" style="font-size: 20px;">filter_alt</span>
-          <span>Filter Menu</span>
-        </button>
-        @if(request()->has('category_id'))
-          <a href="{{ url()->current() }}" class="position-absolute top-0 start-100 translate-middle badge rounded-pill filter-clear-badge d-flex align-items-center justify-content-center p-1 text-decoration-none shadow" title="Clear Filter">
-            <span class="material-symbols-outlined" style="font-size: 14px; font-weight: bold;">close</span>
-          </a>
-        @endif
-      </div>
+      @if ($filterCategories->isNotEmpty() || request()->has('category_id'))
+        <div class="position-relative d-inline-block">
+          <button class="filter-btn-custom rounded-pill d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="modal" data-bs-target="#filterOffcanvas" aria-controls="filterOffcanvas">
+            <span class="material-symbols-outlined" style="font-size: 20px;">filter_alt</span>
+            <span>Filter Menu</span>
+          </button>
+          @if(request()->has('category_id'))
+            <a href="{{ url()->current() }}" class="position-absolute top-0 start-100 translate-middle badge rounded-pill filter-clear-badge d-flex align-items-center justify-content-center p-1 text-decoration-none shadow" title="Clear Filter">
+              <span class="material-symbols-outlined" style="font-size: 14px; font-weight: bold;">close</span>
+            </a>
+          @endif
+        </div>
+      @endif
     </div>
 
     <div class="product-grid">
-      @php
-          $requestedCategoryId = request()->query('category_id');
-
-          // Fetch latest active product variants with pagination (10 per page)
-          $latestProductsQuery = \App\Models\ProductVariant::where('status', 1)
-              ->with(['product', 'images' => function($q) {
-                  $q->where('is_default', 1)->with('gallery');
-              }, 'inventory'])
-              ->orderBy('id', 'desc');
-
-          if ($requestedCategoryId) {
-              $latestProductsQuery->whereHas('product', function($q) use ($requestedCategoryId) {
-                  $q->where('category_id', $requestedCategoryId);
-              });
-          }
-
-          $latestProducts = $latestProductsQuery->paginate(10)->appends(request()->query());
-
-          // Fetch parent categories with children for the filter modal
-          $filterCategories = \App\Models\ProductCategory::where('status', 1)
-              ->where('parent_id', 0)
-              ->with(['children' => function($q) {
-                  $q->where('status', 1);
-              }])
-              ->get();
-      @endphp
-
       @if (isset($latestProducts) && $latestProducts->count() > 0)
         @include('frontend.includes.product-card', ['variants' => $latestProducts])
       @else
         <div class="menu-empty-state">
-          <h4>No menu items found for this category.</h4>
-          <p class="text-muted mb-3">Try clearing the active filter to browse all dishes on the truck.</p>
-          <a href="{{ route('category.list') }}" class="menu-empty-reset-btn">
-            <span>View Full Menu</span>
-          </a>
+          <h4>No menu items found.</h4>
+          <p class="text-muted mb-3">
+            @if (request()->has('category_id'))
+              Try clearing the active filter to browse all dishes on the truck.
+            @else
+              Fresh street food dishes will appear here once added in Admin.
+            @endif
+          </p>
+          @if (request()->has('category_id'))
+            <a href="{{ route('category.list') }}" class="menu-empty-reset-btn">
+              <span>View Full Menu</span>
+            </a>
+          @endif
         </div>
       @endif
     </div>

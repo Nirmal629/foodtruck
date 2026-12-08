@@ -18,5 +18,8 @@
   <!-- Icons css -->
   <link href={{ asset('/public/backend/assetss/icons.min.css') }} rel="stylesheet" type="text/css" />
 
+  <!-- Executive Admin Theme -->
+  <link href="{{ asset('/public/backend/assetss/css/admin-theme.css') }}?v={{ filemtime(public_path('backend/assetss/css/admin-theme.css')) }}" rel="stylesheet" type="text/css" />
+
   {{-- Favicon --}}
   <link rel="shortcut icon" href={{ asset('/public/backend/assetss/images/favicon/favicon-32x32.png') }}>

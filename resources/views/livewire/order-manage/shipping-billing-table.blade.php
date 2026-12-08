@@ -10,8 +10,8 @@
     @include('livewire.includes.datatable-search')
 
   </div>
-  @include('livewire.includes.datatable-pagecount')
-  <div class="table-responsive">
+  <div class="order-summary-table-wrap">
+    <div class="table-responsive">
     <table class="table table-centered mb-0">
       @php
         $canEdit = hasUserPermission('admin.orders.edit');
@@ -52,8 +52,8 @@
               <td class="updatedby">
                   <div class="thumb">
                     <span class="account-user-avatar">
-                      <img src={{ userImageById('user', $order->user_id)['thumbnail'] }} alt="user-image"
-                      width="32" class="rounded-circle">
+                      <img src="{{ userImageById('user', $order->user_id)['thumbnail'] }}" alt="user-image"
+                      width="32" height="32" style="object-fit: cover;" class="rounded-circle">
                     </span>
                     <div class="inf">
                       {{ userNameById('', $order->user_id) }}
@@ -78,27 +78,53 @@
               </td>
               <td>
                 @php
-                    $shipping_address = json_decode($order->shipping_address);
-                    $shipping_name    = data_get($shipping_address, 'name');
-                    $shipping_address = data_get($shipping_address, 'address');
-                    $shipping_phone   = data_get($shipping_address, 'phone');
+                    $shipping_address_obj = json_decode($order->shipping_address);
+                    $shipping_name    = data_get($shipping_address_obj, 'name');
+                    $shipping_address = data_get($shipping_address_obj, 'address');
+                    $shipping_phone   = data_get($shipping_address_obj, 'phone');
                 @endphp
-                 {{ $shipping_name }} <br>{{ $shipping_address }} <br> {{ $shipping_phone }}
+                @if ($shipping_name || $shipping_address || $shipping_phone)
+                  @if ($shipping_name)<div>{{ $shipping_name }}</div>@endif
+                  @if ($shipping_address)<div>{{ $shipping_address }}</div>@endif
+                  @if ($shipping_phone)<div>{{ $shipping_phone }}</div>@endif
+                @else
+                  <span class="text-muted">N/A</span>
+                @endif
               </td>
             </tr>
           @endforeach
         @else
           <tr>
-            <td colspan="12" class="">
-              <div role="alert" class="alert alert-danger text-center text-danger">No orders Found
+            <td colspan="6" class="table-empty-cell">
+              <div class="table-empty-card">
+                <div class="table-empty-icon">
+                  <i class="mdi mdi-truck-delivery-outline"></i>
+                </div>
+                <h6 class="table-empty-title">No Shipping Orders Found</h6>
+                <p class="table-empty-desc">No matching shipping or delivery records were found for the selected date range or search filter.</p>
               </div>
             </td>
           </tr>
         @endif
       </tbody>
     </table>
+    </div>
+    <div class="table-footer-bar">
+      <div class="table-footer-rows">
+        <label class="mb-0 fw-semibold">Show rows:</label>
+        <select class="form-select w-auto" wire:model.live.delay="perPage">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <button id="deleteBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete</button>
+      </div>
+      <div class="table-footer-pagination">
+        {{ $orders->links('vendor.livewire.bootstrap') }}
+      </div>
+    </div>
   </div>
-  {{ $orders->links('vendor.livewire.bootstrap') }}
 </div>
 
 @push('component-scripts')

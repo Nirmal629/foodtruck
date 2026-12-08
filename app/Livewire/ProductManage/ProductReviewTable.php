@@ -41,7 +41,22 @@ class ProductReviewTable extends BaseComponent
 
   public function customerVariantChanged($customerVariantId)
   {
-    $this->customerVariantId = $customerVariantId ? Hashids::decode($customerVariantId)[0] : '';
+    $this->customerVariantId = $customerVariantId ? (Hashids::decode($customerVariantId)[0] ?? '') : '';
+    $this->resetPage();
+  }
+
+  public function applyFilters($variantId = null, $start = null, $end = null)
+  {
+    $this->customerVariantId = $variantId ? (Hashids::decode($variantId)[0] ?? '') : '';
+    $this->startDate = $start ?: null;
+    $this->endDate = $end ?: null;
+    $this->resetPage();
+  }
+
+  public function refresh()
+  {
+    $this->customerVariantId = '';
+    parent::refresh();
   }
 
   public function getQuery($filtered = false)

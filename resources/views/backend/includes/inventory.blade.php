@@ -15,10 +15,10 @@
   </style>
 @endpush
 
-<div class="col-xl-4 col-lg-4">
+<div class="col-xl-12 col-lg-12">
   <div class="card card-h-100">
     <div class="d-flex card-header justify-content-between align-items-center">
-      <h4 class="header-title">Orders Overview</h4>
+      <h4 class="header-title">Order Status Breakdown</h4>
       <div class="dropdown ms-1">
         <a href="#" class="dropdown-toggle arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
           <i class="mdi mdi-dots-vertical"></i>
@@ -30,39 +30,61 @@
       </div>
     </div>
 
-    <div class="card-body d-flex flex-column justify-content-start">
-      <div class="text-center mb-3">
-        <div id="inventory-donut-chart" style="height: 200px; margin: 0 auto;"></div>
-        <h2 id="inventory-total" class="fw-bold mt-3">--</h2>
-        <p class="text-muted mb-2">
-          Total Products <span class="text-success" id="inventory-new">+-- New</span><br>
-          <span class="text-info" id="inventory-month-label">{{ \Carbon\Carbon::now()->format('F Y') }}</span>
-        </p>
-      </div>
-
-      <div class="d-flex flex-column gap-2" id="inventory-stats">
-        <div class="d-flex align-items-center">
-          <span class="badge rounded-circle me-2" style="background-color: #0acf97;">&nbsp;</span>
-          <span class="text-nowrap">Completed - <span id="completed-count">--</span> Items</span>
-        </div>
-        <div class="d-flex align-items-center">
-          <span class="badge rounded-circle me-2" style="background-color: #727cf5;">&nbsp;</span>
-          <span class="text-nowrap">In Transit - <span id="in-transit-count">--</span> Items</span>
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-lg-4 col-md-5 text-center mb-3 mb-md-0">
+          <div id="inventory-donut-chart" style="height: 200px; margin: 0 auto;"></div>
+          <h2 id="inventory-total" class="fw-bold mt-2">--</h2>
+          <p class="text-muted mb-0">
+            Total Order Items <span class="text-success" id="inventory-new">+-- New</span><br>
+            <span class="text-info" id="inventory-month-label">{{ \Carbon\Carbon::now()->format('F Y') }}</span>
+          </p>
         </div>
 
-        <div class="d-flex align-items-center">
-          <span class="badge rounded-circle me-2" style="background-color: #ffbc00;">&nbsp;</span>
-          <span class="text-nowrap">In Cart - <span id="in-cart-count">--</span> Items</span>
-        </div>
+        <div class="col-lg-8 col-md-7">
+          <div class="row g-2" id="inventory-stats">
+            <div class="col-sm-6">
+              <div class="order-breakdown-stat">
+                <div class="order-breakdown-label">
+                  <span class="badge rounded-circle" style="background-color: #0f766e;">&nbsp;</span>
+                  <span>Completed</span>
+                </div>
+                <strong class="order-breakdown-val"><span id="completed-count">--</span> Items</strong>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="order-breakdown-stat">
+                <div class="order-breakdown-label">
+                  <span class="badge rounded-circle" style="background-color: #1d4ed8;">&nbsp;</span>
+                  <span>In Transit</span>
+                </div>
+                <strong class="order-breakdown-val"><span id="in-transit-count">--</span> Items</strong>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="order-breakdown-stat">
+                <div class="order-breakdown-label">
+                  <span class="badge rounded-circle" style="background-color: #d97706;">&nbsp;</span>
+                  <span>In Cart</span>
+                </div>
+                <strong class="order-breakdown-val"><span id="in-cart-count">--</span> Items</strong>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="order-breakdown-stat">
+                <div class="order-breakdown-label">
+                  <span class="badge rounded-circle" style="background-color: #dc2626;">&nbsp;</span>
+                  <span>Cancelled</span>
+                </div>
+                <strong class="order-breakdown-val"><span id="cancelled-count">--</span> Items</strong>
+              </div>
+            </div>
+          </div>
 
-        <div class="d-flex align-items-center">
-          <span class="badge rounded-circle me-2" style="background-color: #fa5c7c">&nbsp;</span>
-          <span class="text-nowrap">Cancelled - <span id="cancelled-count">--</span> Items</span>
+          <div class="mt-3 d-flex justify-content-end">
+            <a class="btn btn-outline-secondary btn-sm" href="{{ route('admin.orders') }}">View All</a>
+          </div>
         </div>
-      </div>
-
-      <div class="mt-3 d-flex justify-content-end">
-        <a class="btn btn-outline-light btn-sm" href="{{ route('admin.orders') }}">View All</a>
       </div>
     </div>
   </div>
@@ -102,8 +124,11 @@
               height: 200
             },
             labels: isAllZero ? ['No Data'] : labels,
-            series: isAllZero ? [0] : series,
-            colors: isAllZero ? ['#e0e0e0'] : ['#0acf97', '#727cf5', '#ffbc00', '#fa5c7c'],
+            series: isAllZero ? [1] : series,
+            colors: isAllZero ? ['#e4e7ec'] : ['#0f766e', '#1d4ed8', '#d97706', '#dc2626'],
+            tooltip: {
+              enabled: !isAllZero
+            },
             legend: {
               show: false
             },
@@ -119,14 +144,17 @@
                     name: {
                       show: true,
                       fontSize: '12px',
+                      color: '#667085',
                       offsetY: -10,
                       formatter: function() {
-                        return 'Month';
+                        return isAllZero ? 'No Activity' : 'Month';
                       }
                     },
                     value: {
                       show: true,
-                      fontSize: '16px',
+                      fontSize: '15px',
+                      fontWeight: 600,
+                      color: '#101828',
                       offsetY: 10,
                       formatter: function() {
                         return monthYear;

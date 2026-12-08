@@ -16,8 +16,8 @@
 
             
             <div class="furniture__headerlogo d-flex align-items-center">
-              <a href="<?php echo e(route('home')); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Fortier Healthcare'); ?>" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
-                <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Fortier Healthcare'); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Fortier Healthcare'); ?>" class="header-brand-img" />
+              <a href="<?php echo e(route('home')); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
+                <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="header-brand-img" decoding="sync" fetchpriority="high" />
               </a>
             </div>
 
@@ -141,8 +141,8 @@
   <!-- Drawer Header -->
   <div class="sidebar-drawer-header d-flex justify-content-between align-items-center">
     <div class="sidebar-brand d-flex align-items-center" style="gap: 10px;">
-      <a href="<?php echo e(route('home')); ?>" class="d-flex align-items-center text-decoration-none" style="gap: 10px;">
-        <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Fortier Healthcare'); ?>" style="max-height: 40px; object-fit: contain; border-radius: 4px;" />
+      <a href="<?php echo e(route('home')); ?>" class="sidebar-brand-logo d-inline-flex align-items-center text-decoration-none">
+        <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="sidebar-brand-img" />
       </a>
     </div>
     <button type="button" class="sidebar-close-btn" id="customSidebarCloseBtn" onclick="closeCustomMobileSidebar()" aria-label="Close sidebar">
@@ -769,7 +769,7 @@ body {
 }
 
 .unified-modern-header .top-header-area {
-  padding: 12px 0 !important;
+  padding: 5px 0 !important;
   border-bottom: none !important;
   background: transparent !important;
 }
@@ -795,21 +795,55 @@ body {
 .unified-modern-header .header-logo-link {
   display: inline-flex !important;
   align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 4px !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.22) !important;
+  box-shadow: 0 6px 18px -6px rgba(35, 20, 13, 0.16) !important;
   text-decoration: none !important;
-  transition: transform 0.25s ease, opacity 0.25s ease !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
 
 .unified-modern-header .header-logo-link:hover {
   transform: scale(1.02) !important;
-  opacity: 0.92 !important;
+  border-color: rgba(236, 97, 0, 0.42) !important;
+  box-shadow: 0 10px 22px -6px rgba(236, 97, 0, 0.24) !important;
 }
 
 .unified-modern-header .furniture__headerlogo .header-brand-img {
-  max-height: 54px !important;
+  height: auto !important;
+  max-height: 58px !important;
   width: auto !important;
+  max-width: 210px !important;
   object-fit: contain !important;
   border-radius: 6px !important;
   display: block !important;
+  image-rendering: -webkit-optimize-contrast !important;
+  filter: contrast(1.04) saturate(1.04) !important;
+}
+
+.sidebar-brand-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 4px 9px !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.22) !important;
+  box-shadow: 0 4px 12px -4px rgba(35, 20, 13, 0.14) !important;
+}
+
+.sidebar-brand-img {
+  height: auto !important;
+  max-height: 50px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  display: block !important;
+  image-rendering: -webkit-optimize-contrast !important;
+  filter: contrast(1.04) saturate(1.04) !important;
 }
 
 /* Center Navigation (Home, Menu, News, Contact) */
@@ -1365,10 +1399,16 @@ body {
     padding-bottom: 1.6rem !important;
   }
   .unified-modern-header .top-header-area {
-    padding: 10px 0 !important;
+    padding: 5px 0 !important;
+  }
+  .unified-modern-header .header-logo-link {
+    padding: 4px 4px !important;
+    border-radius: 5px !important;
   }
   .unified-modern-header .furniture__headerlogo .header-brand-img {
-    max-height: 40px !important;
+    height: auto !important;
+    max-height: 46px !important;
+    max-width: 155px !important;
   }
   .unified-modern-header .top_accounts_wrap {
     padding-left: 8px !important;

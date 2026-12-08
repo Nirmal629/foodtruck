@@ -7,23 +7,19 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\BulkDestroyRequest;
 use App\Http\Requests\Backend\ProductManage\ProductRequest;
 use App\Models\Product;
-use App\Models\ProductAttribute;
-use App\Models\ProductAttributeValue;
-use App\Models\ProductCategory;
 use App\Services\Backend\Product\ProductService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
-use Vinkla\Hashids\Facades\Hashids;
 
 class ProductController extends Controller
 {
-  protected ProductService $productService;
   protected string $name = 'Products';
   protected $model = Product::class;
 
-  public function __construct(protected CommonServiceInterface $commonService)
-  {
-    $this->productService = new ProductService($this->model, $this->name, 'product');
+  public function __construct(
+    protected CommonServiceInterface $commonService,
+    protected ProductService $productService
+  ) {
     view()->share('pageTitle', 'Manage ' . $this->name);
   }
 
@@ -44,12 +40,12 @@ class ProductController extends Controller
 
   public function store(ProductRequest $request): JsonResponse
   {
-    return $this->model::store($request);
+    return $this->productService->saveDish($request);
   }
 
   public function update(ProductRequest $request, string $id = ''): JsonResponse
   {
-    return $this->commonService->update($request, $this->model, $id);
+    return $this->productService->saveDish($request, (int) $id);
   }
 
   public function destroy(string $id): JsonResponse

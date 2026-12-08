@@ -35,7 +35,14 @@ class LocationTable extends BaseComponent
 
   public function countryChanged($countryId)
   {
-    $this->countryID = $countryId ? Hashids::decode($countryId)[0] : '';
+    $this->countryID = $countryId ? (Hashids::decode($countryId)[0] ?? '') : '';
+    $this->resetPage();
+  }
+
+  public function refresh()
+  {
+    $this->countryID = '';
+    parent::refresh();
   }
 
   public function getQuery($filtered = false)

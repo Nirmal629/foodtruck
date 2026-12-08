@@ -11,6 +11,7 @@ use App\Models\SiteSetting;
 use App\Models\State;
 use App\Services\ImageUploadService;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SiteSettingsService
 {
@@ -39,26 +40,39 @@ class SiteSettingsService
   {
     $existing = SiteSetting::where('key', $oldKey)->value('value');
 
-    if ($existing) {
-      $path = "uploads/{$folderName}/{$imageType}/{$existing}";
-      if (Storage::disk('public')->exists($path)) {
-        Storage::disk('public')->delete($path);
+    $folder = "uploads/{$folderName}/{$imageType}";
+    if (!Storage::disk('public')->exists($folder)) {
+      Storage::disk('public')->makeDirectory($folder);
+    }
+
+    // Store exact uploaded file to preserve 100% original resolution and clarity
+    $ext = strtolower($image->getClientOriginalExtension() ?: $image->guessExtension() ?: 'png');
+    $filename = uniqid('logo_', true) . '_' . Str::random(4) . '.' . $ext;
+    $storedPath = Storage::disk('public')->putFileAs($folder, $image, $filename);
+
+    if (!$storedPath) {
+      return response()->json([
+        'success' => false,
+        'message' => 'Failed to save uploaded logo.',
+      ], 500);
+    }
+
+    if ($existing && $existing !== $filename) {
+      $oldPath = "{$folder}/{$existing}";
+      if (Storage::disk('public')->exists($oldPath)) {
+        Storage::disk('public')->delete($oldPath);
       }
     }
 
-    $upload = $this->imageUploadService->uploadImage($image, $folderName, $imageType, false);
-    // SiteSetting::updateLogo($upload['filename']);
     SiteSetting::updateOrCreate(
       ['key' => $oldKey],
-      ['key' => $oldKey, 'value' => $upload['filename'], 'updated_by' => user('admin')->id]
+      ['key' => $oldKey, 'value' => $filename, 'updated_by' => user('admin')->id]
     );
 
     return response()->json([
       'success' => true,
       'message' => __('response.success.update', ['item' => 'Store Logo']),
-    //   'path' => url('/public/storage/' . $upload['path'])
-          'path' => asset('public/' . $upload['path'])
-
+      'path' => asset('public/' . $folder . '/' . $filename),
     ]);
   }
 

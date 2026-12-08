@@ -7,30 +7,32 @@ use App\Models\Product;
 
 class ProductTable extends BaseComponent
 {
-  public $filename = '';
+  public $filename = 'dishes_menu';
 
   public $columnsWithAliases = [
-    'sl'                  => 'Sl.',
-    'category->title'     => 'Category',
-    'name'                => 'Name',
-    'sku'                 => 'SKU',
-    'status'              => 'Status',
-    'created_by'          => 'Created By',
-    'created_at'          => 'Created Date',
-    'updated_by'          => 'Updated By',
-    'updated_at'          => 'Updated Date',
+    'sl'         => 'Sl.',
+    'name'       => 'Dish Name',
+    'sku'        => 'SKU',
+    'is_popular' => 'Popular Dishes',
+    'status'     => 'Status',
+    'created_by' => 'Created By',
+    'created_at' => 'Created Date',
+    'updated_by' => 'Updated By',
+    'updated_at' => 'Updated Date',
   ];
 
   public function __construct()
   {
-    $this->sortColumn = 'name';
-    $this->sortDirection = 'ASC';
+    $this->sortColumn = 'id';
+    $this->sortDirection = 'DESC';
   }
 
   public function getQuery($filtered = false)
   {
-    $query = Product::with('category')
-      ->orderBy($this->sortColumn, $this->sortDirection);
+    $query = Product::with([
+      'primaryVariant.inventory',
+      'primaryVariant.images' => fn($q) => $q->orderByDesc('is_default')->orderBy('id')->with('gallery'),
+    ])->orderBy($this->sortColumn, $this->sortDirection);
 
     if ($filtered) {
       $query->search($this->search)
@@ -41,6 +43,7 @@ class ProductTable extends BaseComponent
           });
         });
     }
+
     return $query;
   }
 
@@ -54,6 +57,9 @@ class ProductTable extends BaseComponent
     $products = $this->getQuery(true)->paginate($this->perPage);
     $serialNumber = ($products->currentPage() - 1) * $products->perPage() + 1;
 
-    return view('livewire.product-manage.product-table', ['products' => $products, 'serialNumber' => $serialNumber]);
+    return view('livewire.product-manage.product-table', [
+      'products'     => $products,
+      'serialNumber' => $serialNumber,
+    ]);
   }
 }

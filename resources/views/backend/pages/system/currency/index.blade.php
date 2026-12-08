@@ -4,7 +4,7 @@
 
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[0] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.currencies'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.currencies'" :headerFilters="true">
     <livewire:system.currency-table />
   </x-list-card>
 @endsection

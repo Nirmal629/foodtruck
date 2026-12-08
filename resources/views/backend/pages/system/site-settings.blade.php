@@ -2,428 +2,432 @@
 @section('page-styles')
   <link href="{{ asset('/public/backend/assetss/select2/select2.min.css') }}" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.0/build/css/intlTelInput.css">
-  <style>
-    .component-img-container img {
-      max-width: 100%;
-      max-height: 100%;
-      display: block;
-      margin: 0 auto;
-    }
-    .iti__selected-country {
-      cursor: default !important;
-      pointer-events: none !important;
-    }
-    .iti__arrow,
-    .iti__dropdown-content,
-    .iti__country-list {
-      display: none !important;
-    }
-  </style>
 @endsection
 
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[0] />
-  <div class="col-xl-12 col-lg-12 mb-4">
-    <div class="card h-100">
-      <div class="card-body">
-        <ul class="nav nav-pills bg-nav-pills mb-3">
-          <li class="nav-item">
-            <a href="#general" data-bs-toggle="tab" aria-expanded="true" class="nav-link rounded-0 active">
-              <span class="d-none d-md-block">General</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#mail_config" data-bs-toggle="tab" aria-expanded="false" class="nav-link rounded-0 "
-              id="mail_config-tab">
-              <span class="d-none d-md-block">Email</span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="tab-content">
-          <div class="tab-pane show active" id="general">
-            <div class="row">
-              <div class="col-md-12">
-                <h2 class="mb-3 text-primary font-16 fw-medium border-bottom border-primary pb-2">Store Settings</h2>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
+  <div class="row site-settings-page">
+    <div class="col-xl-12 col-lg-12">
+      <div class="card settings-shell-card">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <ul class="nav nav-pills settings-nav-pills mb-0" role="tablist">
+            <li class="nav-item" role="presentation">
+              <a href="#general" data-bs-toggle="tab" aria-expanded="true" class="nav-link active" role="tab">
+                <i class="ri-store-2-line"></i>
+                <span>General</span>
+              </a>
+            </li>
+            <li class="nav-item" role="presentation">
+              <a href="#mail_config" data-bs-toggle="tab" aria-expanded="false" class="nav-link" id="mail_config-tab"
+                role="tab">
+                <i class="ri-mail-settings-line"></i>
+                <span>Email</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="card-body p-0">
+          <div class="tab-content">
+            <div class="tab-pane show active" id="general">
+              <div class="settings-section-block">
+                <h2 class="settings-section-heading">Store Brand &amp; Logo</h2>
                 <form id="siteSettingsForm">
                   @csrf
-                  <div class="row">
-                    <div class="col-md-12 mb-3">
-                      <div class="d-flex align-items-center required">
-                        <label class="form-label me-2 mb-0">Store Logo</label>
-                        <div>
-                          @include('components.image-uploader', [
-                              'imageLink' => siteLogo(),
-                              'route' => route('admin.upload-site-logo'),
-                              'resolution' => [273, 72], // width, height
-                              'max_size' => 2000, // in KB
-                          ])
-                        </div>
-                      </div>
+                  <div class="d-flex flex-wrap align-items-start gap-3 required">
+                    <label class="form-label mb-0 pt-1 fw-semibold">Store Logo</label>
+                    <div class="settings-logo-uploader">
+                      @include('components.image-uploader', [
+                          'imageLink' => siteLogo(),
+                          'route' => route('admin.upload-site-logo'),
+                          'resolution' => [null, null],
+                          'preserve_original' => true,
+                          'max_size' => 2048,
+                      ])
                     </div>
                   </div>
                 </form>
               </div>
-            </div>
-            <form id="siteGeneralForm">
-              @csrf
-              <div class="row">
-                <div class="col-md-4">
-                  <div class="mb-3 required">
-                    <label for="sitename" class="form-label">Store Name</label>
-                    <input type="text" class="form-control only-alphabet-symbols" name="sitename" id="sitename"
-                      placeholder="Enter Store Name" value = "{{ $settings['sitename'] ?? '' }}">
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 required">
-                    <label for="siteurl" class="form-label">Store URL</label>
-                    <input type="text" class="form-control" id="siteurl" name="siteurl" placeholder="Enter Store URL"
-                      value = "{{ $settings['siteurl'] ?? '' }}">
-                    <div class="siteurl-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 required">
-                    <label for="site_email" class="form-label">Email Address</label>
-                    <input type="email" class="form-control" name="site_email" id="site_email" placeholder="Enter email"
-                      value = "{{ $settings['site_email'] ?? '' }}">
-                    <div class="site_email-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 required">
-                    <label for="phone" class="form-label">Phone</label>
-                    <input type="text" class="form-control only-numbers" name="site_primary_phone"
-                      id="site_primary_phone" placeholder="Enter Phone Number"
-                      value="{{ $settings['site_primary_phone'] ?? '' }}" inputmode="numeric">
-                    <div class="site_primary_phone-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="phone" class="form-label">Alternate Phone</label>
-                    <input type="text" class="form-control only-numbers" name="site_secondary_phone"
-                      id="site_secondary_phone" placeholder="Enter Phone Number"
-                      value="{{ $settings['site_secondary_phone'] ?? '' }}" inputmode="numeric">
-                    <div class="site_secondary_phone-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="tax_no" class="form-label">{{ config('defaults.tax_name') }} No</label>
-                    <input type="text" class="form-control" name="tax_no" id="tax_no"
-                      placeholder="Enter {{ config('defaults.tax_name') }} No"
-                      value = "{{ $settings['tax_no'] ?? '' }}">
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Default Currency</label>
-                    <select class="form-select select2" name="currency" id="currency">
-                      @foreach ($currencies as $currency)
-                        <option value="{{ Hashids::encode($currency['id']) }}"
-                          {{ $currency['id'] == ($settings['currency_id'] ?? 0) ? 'selected' : '' }}>
-                          {{ $currency['name'] }}
-                        </option>
-                      @endforeach
-                    </select>
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Order Mails Copy To</label>
-                    <select class="form-select select2" name="order_copy_to" id="order_copy_to">
-                      @foreach ($roles as $role)
-                        <option value="{{ Hashids::encode($role['id']) }}"
-                          {{ $role['id'] == ($settings['order_copy_to'] ?? 0) ? 'selected' : '' }}>
-                          {{ $role['name'] }}
-                        </option>
-                      @endforeach
-                    </select>
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Threshold Mails To</label>
-                    <select class="form-select select2" name="threshold_mails" id="threshold_mails">
-                      @foreach ($roles as $role)
-                        <option value="{{ Hashids::encode($role['id']) }}"
-                          {{ $role['id'] == ($settings['threshold_mails'] ?? 0) ? 'selected' : '' }}>
-                          {{ $role['name'] }}
-                        </option>
-                      @endforeach
-                    </select>
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Two Factor Authentication</label>
-                    <select class="form-select select2" name="two_factor_auth" id="two_factor_auth">
-                        <option value="1" {{ isset($settings['payment_gateway']) && $settings['two_factor_auth'] == 1 ? 'selected' : '' }}>Yes</option>
-                        <option value="2" {{ isset($settings['payment_gateway']) && $settings['two_factor_auth'] == 2 ? 'selected' : '' }}>No</option>
-                    </select>
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
 
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Payment Gateway</label>
-                    <select class="form-select select2" name="payment_gateway" id="payment_gateway">
-                        <option value="1" {{ isset($settings['payment_gateway']) && $settings['payment_gateway'] == 1 ? 'selected' : '' }}>Stripe</option>
-                        <option value="2" {{ isset($settings['payment_gateway']) && $settings['payment_gateway'] == 2 ? 'selected' : '' }}>Paypal</option>
-                    </select>
-                    <div class="tax_no-error-container"></div>
-                  </div>
-                </div>
-
-              </div>
-              <div class="row">
-                <div class="col-md-12">
-                  <h2 class="mb-3 text-primary font-16 fw-medium border-bottom border-primary pb-2">Store Address</h2>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="address" class="form-label">Address Line 1</label>
-                    <input type="text" class="form-control" name="address1" id="address1"
-                      placeholder="Enter Address Line 1" value="{{ $settings['address1'] ?? '' }}">
-                    <div class="address1-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="address" class="form-label">Address Line 2</label>
-                    <input type="text" class="form-control" name="address2" id="address2"
-                      placeholder="Enter Address Line 2" value="{{ $settings['address2'] ?? '' }}">
-                    <div class="address2-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="address" class="form-label">Landmark</label>
-                    <input type="text" class="form-control" name="landmark" id="landmark"
-                      placeholder="Enter Landmark" value="{{ $settings['landmark'] ?? '' }}">
-                    <div class="landmark-error-container"> </div>
-                  </div>
-                </div>
-                @if (!config('defaults.country_id'))
-                  <div class="col-md-4">
-                    <div class="mb-3 not-required">
-                      <label for="country" class="form-label">Country</label>
-                      <select class="form-select select2" name="country" id="country">
-                        @foreach ($countries as $country)
-                          <option value="{{ Hashids::encode($country['id']) }}"
-                            {{ $settings['country_id'] == $country['id'] ? 'selected' : '' }}>
-                            {{ $country['name'] }}
-                          </option>
-                        @endforeach
-                      </select>
-                      <div class="country-error-container"></div>
+              <form id="siteGeneralForm">
+                @csrf
+                <div class="settings-section-block">
+                  <h2 class="settings-section-heading">Store Settings</h2>
+                  <div class="row g-3">
+                    <div class="col-xl-4 col-md-6">
+                      <div class="required">
+                        <label for="sitename" class="form-label">Store Name</label>
+                        <input type="text" class="form-control only-alphabet-symbols" name="sitename" id="sitename"
+                          placeholder="Enter Store Name" value="{{ $settings['sitename'] ?? '' }}">
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="required">
+                        <label for="siteurl" class="form-label">Store URL</label>
+                        <input type="text" class="form-control" id="siteurl" name="siteurl"
+                          placeholder="Enter Store URL" value="{{ $settings['siteurl'] ?? '' }}">
+                        <div class="siteurl-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="required">
+                        <label for="site_email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" name="site_email" id="site_email"
+                          placeholder="Enter email" value="{{ $settings['site_email'] ?? '' }}">
+                        <div class="site_email-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="required">
+                        <label for="site_primary_phone" class="form-label">Phone</label>
+                        <input type="text" class="form-control only-numbers" name="site_primary_phone"
+                          id="site_primary_phone" placeholder="Enter Phone Number"
+                          value="{{ $settings['site_primary_phone'] ?? '' }}" inputmode="numeric">
+                        <div class="site_primary_phone-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="site_secondary_phone" class="form-label">Alternate Phone</label>
+                        <input type="text" class="form-control only-numbers" name="site_secondary_phone"
+                          id="site_secondary_phone" placeholder="Enter Phone Number"
+                          value="{{ $settings['site_secondary_phone'] ?? '' }}" inputmode="numeric">
+                        <div class="site_secondary_phone-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="tax_no" class="form-label">{{ config('defaults.tax_name') }} No</label>
+                        <input type="text" class="form-control" name="tax_no" id="tax_no"
+                          placeholder="Enter {{ config('defaults.tax_name') }} No"
+                          value="{{ $settings['tax_no'] ?? '' }}">
+                        <div class="tax_no-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="currency" class="form-label">Default Currency</label>
+                        <select class="form-select select2" name="currency" id="currency">
+                          @foreach ($currencies as $currency)
+                            <option value="{{ Hashids::encode($currency['id']) }}"
+                              {{ $currency['id'] == ($settings['currency_id'] ?? 0) ? 'selected' : '' }}>
+                              {{ $currency['name'] }}
+                            </option>
+                          @endforeach
+                        </select>
+                        <div class="tax_no-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="order_copy_to" class="form-label">Order Mails Copy To</label>
+                        <select class="form-select select2" name="order_copy_to" id="order_copy_to">
+                          @foreach ($roles as $role)
+                            <option value="{{ Hashids::encode($role['id']) }}"
+                              {{ $role['id'] == ($settings['order_copy_to'] ?? 0) ? 'selected' : '' }}>
+                              {{ $role['name'] }}
+                            </option>
+                          @endforeach
+                        </select>
+                        <div class="tax_no-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="threshold_mails" class="form-label">Threshold Mails To</label>
+                        <select class="form-select select2" name="threshold_mails" id="threshold_mails">
+                          @foreach ($roles as $role)
+                            <option value="{{ Hashids::encode($role['id']) }}"
+                              {{ $role['id'] == ($settings['threshold_mails'] ?? 0) ? 'selected' : '' }}>
+                              {{ $role['name'] }}
+                            </option>
+                          @endforeach
+                        </select>
+                        <div class="tax_no-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="two_factor_auth" class="form-label">Two Factor Authentication</label>
+                        <select class="form-select select2" name="two_factor_auth" id="two_factor_auth">
+                          <option value="1"
+                            {{ isset($settings['payment_gateway']) && $settings['two_factor_auth'] == 1 ? 'selected' : '' }}>
+                            Yes</option>
+                          <option value="2"
+                            {{ isset($settings['payment_gateway']) && $settings['two_factor_auth'] == 2 ? 'selected' : '' }}>
+                            No</option>
+                        </select>
+                        <div class="tax_no-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="payment_gateway" class="form-label">Payment Gateway</label>
+                        <select class="form-select select2" name="payment_gateway" id="payment_gateway">
+                          <option value="1"
+                            {{ isset($settings['payment_gateway']) && $settings['payment_gateway'] == 1 ? 'selected' : '' }}>
+                            Stripe</option>
+                          <option value="2"
+                            {{ isset($settings['payment_gateway']) && $settings['payment_gateway'] == 2 ? 'selected' : '' }}>
+                            Paypal</option>
+                        </select>
+                        <div class="tax_no-error-container"></div>
+                      </div>
                     </div>
                   </div>
-                @else
-                  <input type="hidden" name="country" value="{{ Hashids::encode(config('defaults.country_id')) }}">
-                @endif
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="state" class="form-label">State</label>
-                    <select class="form-select select2" name="state" id="state">
-                      <option value=""></option>
-                      @foreach ($stateList as $state)
-                        <option value="{{ Hashids::encode($state['id']) }}"
-                          {{ $state['id'] == ($settings['state_id'] ?? 0) ? 'selected' : '' }}>
-                          {{ $state['name'] }}
-                        </option>
-                      @endforeach
-                    </select>
-                    <div class="state-error"> </div>
+                </div>
+
+                <div class="settings-section-block">
+                  <h2 class="settings-section-heading">Store Address</h2>
+                  <div class="row g-3">
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="address1" class="form-label">Address Line 1</label>
+                        <input type="text" class="form-control" name="address1" id="address1"
+                          placeholder="Enter Address Line 1" value="{{ $settings['address1'] ?? '' }}">
+                        <div class="address1-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="address2" class="form-label">Address Line 2</label>
+                        <input type="text" class="form-control" name="address2" id="address2"
+                          placeholder="Enter Address Line 2" value="{{ $settings['address2'] ?? '' }}">
+                        <div class="address2-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="landmark" class="form-label">Landmark</label>
+                        <input type="text" class="form-control" name="landmark" id="landmark"
+                          placeholder="Enter Landmark" value="{{ $settings['landmark'] ?? '' }}">
+                        <div class="landmark-error-container"></div>
+                      </div>
+                    </div>
+                    @if (!config('defaults.country_id'))
+                      <div class="col-xl-4 col-md-6">
+                        <div class="not-required">
+                          <label for="country" class="form-label">Country</label>
+                          <select class="form-select select2" name="country" id="country">
+                            @foreach ($countries as $country)
+                              <option value="{{ Hashids::encode($country['id']) }}"
+                                {{ $settings['country_id'] == $country['id'] ? 'selected' : '' }}>
+                                {{ $country['name'] }}
+                              </option>
+                            @endforeach
+                          </select>
+                          <div class="country-error-container"></div>
+                        </div>
+                      </div>
+                    @else
+                      <input type="hidden" name="country" value="{{ Hashids::encode(config('defaults.country_id')) }}">
+                    @endif
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="state" class="form-label">State</label>
+                        <select class="form-select select2" name="state" id="state">
+                          <option value=""></option>
+                          @foreach ($stateList as $state)
+                            <option value="{{ Hashids::encode($state['id']) }}"
+                              {{ $state['id'] == ($settings['state_id'] ?? 0) ? 'selected' : '' }}>
+                              {{ $state['name'] }}
+                            </option>
+                          @endforeach
+                        </select>
+                        <div class="state-error"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" class="form-control" name="city" id="city"
+                          placeholder="Enter City" value="{{ $settings['city'] ?? '' }}">
+                        <div class="city-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="zip_code" class="form-label">Zip Code</label>
+                        <input type="text" class="form-control only-zip-code" name="zip_code" id="zip_code"
+                          placeholder="Enter Zip Code" value="{{ $settings['zip_code'] ?? '' }}">
+                        <div class="zip_code-error-container"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label for="city" class="form-label">City</label>
-                    <input type="text" class="form-control" name="city" id="city" placeholder="Enter City"
-                      value="{{ $settings['city'] ?? '' }}">
-                    <div class="city-error-container"> </div>
+
+                <div class="settings-section-block">
+                  <h2 class="settings-section-heading">Social Media Links</h2>
+                  <div class="row g-3">
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="facebook_link" class="form-label">Facebook Link</label>
+                        <input type="text" class="form-control" name="facebook_link" id="facebook_link"
+                          placeholder="Enter Facebook Link" value="{{ $settings['facebook_link'] ?? '' }}">
+                        <div class="facebook_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="x_link" class="form-label">X (Twitter) Link</label>
+                        <input type="text" class="form-control" name="x_link" id="x_link"
+                          placeholder="Enter X (Twitter) Link" value="{{ $settings['x_link'] ?? '' }}">
+                        <div class="x_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="instagram_link" class="form-label">Instagram link</label>
+                        <input type="text" class="form-control" name="instagram_link" id="instagram_link"
+                          placeholder="Enter Instagram link" value="{{ $settings['instagram_link'] ?? '' }}">
+                        <div class="instagram_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="youtube_link" class="form-label">Youtube Link</label>
+                        <input type="text" class="form-control" name="youtube_link" id="youtube_link"
+                          placeholder="Enter Youtube Link" value="{{ $settings['youtube_link'] ?? '' }}">
+                        <div class="youtube_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="linkedin_link" class="form-label">LinkedIn Link</label>
+                        <input type="text" class="form-control" name="linkedin_link" id="linkedin_link"
+                          placeholder="Enter LinkedIn Link" value="{{ $settings['linkedin_link'] ?? '' }}">
+                        <div class="linkedin_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                      <div class="not-required">
+                        <label for="google_map" class="form-label">Google Map Link</label>
+                        <input type="text" class="form-control" name="google_map" id="google_map"
+                          placeholder="Enter Google Map Embed Code " value="{{ $settings['google_map'] ?? '' }}">
+                        <div class="google_map-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="not-required">
+                        <label for="google_play_link" class="form-label">Google Playstore Link</label>
+                        <input type="text" class="form-control" name="google_play_link" id="google_play_link"
+                          placeholder="Enter Google Playstore Link"
+                          value="{{ $settings['google_play_link'] ?? '' }}">
+                        <div class="google_play_link-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="not-required">
+                        <label for="apple_app_link" class="form-label">Apple Appstore Link</label>
+                        <input type="text" class="form-control" name="apple_app_link" id="apple_app_link"
+                          placeholder="Enter Apple Appstore Link" value="{{ $settings['apple_app_link'] ?? '' }}">
+                        <div class="apple_app_link-error-container"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Zip Code</label>
-                    <input type="text" class="form-control only-zip-code" name="zip_code" id="zip_code"
-                      placeholder="Enter Zip Code" value="{{ $settings['zip_code'] ?? '' }}">
-                    <div class="zip_code-error-container"> </div>
+
+                <div class="settings-action-bar">
+                  <button type="submit" class="btn btn-primary px-4">Submit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="tab-pane" id="mail_config">
+              <form id="mailConfigForm">
+                @csrf
+                <div class="settings-section-block">
+                  <h2 class="settings-section-heading">Email Configuration</h2>
+
+                  <div class="settings-info-banner" role="note">
+                    <i class="ri-shield-check-line font-16"></i>
+                    <span>Mail fields are locked in read-only mode to prevent accidental configuration errors. Click <strong>Edit</strong> to modify.</span>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_mailer" class="form-label">Driver</label>
+                        <input type="text" class="form-control" name="mail_mailer" id="mail_mailer"
+                          placeholder="Enter Driver" value="{{ $mail['mail_mailer'] ?? env('MAIL_MAILER') }}"
+                          readonly>
+                        <div class="mail_driver-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_host" class="form-label">Host</label>
+                        <input type="text" class="form-control" name="mail_host" id="mail_host"
+                          placeholder="Enter Host" value="{{ $mail['mail_host'] ?? env('MAIL_HOST') }}" readonly>
+                        <div class="mail_host-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_port" class="form-label">Port</label>
+                        <input type="text" class="form-control only-numbers" name="mail_port" id="mail_port"
+                          placeholder="Enter Port" value="{{ $mail['mail_port'] ?? env('MAIL_PORT') }}" readonly>
+                        <div class="mail_port-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_username" class="form-label">Username</label>
+                        <input type="text" class="form-control" name="mail_username" id="mail_username"
+                          placeholder="Enter Username" value="{{ $mail['mail_username'] ?? env('MAIL_USERNAME') }}"
+                          readonly>
+                        <div class="mail_username-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_password" class="form-label">Password</label>
+                        <input type="password" class="form-control" name="mail_password" id="mail_password"
+                          placeholder="Enter Password" value="{{ $mail['mail_password'] ?? env('MAIL_PASSWORD') }}"
+                          readonly>
+                        <div class="mail_password-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_encryption" class="form-label">Encryption</label>
+                        <input type="text" class="form-control" name="mail_encryption" id="mail_encryption"
+                          placeholder="Enter Encryption"
+                          value="{{ $mail['mail_encryption'] ?? env('MAIL_ENCRYPTION') }}" readonly>
+                        <div class="mail_encryption-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_from_address" class="form-label">From Address</label>
+                        <input type="text" class="form-control" name="mail_from_address" id="mail_from_address"
+                          placeholder="Enter From Address"
+                          value="{{ $mail['mail_from_address'] ?? env('MAIL_FROM_ADDRESS') }}" readonly>
+                        <div class="mail_from_address-error-container"></div>
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                      <div class="required">
+                        <label for="mail_from_name" class="form-label">From Name</label>
+                        <input type="text" class="form-control" name="mail_from_name" id="mail_from_name"
+                          placeholder="Enter From Name"
+                          value="{{ $mail['mail_from_name'] ?? env('MAIL_FROM_NAME') }}" readonly>
+                        <div class="mail_from_name-error-container"></div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="col-md-12">
-                  <h2 class="mb-3 text-primary font-16 fw-medium border-bottom border-primary pb-2">Social Media
-                    Links</h2>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Facebook Link</label>
-                    <input type="text" class="form-control" name="facebook_link" id="facebook_link"
-                      placeholder="Enter Facebook Link" value="{{ $settings['facebook_link'] ?? '' }}">
-                    <div class="facebook_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">X (Twitter) Link</label>
-                    <input type="text" class="form-control" name="x_link" id="x_link"
-                      placeholder="Enter X (Twitter) Link" value="{{ $settings['x_link'] ?? '' }}">
-                    <div class="x_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Instagram link</label>
-                    <input type="text" class="form-control" name="instagram_link" id="instagram_link"
-                      placeholder="Enter Instagram link" value="{{ $settings['instagram_link'] ?? '' }}">
-                    <div class="instagram_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Youtube Link</label>
-                    <input type="text" class="form-control" name="youtube_link" id="youtube_link"
-                      placeholder="Enter Youtube Link" value="{{ $settings['youtube_link'] ?? '' }}">
-                    <div class="youtube_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">LinkedIn Link</label>
-                    <input type="text" class="form-control" name="linkedin_link" id="linkedin_link"
-                      placeholder="Enter LinkedIn Link" value="{{ $settings['linkedin_link'] ?? '' }}">
-                    <div class="linkedin_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Google Map Link</label>
-                    <input type="text" class="form-control" name="google_map" id="google_map"
-                      placeholder="Enter Google Map Embed Code " value="{{ $settings['google_map'] ?? '' }}">
-                    <div class="google_map-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Google Playstore Link</label>
-                    <input type="text" class="form-control" name="google_play_link" id="google_play_link"
-                      placeholder="Enter Google Playstore Link" value="{{ $settings['google_play_link'] ?? '' }}">
-                    <div class="google_play_link-error-container"> </div>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="mb-3 not-required">
-                    <label class="form-label">Apple Appstore Link</label>
-                    <input type="text" class="form-control" name="apple_app_link" id="apple_app_link"
-                      placeholder="Enter Apple Appstore Link" value="{{ $settings['apple_app_link'] ?? '' }}">
-                    <div class="apple_app_link-error-container"> </div>
-                  </div>
-                </div>
-              </div>
-              <div class="text-end">
-                <button type="submit" class="btn btn-primary mt-2">Submit</button>
-              </div>
-            </form>
-          </div>
-          <div class="tab-pane " id="mail_config">
-            <form id="mailConfigForm">
-              @csrf
-              <div class="row">
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_host" class="form-label">Driver</label>
-                    <input type="text" class="form-control" name="mail_mailer" id="mail_mailer"
-                      placeholder="Enter Driver" value = "{{ $mail['mail_mailer'] ?? env('MAIL_MAILER') }}" readonly>
-                    <div class="mail_driver-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_host" class="form-label">Host</label>
-                    <input type="text" class="form-control" name="mail_host" id="mail_host"
-                      placeholder="Enter Host" value = "{{ $mail['mail_host'] ?? env('MAIL_HOST') }}" readonly>
-                    <div class="mail_host-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_port" class="form-label">Port</label>
-                    <input type="text" class="form-control only-numbers" name="mail_port" id="mail_port"
-                      placeholder="Enter Port" value = "{{ $mail['mail_port'] ?? env('MAIL_PORT') }}" readonly>
-                    <div class="mail_port-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_username" class="form-label">Username</label>
-                    <input type="text" class="form-control" name="mail_username" id="mail_username"
-                      placeholder="Enter Username" value = "{{ $mail['mail_username'] ?? env('MAIL_USERNAME') }}"
-                      readonly>
-                    <div class="mail_username-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_password" class="form-label">Password</label>
-                    <input type="password" class="form-control" name="mail_password" id="mail_password"
-                      placeholder="Enter Password" value = "{{ $mail['mail_password'] ?? env('MAIL_PASSWORD') }}"
-                      readonly>
-                    <div class="mail_password-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_encryption" class="form-label">Encryption</label>
-                    <input type="text" class="form-control" name="mail_encryption" id="mail_encryption"
-                      placeholder="Enter Encryption" value = "{{ $mail['mail_encryption'] ?? env('MAIL_ENCRYPTION') }}"
-                      readonly>
-                    <div class="mail_encryption-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_from_address" class="form-label">From Address</label>
-                    <input type="text" class="form-control" name="mail_from_address" id="mail_from_address"
-                      placeholder="Enter From Address"
-                      value = "{{ $mail['mail_from_address'] ?? env('MAIL_FROM_ADDRESS') }}" readonly>
-                    <div class="mail_from_address-error-container"></div>
-                  </div>
-                </div>
-                <div class="col-md-3">
-                  <div class="mb-3 required">
-                    <label for="mail_from_name" class="form-label">From Name</label>
-                    <input type="text" class="form-control" name="mail_from_name" id="mail_from_name"
-                      placeholder="Enter From Name" value = "{{ $mail['mail_from_name'] ?? env('MAIL_FROM_NAME') }}"
-                      readonly>
-                    <div class="mail_from_name-error-container"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="row ">
-                <div class="col-lg-12 text-end">
-                  <button type="button" class="btn btn-primary mt-2 px-4" id="editMailBtn">Edit</button>
-                  <div class="d-flex justify-content-end gap-2 mt-2">
+
+                <div class="settings-action-bar">
+                  <div class="d-flex justify-content-end align-items-center gap-2">
+                    <button type="button" class="btn btn-primary px-4" id="editMailBtn">Edit</button>
                     <button type="button" class="btn btn-secondary px-4" id="backMailBtn"
                       style="display: none">Cancel</button>
                     <button type="submit" class="btn btn-primary px-4" id="updateMailBtn"
                       style="display: none">Submit</button>
                   </div>
                 </div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>
