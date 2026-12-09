@@ -63,9 +63,9 @@
               <tr id="row_<?php echo e($hashedID); ?>">
                 <td>
                   <div class="form-check">
-                    <input type="checkbox" class="form-check-input <?php echo e($canDelete ? '' : 'disabled-link'); ?>"
-                      <?php echo $canDelete ? 'id="check_' . $hashedID . '"' : ''; ?>>
-                    <label class="form-check-label"></label>
+                    <input type="checkbox" class="form-check-input <?php echo e($canDelete ? 'product-row-check' : 'disabled-link'); ?>"
+                      <?php echo $canDelete ? 'id="check_' . $hashedID . '"' : 'disabled'; ?>>
+                    <label class="form-check-label" for="<?php echo e($canDelete ? 'check_' . $hashedID : ''); ?>"></label>
                   </div>
                 </td>
                 <td><?php echo e($serialNumber++); ?></td>
@@ -190,7 +190,10 @@
           <option value="50">50</option>
           <option value="100">100</option>
         </select>
-        <button id="deleteBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete</button>
+        <!--[if BLOCK]><![endif]--><?php if($canDelete): ?>
+          <button type="button" id="deleteBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete</button>
+          <button type="button" id="deleteAllBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete All</button>
+        <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
       </div>
       <div class="table-footer-pagination">
         <?php echo e($products->links('vendor.livewire.bootstrap')); ?>
@@ -202,20 +205,94 @@
 
 <?php $__env->startPush('component-scripts'); ?>
   <script>
+    const productStatusUrlTemplate = `<?php echo e(rtrim(request()->getBaseUrl(), '/') . route('admin.products.edit.status', ':id', false)); ?>`;
+    const productDeleteUrlTemplate = `<?php echo e(rtrim(request()->getBaseUrl(), '/') . route('admin.products.delete', ':id', false)); ?>`;
+    const productMultiDeleteUrl = `<?php echo e(rtrim(request()->getBaseUrl(), '/') . route('admin.products.delete.multiple', [], false)); ?>`;
+
     function changeStatus(id) {
-      const url = `<?php echo e(route('admin.products.edit.status', ':id')); ?>`.replace(':id', id);
-      changeStatusAjax(url, id);
+      changeStatusAjax(productStatusUrlTemplate.replace(':id', id), id);
     }
 
     function deleteRecord(id) {
-      const url = `<?php echo e(route('admin.products.delete', ':id')); ?>`.replace(':id', id);
-      deleteAjax(url);
+      deleteAjax(productDeleteUrlTemplate.replace(':id', id));
     }
 
     function deleteMultipleRecords() {
-      const url = `<?php echo e(route('admin.products.delete.multiple')); ?>`;
-      deleteMultipleAjax(url);
+      if ($('tbody .product-row-check:checked').length === 0) return;
+      deleteMultipleAjax(productMultiDeleteUrl);
     }
+
+    function syncProductCheckboxes(fromHeader = false) {
+      const $rows = $('tbody .product-row-check');
+      const checkedCount = $rows.filter(':checked').length;
+
+      if (!fromHeader) {
+        $('#maincheck').prop('checked', false);
+      }
+
+      const headerDeleteAllActive = fromHeader && $('#maincheck').is(':checked') && $rows.length > 0;
+      $('#deleteAllBtn').toggle(headerDeleteAllActive);
+      $('#deleteBtn').toggle(!headerDeleteAllActive && checkedCount > 0);
+    }
+
+    window.clearCheckbox = function() {
+      $('#maincheck').prop('checked', false);
+      $('tbody .product-row-check').prop('checked', false);
+      $('#deleteBtn').hide();
+      $('#deleteAllBtn').hide();
+    };
+
+    $(function() {
+      $('#maincheck').off('change');
+      $('#deleteBtn').off('click');
+      $('tbody .form-check-input[id]').off('change');
+    });
+
+    $(document)
+      .off('change.prodBulk', '#maincheck')
+      .on('change.prodBulk', '#maincheck', function() {
+        const $rows = $('tbody .product-row-check');
+        if ($rows.length > 0) {
+          $rows.prop('checked', this.checked);
+        } else {
+          $(this).prop('checked', false);
+        }
+        syncProductCheckboxes(true);
+      })
+      .off('change.prodBulk', 'tbody .product-row-check')
+      .on('change.prodBulk', 'tbody .product-row-check', function() {
+        syncProductCheckboxes(false);
+      })
+      .off('click.prodBulk', '#deleteBtn')
+      .on('click.prodBulk', '#deleteBtn', deleteMultipleRecords)
+      .off('click.prodBulk', '#deleteAllBtn')
+      .on('click.prodBulk', '#deleteAllBtn', function() {
+        swalConfirm(
+          "Delete all products?",
+          "This will remove all product records from the table and database. You won't be able to revert this!"
+        ).then(async (result) => {
+          if (result.isConfirmed) {
+            const response = await ajaxPostCall(productMultiDeleteUrl, { delete_all: 1 });
+            if (response && response.success) {
+              swalNotify("Success!", response.message, "success");
+              clearCheckbox();
+              Livewire.dispatch("refreshComponent");
+            } else if (response) {
+              swalNotify("Oops!", response.message, "error");
+            }
+          }
+        });
+      });
+
+    document.addEventListener('livewire:init', () => {
+      if (window.Livewire && typeof Livewire.hook === 'function') {
+        Livewire.hook('commit', ({ succeed }) => {
+          succeed(() => {
+            requestAnimationFrame(clearCheckbox);
+          });
+        });
+      }
+    });
   </script>
 <?php $__env->stopPush(); ?>
 <?php /**PATH C:\xampp\htdocs\foodtruck\resources\views/livewire/product-manage/product-table.blade.php ENDPATH**/ ?>

@@ -94,7 +94,7 @@
 </div>
 
 <?php $__env->startPush('component-scripts'); ?>
-  <?php if (! $__env->hasRenderedOnce('cfe3b9dc-a349-4d0a-9297-f8e25bf439e4')): $__env->markAsRenderedOnce('cfe3b9dc-a349-4d0a-9297-f8e25bf439e4'); ?>
+  <?php if (! $__env->hasRenderedOnce('2e671534-b129-4a59-991a-dd1309431844')): $__env->markAsRenderedOnce('2e671534-b129-4a59-991a-dd1309431844'); ?>
     <script src="<?php echo e(asset('/public/backend/assetss/js/moment.min.js')); ?>"></script>
     <script src="<?php echo e(asset('/public/backend/assetss/js/daterangepicker.js')); ?>"></script>
     <script src="<?php echo e(asset('/public/common/js/ajax.js?v=3' . time())); ?>"></script>

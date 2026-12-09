@@ -121,6 +121,13 @@
 
       
 
+      <li class="d-inline-flex align-items-center">
+        <button type="button" class="nav-link btn btn-link border-0 px-2 js-theme-toggle-btn" id="light-dark-mode"
+          data-bs-toggle="tooltip" data-bs-placement="left" title="Switch Theme" aria-label="Toggle dark or light theme">
+          <i class="ri-moon-line font-20 js-theme-toggle-icon"></i>
+        </button>
+      </li>
+
       
 
 

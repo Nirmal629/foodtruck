@@ -55,6 +55,10 @@ class ProductTable extends BaseComponent
   public function render()
   {
     $products = $this->getQuery(true)->paginate($this->perPage);
+    if ($products->isEmpty() && $products->currentPage() > 1) {
+      $this->setPage(max(1, $products->lastPage()));
+      $products = $this->getQuery(true)->paginate($this->perPage);
+    }
     $serialNumber = ($products->currentPage() - 1) * $products->perPage() + 1;
 
     return view('livewire.product-manage.product-table', [

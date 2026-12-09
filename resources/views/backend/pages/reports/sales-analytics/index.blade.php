@@ -5,18 +5,22 @@
 
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
+
   <div class="row">
-    <div class="col-xl-6 col-lg-6">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.sale-status')
     </div>
-    <div class="col-xl-6 col-lg-6">
+  </div>
+
+  <div class="row">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.top-selling-product')
     </div>
   </div>
+
   <x-list-card :cardHeader="'Top Selling Products'" :baseRoute="'admin.departments'" :addBtnShow="false">
     <livewire:reports.top-selling-products-table />
   </x-list-card>
-  </div>
 @endsection
 @section('page-scripts')
   <script src="{{ asset('/public/backend/assetss/js/moment.min.js') }}"></script>

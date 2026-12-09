@@ -10,16 +10,9 @@
 @endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.shipment-management'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.shipment-management'" :addBtnShow="false" :headerFilters="true">
     <livewire:order-manage.shipping-table />
   </x-list-card>
 @endsection
 @section('page-scripts')
 @endsection
-@push('component-scripts')
-  <script>
-    $(document).ready(function() {
-      $('#addBtn').attr('style', 'display: none !important');
-    });
-  </script>
-@endpush

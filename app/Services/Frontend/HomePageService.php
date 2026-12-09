@@ -271,8 +271,16 @@ class HomePageService
         'confirmationUrl' => $confirmationUrl, // Pass this to the Blade view
       ];
 
-      // Send email
-      app('EmailService')->sendEmail($email, $subject, $template, $params);
+      // Send confirmation email after response so UI feedback stays responsive
+      dispatch(static function () use ($email, $subject, $template, $params) {
+        try {
+          if (app()->bound('EmailService')) {
+            app('EmailService')->sendEmail($email, $subject, $template, $params);
+          }
+        } catch (\Throwable $e) {
+          \Illuminate\Support\Facades\Log::warning('Newsletter confirmation email error: ' . $e->getMessage());
+        }
+      })->afterResponse();
     }
 
     return $response;

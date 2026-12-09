@@ -235,18 +235,18 @@
         </div>
       </li> --}}
 
+      <li class="d-inline-flex align-items-center">
+        <button type="button" class="nav-link btn btn-link border-0 px-2 js-theme-toggle-btn" id="light-dark-mode"
+          data-bs-toggle="tooltip" data-bs-placement="left" title="Switch Theme" aria-label="Toggle dark or light theme">
+          <i class="ri-moon-line font-20 js-theme-toggle-icon"></i>
+        </button>
+      </li>
+
       {{-- <li class="d-none">
         <a class="nav-link" data-bs-toggle="offcanvas" href="#theme-settings-offcanvas">
           <i class="ri-settings-3-line font-22"></i>
         </a>
       </li>
-      <li class="d-none d-sm-inline-block">
-              <div class="nav-link" id="light-dark-mode" data-bs-toggle="tooltip" data-bs-placement="left" title="Theme Mode">
-                  <i class="ri-moon-line font-22"></i>
-              </div>
-          </li>
-
-
        <li class="d-none d-md-inline-block">
               <a class="nav-link" href="" data-toggle="fullscreen">
                   <i class="ri-fullscreen-line font-22"></i>

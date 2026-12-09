@@ -24,7 +24,7 @@
 <?php endif; ?>
   <?php if (isset($component)) { $__componentOriginala31fc4d2266293530c9d5eb8740625d1 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginala31fc4d2266293530c9d5eb8740625d1 = $attributes; } ?>
-<?php $component = App\View\Components\ListCard::resolve(['cardHeader' => $cardHeader,'baseRoute' => 'admin.orders'] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\ListCard::resolve(['cardHeader' => '','baseRoute' => 'admin.orders','addBtnShow' => false,'headerFilters' => true,'filterModalTarget' => '#orderSummaryFilterModal'] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('list-card'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
@@ -36,7 +36,7 @@
 $__split = function ($name, $params = []) {
     return [$name, $params];
 };
-[$__name, $__params] = $__split('order-manage.orders-table', []);
+[$__name, $__params] = $__split('order-manage.orders-table', ['showInnerToolbar' => false]);
 
 $__html = app('livewire')->mount($__name, $__params, 'lw-877642043-0', $__slots ?? [], get_defined_vars());
 
@@ -58,41 +58,8 @@ if (isset($__slots)) unset($__slots);
 <?php $component = $__componentOriginala31fc4d2266293530c9d5eb8740625d1; ?>
 <?php unset($__componentOriginala31fc4d2266293530c9d5eb8740625d1); ?>
 <?php endif; ?>
-
-  
-  
 <?php $__env->stopSection(); ?>
 <?php $__env->startSection('page-scripts'); ?>
-  <script>
-    $(document).ready(function() {
-      $('#addBtn').attr('style', 'display: none !important');
-      // Chatbot send message
-      // $('#send-btn').on('click', function() {
-      //   let msg = $('#chat-input').val();
-      //   if (!msg) return;
-
-      //   let messages = $('#messages');
-      //   messages.append(`<div><b>You:</b> ${msg}</div>`);
-
-      //   fetch("<?php echo e(route('admin.chatbot-ask')); ?>", {
-      //       method: "POST",
-      //       headers: {
-      //         "Content-Type": "application/json",
-      //         "X-CSRF-TOKEN": "<?php echo e(csrf_token()); ?>"
-      //       },
-      //       body: JSON.stringify({
-      //         message: msg
-      //       })
-      //     })
-      //     .then(res => res.json())
-      //     .then(data => {
-      //       messages.append(`<div><b>Bot:</b> ${data.reply}</div>`);
-      //       $('#chat-input').val("");
-      //       $('#chat-box').scrollTop(messages[0].scrollHeight);
-      //     });
-      // });
-    });
-  </script>
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('backend.layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\foodtruck\resources\views/backend/pages/order-manage/orders/index.blade.php ENDPATH**/ ?>

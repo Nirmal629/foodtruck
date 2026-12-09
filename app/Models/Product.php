@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Services\Backend\Product\ProductService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -140,6 +141,23 @@ class Product extends Model
     self::clearFrontendCaches();
 
     return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'Product'])]);
+  }
+
+  public static function removeAll(): JsonResponse
+  {
+    $ids = self::pluck('id')->all();
+    if (empty($ids)) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Product'])]);
+    }
+
+    foreach ($ids as $id) {
+      $res = self::remove($id)->getData(true);
+      if (empty($res['success'])) {
+        return response()->json($res);
+      }
+    }
+
+    return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'All Product(s)'])]);
   }
 
   public static function toggleStatus($id)

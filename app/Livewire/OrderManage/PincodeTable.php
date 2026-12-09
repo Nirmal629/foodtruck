@@ -21,7 +21,7 @@ class PincodeTable extends BaseComponent
     'created_at'          => 'Added On',
   ];
 
-  public function __construct()
+  public function mount()
   {
     $this->sortColumn = 'code';
     $this->sortDirection = 'ASC';
@@ -50,7 +50,9 @@ class PincodeTable extends BaseComponent
 
   public function render()
   {
-    $pincodes = $this->getQuery(true)->paginate($this->perPage);
+    $pincodes = $this->getQuery(true)
+      ->select(['id', 'code', 'estimate_days', 'status', 'created_at'])
+      ->paginate($this->perPage);
     $serialNumber = ($pincodes->currentPage() - 1) * $pincodes->perPage() + 1;
     return view('livewire.order-manage.pincode-table', ['pincodes' => $pincodes, 'serialNumber' => $serialNumber]);
   }

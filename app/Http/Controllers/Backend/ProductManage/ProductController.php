@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Services\Backend\Product\ProductService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
@@ -58,8 +59,13 @@ class ProductController extends Controller
     return $this->commonService->toggle($this->model, $id);
   }
 
-  public function multiDestroy(BulkDestroyRequest $request): JsonResponse
+  public function multiDestroy(Request $request): JsonResponse
   {
-    return $this->commonService->multidestroy($request, $this->model);
+    if ($request->boolean('delete_all')) {
+      return Product::removeAll();
+    }
+
+    $bulkRequest = app(BulkDestroyRequest::class);
+    return $this->commonService->multidestroy($bulkRequest, $this->model);
   }
 }

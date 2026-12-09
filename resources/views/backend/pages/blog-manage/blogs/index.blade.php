@@ -1,9 +1,11 @@
 @extends('backend.layouts.app')
+@section('page-styles')
+@endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.blogs'">
-      <livewire:blog-manage.blog-table />
+  <x-list-card :cardHeader="''" :baseRoute="'admin.blogs'" :headerFilters="true">
+    <livewire:blog-manage.blog-table />
   </x-list-card>
 @endsection
-@push('component-scripts')
-@endpush
+@section('page-scripts')
+@endsection

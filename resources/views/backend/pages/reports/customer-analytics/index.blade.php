@@ -5,11 +5,15 @@
 
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
+
   <div class="row">
-    <div class="col-xl-6 col-lg-6">
-      @include('backend.includes.customer-analytics.new-vs-returning-customers',['zoomInOut' => true])
+    <div class="col-xl-12 col-lg-12">
+      @include('backend.includes.customer-analytics.new-vs-returning-customers', ['zoomInOut' => true])
     </div>
-    <div class="col-xl-6 col-lg-6">
+  </div>
+
+  <div class="row">
+    <div class="col-xl-12 col-lg-12">
       {{-- Customer Demographics --}}
       @include('backend.includes.deals-overview', ['width' => 100])
     </div>

@@ -1,46 +1,220 @@
 @php
   $settings = [];
   if (!empty($subscribe) && isset($subscribe->settings)) {
-      $settings = json_decode($subscribe->settings, true);
+      $settings = is_array($subscribe->settings)
+          ? $subscribe->settings
+          : json_decode($subscribe->settings, true);
   }
-  // Decode the settings JSON to access image, alt_text, and hyper_link
+  $hasCustomHeading = !empty($settings['content']) && trim(strip_tags((string) $settings['content'])) !== '';
 @endphp
-<section class="furniture__subscription_wrap py-4 py-lg-5 my-4 my-lg-5 position-relative overflow-hidden rounded-4" style="background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-  <div class="container position-relative z-2">
-    <div class="row justify-content-center text-center">
-      <div class="col-lg-8 col-xl-7 col-12">
-        <div class="mb-3 mb-lg-4 d-inline-block p-3 rounded-circle" style="background: rgba(0,0,0,0.03);">
-          <span class="material-symbols-outlined" style="font-size: 2.5rem; color: #333;">drafts</span>
-        </div>
-        
-        <h2 class="fw-bold mb-2 mb-lg-3 text-dark subscription-heading">
-          {!! $settings['content'] ?? 'Subscribe to our Newsletter' !!}
-        </h2>
-        <p class="text-muted mb-4 mb-lg-5 subscription-desc">Join our mailing list to receive the latest news, updates, and special offers directly in your inbox.</p>
 
-        <div class="emailformwrp mx-auto" style="max-width: 550px;">
-          <form class="allForm" id="subscribeForm">
-            @csrf
-            <div class="input-group input-group-lg bg-white rounded-pill p-1 p-sm-2 shadow-sm border border-light" style="transition: box-shadow 0.3s ease;">
-              <span class="input-group-text bg-transparent border-0 ps-3 ps-sm-4 text-muted">
-                <span class="material-symbols-outlined">mail</span>
-              </span>
-              <input name="email" id="email" type="email" class="form-control border-0 shadow-none px-2 px-sm-3 bg-transparent"
-                placeholder="Enter your email address" style="outline: none;">
-              <button type="button" class="btn custom-subscribe-btn rounded-pill fw-semibold subscribeEmail" title="Subscribe">Subscribe</button>
+<section
+  class="furniture__subscription_wrap newsletter-section"
+  id="newsletterSection"
+  aria-label="Newsletter Subscription"
+>
+  <div class="container-xxl">
+    <div class="newsletter-shell">
+      <div class="newsletter-grid">
+        <div class="newsletter-copy">
+          <span class="newsletter-eyebrow">
+            <span class="material-symbols-outlined">local_offer</span>
+            Thela Club &amp; Exclusive Drops
+          </span>
+
+          <h2 class="newsletter-heading">
+            @if ($hasCustomHeading)
+              {!! $settings['content'] !!}
+            @else
+              Fresh Deals &amp; <span class="newsletter-accent">Flavor Drops</span>
+            @endif
+          </h2>
+
+          <p class="newsletter-desc">
+            {{ $settings['description'] ?? 'Join our mailing list to get first dibs on new street-food specials, subscriber-only coupons, and hot weekend combos.' }}
+          </p>
+
+          <div class="newsletter-perks">
+            <span class="newsletter-perk-chip">
+              <span class="material-symbols-outlined">confirmation_number</span>
+              Exclusive Coupons
+            </span>
+            <span class="newsletter-perk-chip">
+              <span class="material-symbols-outlined">restaurant_menu</span>
+              New Menu Drops
+            </span>
+            <span class="newsletter-perk-chip">
+              <span class="material-symbols-outlined">verified</span>
+              Zero Spam
+            </span>
+          </div>
+        </div>
+
+        <div class="newsletter-form-card">
+          <div class="newsletter-form-head">
+            <div class="newsletter-icon-badge" aria-hidden="true">
+              <span class="material-symbols-outlined">drafts</span>
             </div>
-            <div id="email-error-container" class="text-danger mt-3 small text-start ps-4 fw-medium"></div>
+            <div>
+              <h3 class="newsletter-form-title">Subscribe to our Newsletter</h3>
+              <p class="newsletter-form-caption">Get tasty updates straight to your inbox.</p>
+            </div>
+          </div>
+
+          <form class="newsletter-form" id="subscribeForm" novalidate>
+            @csrf
+            <div class="newsletter-input-wrap" id="newsletterInputWrap">
+              <span class="newsletter-input-icon material-symbols-outlined" aria-hidden="true">mail</span>
+              <input
+                name="email"
+                id="newsletter_email"
+                type="email"
+                autocomplete="email"
+                class="form-control newsletter-email-input"
+                placeholder="Enter your email address"
+                aria-label="Email address"
+              >
+            </div>
+
+            <div
+              id="newsletter_email-error-container"
+              class="newsletter-feedback-error"
+              role="alert"
+              aria-live="polite"
+            ></div>
+
+            <button
+              type="submit"
+              class="btn custom-subscribe-btn newsletter-submit-btn subscribeEmail"
+              id="newsletterSubmitBtn"
+              title="Subscribe"
+            >
+              <span class="newsletter-btn-label">Subscribe</span>
+              <span class="material-symbols-outlined newsletter-btn-icon" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <div
+              id="newsletterSuccessBanner"
+              class="newsletter-success-banner d-none"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+              <span id="newsletterSuccessText">Thank you for subscribing! Check your inbox for updates.</span>
+            </div>
+
+            <p class="newsletter-privacy-note">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <span>We respect your privacy. Unsubscribe anytime with one click.</span>
+            </p>
           </form>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+@push('styles')
+  <link
+    href="{{ asset('public/frontend/assets/dart-scss/newsletter-section.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/newsletter-section.css')) }}"
+    rel="stylesheet"
+  >
+@endpush
+
 @push('scripts')
-  {{-- <script src="{{ asset('/public/backend/assetss/js/jquery.validate.min.js') }}"></script> --}}
   <script>
     $(document).ready(function() {
-      let validator = $('#subscribeForm').validate({
+      const $form = $('#subscribeForm');
+      const $input = $('#newsletter_email');
+      const $inputWrap = $('#newsletterInputWrap');
+      const $errorBox = $('#newsletter_email-error-container');
+      const $successBanner = $('#newsletterSuccessBanner');
+      const $successText = $('#newsletterSuccessText');
+      const $submitBtn = $('#newsletterSubmitBtn');
+      const defaultBtnHtml = $submitBtn.html();
+      let isSubmitting = false;
+
+      if (!$form.length) {
+        return;
+      }
+
+      function setSubmittingState(loading) {
+        isSubmitting = loading;
+        $submitBtn.prop('disabled', loading);
+        if (loading) {
+          $submitBtn.html('<span class="newsletter-spinner" aria-hidden="true"></span><span>Subscribing...</span>');
+        } else {
+          $submitBtn.html(defaultBtnHtml);
+        }
+      }
+
+      function clearCustomFeedback() {
+        $inputWrap.removeClass('has-error');
+        $errorBox.empty();
+      }
+
+      $input.on('input', function() {
+        $successBanner.addClass('d-none');
+        if (!$input.hasClass('error')) {
+          $inputWrap.removeClass('has-error');
+        }
+      });
+
+      function submitNewsletter() {
+        if (isSubmitting) {
+          return;
+        }
+
+        clearCustomFeedback();
+        $successBanner.addClass('d-none');
+        setSubmittingState(true);
+
+        $.ajax({
+          type: 'POST',
+          url: "{{ route('subscribeEmail') }}",
+          data: $form.serialize(),
+          success: function(response) {
+            if (response && response.success) {
+              $form.find('.is-valid, .is-invalid, .error').removeClass('is-valid is-invalid error');
+              clearCustomFeedback();
+              $form[0].reset();
+
+              const successMsg = response.message || 'Thank you for subscribing!';
+              $successText.text(successMsg);
+              $successBanner.removeClass('d-none');
+
+              if (typeof iziNotify === 'function') {
+                iziNotify('Subscribed!', successMsg, 'success');
+              }
+            } else {
+              const failMsg = (response && response.message) ? response.message : 'Unable to subscribe right now.';
+              $inputWrap.addClass('has-error');
+              $errorBox.html('<div class="error">' + $('<div/>').text(failMsg).html() + '</div>');
+              if (typeof iziNotify === 'function') {
+                iziNotify('Oops!', failMsg, 'error');
+              }
+            }
+          },
+          error: function(xhr) {
+            const payload = xhr && xhr.responseJSON ? xhr.responseJSON : {};
+            const fieldMsg = payload.errors && payload.errors.email && payload.errors.email[0]
+              ? payload.errors.email[0]
+              : (payload.message || 'Unable to subscribe right now. Please try again.');
+
+            $inputWrap.addClass('has-error');
+            $errorBox.html('<div class="error">' + $('<div/>').text(fieldMsg).html() + '</div>');
+
+            if (typeof iziNotify === 'function') {
+              iziNotify('Error!', fieldMsg, 'error');
+            }
+          },
+          complete: function() {
+            setSubmittingState(false);
+          }
+        });
+      }
+
+      $form.validate({
         rules: {
           email: {
             required: true,
@@ -55,38 +229,28 @@
             maxlength: "{{ __('validation.maxlength', ['attribute' => 'Email', 'max' => 100]) }}"
           }
         },
-        errorElement: "div",
-        errorPlacement: function(error, element) {
-          let errorContainer = $(`#${element.attr('id')}-error-container`);
-          if (errorContainer.length)
-            error.appendTo(errorContainer);
-          else
-            error.insertAfter(element);
+        errorElement: 'div',
+        highlight: function(element) {
+          $(element).addClass('error');
+          $inputWrap.addClass('has-error');
         },
-      });
-
-      $('.subscribeEmail').on('click', function(e) {
-        e.preventDefault();
-        if ($('#subscribeForm').valid()) {
-          let form = $('#subscribeForm')[0];
-          let url = "{{ route('subscribeEmail') }}";
-          $.ajax({
-            type: "POST",
-            url: url,
-            data: $('#subscribeForm').serialize(),
-            success: function(response) {
-              if (response.success) {
-                $(form).find(".is-valid, .is-invalid").removeClass("is-valid is-invalid");
-                iziNotify("", response.message, "success");
-                form.reset();
-              } else {
-                iziNotify("Oops!", response.message, "error");
-              }
-            },
-            error: function(error) {
-              iziNotify("Error!", error.responseJSON.message, "error");
-            }
-          });
+        unhighlight: function(element) {
+          $(element).removeClass('error');
+          $inputWrap.removeClass('has-error');
+        },
+        errorPlacement: function(error, element) {
+          const errorContainer = $(`#${element.attr('id')}-error-container`);
+          if (errorContainer.length) {
+            errorContainer.empty().append(error);
+          } else {
+            error.insertAfter(element);
+          }
+        },
+        submitHandler: function(form, event) {
+          if (event) {
+            event.preventDefault();
+          }
+          submitNewsletter();
         }
       });
     });

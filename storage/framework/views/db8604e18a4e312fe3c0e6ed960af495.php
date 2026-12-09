@@ -147,9 +147,7 @@
         </select>
         <!--[if BLOCK]><![endif]--><?php if($canDeleteRow): ?>
           <button type="button" id="deleteBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete</button>
-          <button type="button" id="deleteAllBtn"
-            class="btn btn-sm btn-outline-danger ms-2 <?php echo e($customers->total() > 0 ? '' : 'd-none'); ?>"
-            wire:key="customers-delete-all-btn">Delete All</button>
+          <button type="button" id="deleteAllBtn" class="btn btn-sm btn-danger ms-2" style="display: none;">Delete All</button>
         <?php endif; ?><!--[if ENDBLOCK]><![endif]-->
       </div>
       <div class="table-footer-pagination">
@@ -174,17 +172,24 @@
       deleteAjax(customerDeleteUrlTemplate.replace(':id', id));
     }
 
-    function syncCustomerCheckboxes() {
+    function syncCustomerCheckboxes(fromHeader = false) {
       const $rows = $('tbody .customer-row-check');
       const checkedCount = $rows.filter(':checked').length;
-      $('#deleteBtn').toggle(checkedCount > 0);
-      $('#maincheck').prop('checked', $rows.length > 0 && checkedCount === $rows.length);
+
+      if (!fromHeader) {
+        $('#maincheck').prop('checked', false);
+      }
+
+      const headerDeleteAllActive = fromHeader && $('#maincheck').is(':checked') && $rows.length > 0;
+      $('#deleteAllBtn').toggle(headerDeleteAllActive);
+      $('#deleteBtn').toggle(!headerDeleteAllActive && checkedCount > 0);
     }
 
     window.clearCheckbox = function() {
       $('#maincheck').prop('checked', false);
       $('tbody .customer-row-check').prop('checked', false);
       $('#deleteBtn').hide();
+      $('#deleteAllBtn').hide();
     };
 
     $(function() {
@@ -202,10 +207,12 @@
         } else {
           $(this).prop('checked', false);
         }
-        syncCustomerCheckboxes();
+        syncCustomerCheckboxes(true);
       })
       .off('change.custBulk', 'tbody .customer-row-check')
-      .on('change.custBulk', 'tbody .customer-row-check', syncCustomerCheckboxes)
+      .on('change.custBulk', 'tbody .customer-row-check', function() {
+        syncCustomerCheckboxes(false);
+      })
       .off('click.custBulk', '#deleteBtn')
       .on('click.custBulk', '#deleteBtn', function() {
         if ($('tbody .customer-row-check:checked').length === 0) return;
