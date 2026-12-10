@@ -37,6 +37,21 @@ class SubModuleTable extends BaseComponent // For Pagination and Export CSV
   public function moduleChanged($moduleId)
   {
     $this->moduleID = $moduleId ? (Hashids::decode($moduleId)[0] ?? '') : '';
+    $this->resetPage();
+  }
+
+  public function applyFilters($moduleId = null, $start = null, $end = null)
+  {
+    $this->moduleID = $moduleId ? (Hashids::decode($moduleId)[0] ?? '') : '';
+    $this->startDate = $start ?: null;
+    $this->endDate = $end ?: null;
+    $this->resetPage();
+  }
+
+  public function refresh()
+  {
+    $this->moduleID = '';
+    parent::refresh();
   }
 
   public function getQuery($filtered = false)

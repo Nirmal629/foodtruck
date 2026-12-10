@@ -8,7 +8,7 @@
     </h4>
 
     @if ($filter)
-      <div class="d-flex align-items-center ms-1">
+      <div class="d-flex align-items-center ms-auto me-1">
         <label class="nowrap me-2">Date Range:</label>
 
         <div class="input-group input-group-text font-14 bg-white" id="revenuedateRange" wire:ignore>
@@ -17,10 +17,14 @@
         </div>
 
         <!-- Refresh Button -->
-        <!-- Inside your filter div -->
-        <button type="button" class="btn btn-sm btn-outline-secondary ms-2 d-flex align-items-center"
-          id="refreshRevenueBtn">
-          <i class="mdi mdi-refresh me-1 font-16"></i> <span class="d-none d-sm-inline"></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary dashboard-refresh-btn ms-2"
+          id="refreshRevenueBtn" title="Refresh Revenue Overview" aria-label="Refresh Revenue Overview">
+          <svg class="dashboard-refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
         </button>
 
       </div>
@@ -65,27 +69,111 @@
           })
           .then(r => r.ok ? r.json() : Promise.reject(r))
           .then(options => {
-            if (options.dataLabels) {
-              options.dataLabels.formatter = val => val?.toLocaleString() || '';
-            }
+            const getPointVal = v => Array.isArray(v) ? Number(v[1] || 0) : Number(v || 0);
+            const isDaily = options.meta?.granularity === 'daily';
 
-            if (options.yaxis) {
-              (Array.isArray(options.yaxis) ? options.yaxis : [options.yaxis]).forEach(axis => {
-                if (axis.labels) axis.labels.formatter = val => val?.toLocaleString() || '';
-              });
+            const hasData = Array.isArray(options.series) && options.series.some(
+              s => Array.isArray(s.data) && s.data.some(v => getPointVal(v) > 0)
+            );
+            if (!hasData) {
+              if (chart) {
+                chart.destroy();
+                chart = null;
+              }
+              chartElement.innerHTML = '<div class="dashboard-chart-empty"><i class="mdi mdi-currency-inr"></i><span>No revenue data for selected period</span></div>';
+              return;
             }
-
-            options.tooltip = {
-              y: {
-                formatter: (val, {
-                    seriesIndex
-                  }) =>
-                  Number(val).toLocaleString(undefined, {
-                    minimumFractionDigits: seriesIndex === 0 ? 2 : 0,
-                    maximumFractionDigits: seriesIndex === 0 ? 2 : 0
+            chartElement.innerHTML = '';
+            options.colors = ['#182230', '#0f766e'];
+            options.chart = Object.assign({}, options.chart || {}, {
+              height: 340,
+              zoom: {
+                enabled: true,
+                type: 'x',
+                autoScaleYaxis: false
+              },
+              toolbar: Object.assign({}, options.chart?.toolbar || {}, {
+                show: true,
+                offsetY: -2,
+                autoSelected: 'zoom',
+                export: Object.assign({}, options.chart?.toolbar?.export || {}, {
+                  csv: Object.assign({}, options.chart?.toolbar?.export?.csv || {}, {
+                    headerCategory: isDaily ? 'Date' : 'Month',
+                    dateFormatter: ts => isDaily ? moment.utc(ts).format('YYYY-MM-DD') : moment.utc(ts).format('MMM YYYY')
                   })
+                }),
+                tools: {
+                  download: false,
+                  selection: true,
+                  zoom: true,
+                  zoomin: true,
+                  zoomout: true,
+                  pan: true,
+                  reset: true
+                }
+              })
+            });
+            options.xaxis = Object.assign({}, options.xaxis || {}, {
+              type: 'datetime',
+              tooltip: { enabled: false },
+              labels: {
+                datetimeUTC: true,
+                datetimeFormatter: {
+                  year: 'yyyy',
+                  month: 'MMM',
+                  day: 'dd MMM',
+                  hour: 'dd MMM'
+                }
+              }
+            });
+            options.plotOptions = Object.assign({}, options.plotOptions || {}, {
+              bar: { columnWidth: isDaily ? '58%' : '46%', borderRadius: 4 }
+            });
+            options.dataLabels = {
+              enabled: true,
+              enabledOnSeries: [0, 1],
+              formatter: (val, { seriesIndex }) => {
+                const num = Number(val || 0);
+                if (num <= 0) return '';
+                return seriesIndex === 0
+                  ? '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                  : num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
               }
             };
+            options.yaxis = [
+              {
+                title: { text: 'Revenue (₹)' },
+                min: 0,
+                labels: {
+                  formatter: val => '₹' + Number(val).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                }
+              },
+              {
+                opposite: true,
+                title: { text: 'Order Count' },
+                min: 0,
+                labels: {
+                  formatter: val => Number(val).toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                }
+              }
+            ];
+            options.tooltip = {
+              shared: true,
+              intersect: false,
+              x: {
+                format: isDaily ? 'dd MMM yyyy' : 'MMMM yyyy'
+              },
+              y: {
+                formatter: (val, { seriesIndex }) => seriesIndex === 0
+                  ? '₹ ' + Number(val || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                  : Number(val || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 }) + ' orders'
+              }
+            };
+            options.legend = Object.assign({}, options.legend || {}, {
+              position: 'top',
+              horizontalAlign: 'left',
+              offsetY: 2
+            });
 
             if (chart) chart.destroy();
             chart = new ApexCharts(chartElement, options);

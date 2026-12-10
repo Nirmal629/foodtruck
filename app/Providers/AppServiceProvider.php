@@ -36,36 +36,38 @@ class AppServiceProvider extends ServiceProvider
       return Route::has($routeName);
     });
     View::composer('*', function ($view) {
-      $menus = ProductCategory::with(['children', 'children.children'])
-        ->where('parent_id', 0)
-        ->take(7)
-        ->get(['id', 'title', 'slug', 'category_image']);
+      $request = request();
+      $shared = $request?->attributes->get('__shared_view_globals');
 
-      $pages = CmsPage::whereNull('deleted_at')
-        ->where('status', 1)
-        ->where('slug', '!=', 'faqs')
-        ->orderBy('title', 'asc')
-        ->get()
-        ->keyBy('slug');
-      $privacy_policy_page = CmsPage::where('slug', 'privacy-policy')->where('status', 1)->whereNull('deleted_at')->first();
-      $terms_and_conditions_page = CmsPage::where('slug', 'terms-of-use')->where('status', 1)->whereNull('deleted_at')->first();
+      if ($shared === null) {
+        $menus = ProductCategory::with(['children', 'children.children'])
+          ->where('parent_id', 0)
+          ->take(7)
+          ->get(['id', 'title', 'slug', 'category_image']);
 
-      $siteSettings = SiteSetting::pluck('value', 'key')->toArray();
+        $pages = CmsPage::whereNull('deleted_at')
+          ->where('status', 1)
+          ->where('slug', '!=', 'faqs')
+          ->orderBy('title', 'asc')
+          ->get()
+          ->keyBy('slug');
 
-      // $mega_menu_banner = CustomBanner::where('position', 'mega_menu_banner')->get()->toArray();
+        $siteSettings = SiteSetting::pluck('value', 'key')->toArray();
+        $states = State::getIndianStates();
 
-      //pd($mega_menu_banner);
+        $shared = [
+          'navMenus' => $menus,
+          'siteSettings' => $siteSettings,
+          'states' => $states,
+          'pages' => $pages,
+          'privacy_policy_page' => $pages->get('privacy-policy'),
+          'terms_and_conditions_page' => $pages->get('terms-of-use'),
+        ];
 
-      $states = State::getIndianStates();
-      $view->with([
-        'navMenus' => $menus,
-        'siteSettings' => $siteSettings,
-        'states' => $states,
-        'pages' => $pages,
-        // 'mega_menu_banner' => $mega_menu_banner,
-        'privacy_policy_page' => $privacy_policy_page,
-        'terms_and_conditions_page' => $terms_and_conditions_page,
-      ]);
+        $request?->attributes->set('__shared_view_globals', $shared);
+      }
+
+      $view->with($shared);
     });
 
     Paginator::useBootstrap();

@@ -33,14 +33,29 @@ foreach ($attributes->all() as $__key => $__value) {
 unset($__defined_vars, $__key, $__value); ?>
 
 <?php
-  // Fetch latest 9 active product variants for a balanced 3x3 Popular Dishes grid
-  $featuredProducts = \App\Models\ProductVariant::where('status', 1)
-      ->with(['product', 'images' => function ($q) {
-          $q->where('is_default', 1)->with('gallery');
-      }, 'inventory'])
-      ->orderBy('id', 'desc')
-      ->take(9)
-      ->get();
+  // Cached active Popular Dishes uploaded from Admin -> Products (auto-cleared on save/delete/toggle)
+  $featuredProducts = \Illuminate\Support\Facades\Cache::remember(
+      \App\Models\Product::CACHE_POPULAR_DISHES,
+      now()->addHours(2),
+      static function () {
+          return \App\Models\ProductVariant::where('status', 1)
+              ->whereHas('product', static function ($q) {
+                  $q->where('status', 1)
+                    ->where('is_popular', 1)
+                    ->whereNull('deleted_at');
+              })
+              ->with([
+                  'product',
+                  'images' => static function ($q) {
+                      $q->orderByDesc('is_default')->orderBy('id')->with('gallery');
+                  },
+                  'inventory',
+              ])
+              ->orderByDesc('id')
+              ->take(9)
+              ->get();
+      }
+  );
 
   $fallbackDishes = [
       ['title' => 'Classic Crispy Burger', 'sub' => 'Double Cheese & Herb Patty', 'desc' => 'Toasted sesame bun layered with a crunchy veg patty, melted cheddar, and zesty house sauce.', 'price' => '₹120', 'img' => 'public/frontend/assets/img/menu/burger.jpg'],

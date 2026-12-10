@@ -12,18 +12,73 @@ use App\Models\Product;
 use Jenssegers\Agent\Agent;
 
 
+if (! function_exists('_commonHasTable')) {
+  function _commonHasTable(string $table): bool
+  {
+    $req = app()->bound('request') ? request() : null;
+    $key = '_ch_table:' . $table;
+    if ($req && $req->attributes->has($key)) {
+      return (bool) $req->attributes->get($key);
+    }
+    $exists = Schema::hasTable($table);
+    if ($req) {
+      $req->attributes->set($key, $exists);
+    }
+    return $exists;
+  }
+}
+
+if (! function_exists('_commonUserRecord')) {
+  function _commonUserRecord($guard, $id)
+  {
+    if (empty($id) || !_commonHasTable('admins')) {
+      return null;
+    }
+
+    $normalizedGuard = $guard === 'admin' ? 'admin' : 'web';
+    $key = '_ch_rec:' . $normalizedGuard . ':' . (int) $id;
+    $req = app()->bound('request') ? request() : null;
+    if ($req && $req->attributes->has($key)) {
+      return $req->attributes->get($key);
+    }
+
+    $adminCols = ['id', 'first_name', 'middle_name', 'last_name', 'email', 'phone', 'status', 'avatar'];
+    $userCols = ['id', 'first_name', 'middle_name', 'last_name', 'email', 'phone', 'status', 'avatar', 'image'];
+    $record = $normalizedGuard === 'admin'
+      ? Admin::where('id', $id)->first($adminCols)
+      : User::where('id', $id)->first($userCols);
+
+    if ($req) {
+      $req->attributes->set($key, $record);
+    }
+
+    return $record;
+  }
+}
+
 if (! function_exists('user')) {
   function user($guard = null)
   {
-    if (!Schema::hasTable('admins'))
+    if (!_commonHasTable('admins'))
       return null;
 
     $authUser = auth()->guard($guard)->user();
+    if (!$authUser) {
+      return null;
+    }
 
-    if ($authUser) {
-      $role = AdminRole::getRole($authUser->id);
-      $authUser->role_id = $role->id ?? null;
-      $authUser->role_name = $role->name ?? null;
+    $req = app()->bound('request') ? request() : null;
+    $key = '_ch_auth:' . ($guard ?? 'default') . ':' . $authUser->id;
+    if ($req && $req->attributes->has($key)) {
+      return $req->attributes->get($key);
+    }
+
+    $role = AdminRole::getRole($authUser->id);
+    $authUser->role_id = $role->id ?? null;
+    $authUser->role_name = $role->name ?? null;
+
+    if ($req) {
+      $req->attributes->set($key, $authUser);
     }
 
     return $authUser;
@@ -54,13 +109,7 @@ if (!function_exists('getUserAgentInfo')) {
 if (! function_exists('userNameById')) {
   function userNameById($guard = null, $id = 0)
   {
-    if (!Schema::hasTable('admins') || empty($id)) {
-      return 'N/A';
-    }
-    $name = $guard == 'admin' ?
-      Admin::where('id', $id)->first(['first_name', 'middle_name', 'last_name']) :
-      User::where('id', $id)->first(['first_name', 'middle_name', 'last_name']);
-
+    $name = _commonUserRecord($guard, $id);
     if (!$name) {
       return 'N/A';
     }
@@ -73,43 +122,46 @@ if (! function_exists('userNameById')) {
 if (! function_exists('userDetailById')) {
   function userDetailById($guard = null, $id = 0)
   {
-    if (!Schema::hasTable('admins') || empty($id))
-      return null;
-
-    $detail = $guard == 'admin' ?
-      Admin::where('id', $id)->first(['email', 'phone', 'status', 'avatar']) :
-      User::where('id', $id)->first(['email', 'phone', 'status', 'avatar']);
-
-    return $detail;
+    return _commonUserRecord($guard, $id);
   }
 }
 
 if (!function_exists('siteLogo')) {
   function siteLogo()
   {
-    if (!Schema::hasTable('site_settings')) {
+    if (!_commonHasTable('site_settings')) {
       return null; // Return a default value instead of crashing
     }
-    $logo = SiteSetting::where('key', 'site_logo')->value('value');
-    // return $logo ? url('public/storage/uploads/site/logo/' . $logo) : asset('public/backend/assetss/images/logo-dark.png');
+    $req = app()->bound('request') ? request() : null;
+    if ($req && $req->attributes->has('_ch_site_logo')) {
+      $logo = $req->attributes->get('_ch_site_logo');
+    } else {
+      $logo = SiteSetting::where('key', 'site_logo')->value('value');
+      if ($req) {
+        $req->attributes->set('_ch_site_logo', $logo);
+      }
+    }
     return $logo ? asset('public/uploads/site/logo/' . $logo) : asset('public/frontend/assets/img/New_World.png');
   }
 }
 if (!function_exists('siteNewLogo')) {
   function siteNewLogo()
   {
-    if (!Schema::hasTable('site_settings')) {
-    //   return public_path('frontend/assets/img/New_World.png');
-          return asset('public/frontend/assets/img/New_World.png');
-
+    if (!_commonHasTable('site_settings')) {
+      return asset('public/frontend/assets/img/New_World.png');
     }
 
-    $logo = SiteSetting::where('key', 'site_logo')->value('value');
+    $req = app()->bound('request') ? request() : null;
+    if ($req && $req->attributes->has('_ch_site_logo')) {
+      $logo = $req->attributes->get('_ch_site_logo');
+    } else {
+      $logo = SiteSetting::where('key', 'site_logo')->value('value');
+      if ($req) {
+        $req->attributes->set('_ch_site_logo', $logo);
+      }
+    }
 
-    // return $logo
-    //   ? public_path('storage/uploads/site/logo/' . $logo)
-    //   : public_path('frontend/assets/img/New_World.png');
-     return $logo
+    return $logo
       ? asset('public/uploads/site/logo/' . $logo)
       : asset('public/frontend/assets/img/New_World.png');
   }
@@ -148,11 +200,18 @@ if (!function_exists('getStatusesLog')) {
 if (!function_exists('dashboardSmallLogo')) {
   function dashboardSmallLogo()
   {
-    if (!Schema::hasTable('site_settings')) {
+    if (!_commonHasTable('site_settings')) {
       return null; // Return a default value instead of crashing
     }
-    $logo = SiteSetting::where('key', 'dashboard_small_logo')->value('value');
-    // return $logo ? url('public/storage/uploads/site/logo/' . $logo) : asset('public/backend/assetss/images/logo-dark-sm.png');
+    $req = app()->bound('request') ? request() : null;
+    if ($req && $req->attributes->has('_ch_dash_small_logo')) {
+      $logo = $req->attributes->get('_ch_dash_small_logo');
+    } else {
+      $logo = SiteSetting::where('key', 'dashboard_small_logo')->value('value');
+      if ($req) {
+        $req->attributes->set('_ch_dash_small_logo', $logo);
+      }
+    }
     return $logo ? url('public/uploads/site/logo/' . $logo) : asset('public/backend/assetss/images/logo-dark-sm.png');
   }
 }
@@ -160,19 +219,14 @@ if (!function_exists('dashboardSmallLogo')) {
 if (!function_exists('userImageById')) {
   function userImageById($guard = null, $id = 0)
   {
-    if (!Schema::hasTable('admins')) {
+    if (!_commonHasTable('admins')) {
       return [
         'image'     => asset('public/backend/assetss/images/users/avatar-1.jpg'),
         'thumbnail' => asset('public/backend/assetss/images/users/avatar-1.jpg'),
       ];
     }
 
-    $user = null;
-    if (!empty($id)) {
-      $user = $guard == 'admin'
-        ? Admin::where('id', $id)->first(['avatar', 'first_name', 'last_name'])
-        : User::where('id', $id)->first(['avatar', 'first_name', 'last_name']);
-    }
+    $user = _commonUserRecord($guard, $id);
 
     $imageName = $user ? $user->avatar : null;
 
@@ -212,19 +266,14 @@ if (!function_exists('userImageById')) {
 if (!function_exists('userAvtarImageById')) {
   function userAvtarImageById($guard = null, $id = 0)
   {
-    if (!Schema::hasTable('admins')) {
+    if (!_commonHasTable('admins')) {
       return [
         'image'     => asset('public/backend/assetss/images/users/avatar-1.jpg'),
         'thumbnail' => asset('public/backend/assetss/images/users/avatar-1.jpg'),
       ];
     }
 
-    $user = null;
-    if (!empty($id)) {
-      $user = $guard == 'admin'
-        ? Admin::where('id', $id)->first(['image', 'first_name', 'last_name'])
-        : User::where('id', $id)->first(['image', 'first_name', 'last_name']);
-    }
+    $user = _commonUserRecord($guard, $id);
 
     $imageName = $user ? $user->image : null;
 
@@ -269,12 +318,26 @@ if (!function_exists('hasUserPermission')) {
     if (!$user) {
       return false;
     }
-    $currentUserRoleId = AdminRole::getRole($user->id)->id;
-    if ($currentUserRoleId == 1) {
+    $currentUserRoleId = $user->role_id ?? AdminRole::getRole($user->id)->id ?? null;
+    if (!$currentUserRoleId) {
+      return false;
+    }
+    if ((int) $currentUserRoleId === 1) {
       return true;
     }
 
-    return RolePermission::hasPermission($currentUserRoleId, $routeName);
+    $req = app()->bound('request') ? request() : null;
+    $key = '_ch_perm:' . $currentUserRoleId . ':' . $routeName;
+    if ($req && $req->attributes->has($key)) {
+      return (bool) $req->attributes->get($key);
+    }
+
+    $allowed = RolePermission::hasPermission($currentUserRoleId, $routeName);
+    if ($req) {
+      $req->attributes->set($key, $allowed);
+    }
+
+    return $allowed;
   }
 }
 

@@ -98,6 +98,24 @@ document.addEventListener('DOMContentLoaded', () => {
               if (axis.labels) axis.labels.formatter = val => val?.toLocaleString() || '';
             });
 
+          const hasData = Array.isArray(options.series) && options.series.some(
+            s => Array.isArray(s.data) && s.data.some(v => Number(v) > 0)
+          );
+          if (!hasData) {
+            if (chart) {
+              chart.destroy();
+              chart = null;
+            }
+            chartElement.innerHTML = '<div class="dashboard-chart-empty"><i class="mdi mdi-account-multiple-outline"></i><span>No customer activity in selected period</span></div>';
+            return;
+          }
+          chartElement.innerHTML = '';
+          options.colors = ['#182230', '#0f766e'];
+          options.chart = Object.assign({}, options.chart || {}, { height: 330 });
+          options.xaxis = Object.assign({}, options.xaxis || {}, {
+            tickAmount: 8,
+            labels: Object.assign({}, (options.xaxis && options.xaxis.labels) || {}, { rotate: -20 })
+          });
           // Tooltip
           options.tooltip = {
             y: {

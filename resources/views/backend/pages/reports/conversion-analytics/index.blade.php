@@ -8,18 +8,20 @@
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
 
   <div class="row">
-    <div class="col-xl-6 col-lg-6">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.conversion-status')
     </div>
+  </div>
 
-    <div class="col-xl-6 col-lg-6">
+  <div class="row">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.cart-order-comparison')
     </div>
   </div>
-  <x-list-card :cardHeader="'Top Converting Products'" :baseRoute="'admin.departments'" :addBtnShow="false">
+
+  <x-list-card :cardHeader="''" :baseRoute="'admin.departments'" :addBtnShow="false" :headerFilters="true">
     <livewire:reports.top-conversion-products-table />
   </x-list-card>
-  </div>
 @endsection
 
 @section('page-scripts')

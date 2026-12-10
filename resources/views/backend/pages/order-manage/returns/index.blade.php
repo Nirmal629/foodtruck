@@ -3,16 +3,9 @@
 @endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.return-requests'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.return-requests'" :addBtnShow="false" :headerFilters="true">
     <livewire:order-manage.return-request-table />
   </x-list-card>
 @endsection
 @section('page-scripts')
 @endsection
-@push('component-scripts')
-  <script>
-    $(document).ready(function() {
-      $('#addBtn').attr('style', 'display: none !important');
-    });
-  </script>
-@endpush

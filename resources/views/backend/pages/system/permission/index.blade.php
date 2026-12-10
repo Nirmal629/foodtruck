@@ -3,7 +3,7 @@
 @endsection
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[0] />
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.permissions'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.permissions'" :headerFilters="true">
     <livewire:system.permission-table />
   </x-list-card>
 @endsection

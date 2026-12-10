@@ -21,7 +21,18 @@
     @include('backend.includes.footer')
   </div>
   @include('backend.includes.foot')
-  @livewireScripts
+  @php
+    $livewireBaseUrl = rtrim(request()->getBaseUrl(), '/');
+    $livewireScriptsHtml = \Livewire\Mechanisms\FrontendAssets\FrontendAssets::scripts();
+    if ($livewireBaseUrl !== '') {
+      $livewireScriptsHtml = preg_replace(
+        '/\b(src|data-update-uri)=(["\'])\/livewire\//',
+        '$1=$2' . e($livewireBaseUrl) . '/livewire/',
+        $livewireScriptsHtml
+      );
+    }
+  @endphp
+  {!! $livewireScriptsHtml !!}
 </body>
 
 </html>

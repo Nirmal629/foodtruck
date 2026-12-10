@@ -1,6 +1,50 @@
+@php
+  $tbPath = request()->path();
+  $tbSegments = array_values(array_filter(explode('/', $tbPath)));
+  $tbBaseUrl = rtrim(config('app.url'), '/');
+  $tbBasePath = trim((string) parse_url($tbBaseUrl, PHP_URL_PATH), '/');
+  if ($tbBasePath !== '' && reset($tbSegments) === $tbBasePath) {
+      array_shift($tbSegments);
+  }
+
+  $tbBreadcrumbs = [];
+  $tbChainUrl = $tbBaseUrl;
+  if (reset($tbSegments) === 'admin') {
+      $tbBreadcrumbs[] = [
+          'label' => 'Home',
+          'url'   => route('admin.dashboard'),
+      ];
+      $tbChainUrl .= '/admin';
+      array_shift($tbSegments);
+  }
+
+  $tbSegCount = count($tbSegments);
+  foreach ($tbSegments as $idx => $segment) {
+      $tbChainUrl .= '/' . $segment;
+      $isLast = ($idx === $tbSegCount - 1);
+      $nextSegment = $tbSegments[$idx + 1] ?? null;
+
+      // Skip encoded Hashid segment when followed by an action (e.g. edit, show, view)
+      if (!$isLast && in_array(strtolower((string) $nextSegment), ['edit', 'show', 'view'], true)) {
+          continue;
+      }
+
+      $tbBreadcrumbs[] = [
+          'label' => ucwords(str_replace(['-', '_'], ' ', $segment)),
+          'url'   => $tbChainUrl,
+      ];
+  }
+
+  $tbTitle = trim((string) ($pageTitle ?? ''));
+  if ($tbTitle === '') {
+      $lastCrumb = end($tbBreadcrumbs);
+      $tbTitle = $lastCrumb['label'] ?? 'Dashboard';
+  }
+@endphp
+
 <div class="navbar-custom">
   <div class="topbar container-fluid">
-    <div class="d-flex align-items-center gap-lg-2 gap-1">
+    <div class="d-flex align-items-center gap-lg-2 gap-2 min-w-0 flex-grow-1">
 
       <!-- Topbar Brand Logo -->
       <div class="logo-topbar">
@@ -25,11 +69,6 @@
         </a>
       </div>
 
-      <!-- Sidebar Menu Toggle Button -->
-      <button class="button-toggle-menu">
-        <img src={{ asset('/public/backend/assetss/images//svg/ham.svg') }} alt="hammenu">
-      </button>
-
       <!-- Horizontal Menu Toggle Button -->
       <button class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="#topnav-menu-content">
         <div class="lines">
@@ -38,6 +77,26 @@
           <span></span>
         </div>
       </button>
+
+      <!-- Header Page Title & Breadcrumbs -->
+      <div class="topbar-page-context">
+        <h4 class="topbar-page-title text-truncate">{{ $tbTitle }}</h4>
+        @if (!empty($tbBreadcrumbs))
+          <nav aria-label="breadcrumb" class="topbar-breadcrumb-nav">
+            <ol class="breadcrumb m-0 topbar-breadcrumb">
+              @foreach ($tbBreadcrumbs as $index => $crumb)
+                <li class="breadcrumb-item {{ $index === count($tbBreadcrumbs) - 1 ? 'active' : '' }}">
+                  @if ($index < count($tbBreadcrumbs) - 1)
+                    <a href="{{ $crumb['url'] }}">{{ $crumb['label'] }}</a>
+                  @else
+                    <span>{{ $crumb['label'] }}</span>
+                  @endif
+                </li>
+              @endforeach
+            </ol>
+          </nav>
+        @endif
+      </div>
 
       <!-- Topbar Search Form -->
       <div class="app-search dropdown d-none d-lg-block">
@@ -109,7 +168,7 @@
       </div>
     </div>
 
-    <ul class="topbar-menu d-flex align-items-center gap-3">
+    <ul class="topbar-menu d-flex align-items-center gap-3 flex-shrink-0">
       <li class="dropdown d-lg-none">
         <a class="nav-link dropdown-toggle arrow-none" data-bs-toggle="dropdown" href="#" role="button"
           aria-haspopup="false" aria-expanded="false">
@@ -176,18 +235,18 @@
         </div>
       </li> --}}
 
+      <li class="d-inline-flex align-items-center">
+        <button type="button" class="nav-link btn btn-link border-0 px-2 js-theme-toggle-btn" id="light-dark-mode"
+          data-bs-toggle="tooltip" data-bs-placement="left" title="Switch Theme" aria-label="Toggle dark or light theme">
+          <i class="ri-moon-line font-20 js-theme-toggle-icon"></i>
+        </button>
+      </li>
+
       {{-- <li class="d-none">
         <a class="nav-link" data-bs-toggle="offcanvas" href="#theme-settings-offcanvas">
           <i class="ri-settings-3-line font-22"></i>
         </a>
       </li>
-      <li class="d-none d-sm-inline-block">
-              <div class="nav-link" id="light-dark-mode" data-bs-toggle="tooltip" data-bs-placement="left" title="Theme Mode">
-                  <i class="ri-moon-line font-22"></i>
-              </div>
-          </li>
-
-
        <li class="d-none d-md-inline-block">
               <a class="nav-link" href="" data-toggle="fullscreen">
                   <i class="ri-fullscreen-line font-22"></i>

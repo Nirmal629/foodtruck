@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class ProductVariant extends Model
 {
@@ -25,6 +26,14 @@ class ProductVariant extends Model
   protected $casts = [
     'attribute_details' => 'array',
   ];
+
+  protected static function booted(): void
+  {
+    $clearCache = static fn() => Cache::forget(Product::CACHE_POPULAR_DISHES);
+
+    static::saved($clearCache);
+    static::deleted($clearCache);
+  }
 
   public function category()
   {

@@ -31,6 +31,7 @@ use App\Http\Controllers\Backend\ContentManage\{
   BannerController,
   CMSPagesController,
   CustomBannerController,
+  FoodTruckVideoController,
   HomeMenuController,
   MenuBuilderController
 };
@@ -47,7 +48,17 @@ use App\Http\Controllers\Backend\OrderManage\{
   ReturnRequestManageController,
   ShippingController
 };
-use App\Http\Controllers\Backend\ProductManage\{CategoryController, AttributeController, AttributeValueController, BestSellerController, CsvImportController, ProductController, ProductRecommendationController, ProductVariationController, ReviewController};
+use App\Http\Controllers\Backend\ProductManage\{
+  // CategoryController,
+  // AttributeController,
+  // AttributeValueController,
+  BestSellerController,
+  CsvImportController,
+  ProductController,
+  ProductRecommendationController,
+  ProductVariationController,
+  ReviewController
+};
 
 use App\Http\Controllers\Backend\Promotions\{
   CouponController,
@@ -167,10 +178,11 @@ Route::group(['middleware' => 'preventBackButton', 'prefix' => 'admin'], functio
           'users' => AdminUserController::class,
           'cms-pages' => CMSPagesController::class,
           'home-menus' => HomeMenuController::class,
+          'food-truck-videos' => FoodTruckVideoController::class,
           'newsletter' => NewsletterController::class,
-          'product-categories' => CategoryController::class,
-          'product-attributes' => AttributeController::class,
-          'product-attribute-values' => AttributeValueController::class,
+          // 'product-categories' => CategoryController::class,
+          // 'product-attributes' => AttributeController::class,
+          // 'product-attribute-values' => AttributeValueController::class,
           'products' => ProductController::class,
           'product-variations' => ProductVariationController::class,
           'product-reviews' => ReviewController::class,

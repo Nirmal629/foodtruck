@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Vinkla\Hashids\Facades\Hashids;
 
 class Pincode extends Model
@@ -45,5 +46,52 @@ class Pincode extends Model
       return response()->json(['success' => false, 'message' => __('response.error' . ($id ? '.update' : '.create'), ['item' => 'Pincode'])]);
 
     return response()->json(['success' => true, 'message' => __('response.success.' . ($id ? 'update' : 'create'), ['item' => 'Pincode']), 'value' => Hashids::encode($result)]);
+  }
+
+  public static function remove(int $id = 0): JsonResponse
+  {
+    $pincode = self::find($id);
+    if (!$pincode) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Pincode'])]);
+    }
+
+    $pincode->delete();
+
+    return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'Pincode'])]);
+  }
+
+  public static function removeAll(): JsonResponse
+  {
+    $deleted = DB::transaction(fn() => self::query()->delete());
+    if ($deleted <= 0) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Pincode'])]);
+    }
+
+    return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'All Pincode(s)'])]);
+  }
+
+  public static function removeMultiple(array $ids, string $successMessage = ''): JsonResponse
+  {
+    $cleanIds = array_values(array_unique(array_filter(array_map('intval', $ids), fn($id) => $id > 0)));
+    if (empty($cleanIds)) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Pincode'])]);
+    }
+
+    $deleted = DB::transaction(function () use ($cleanIds) {
+      $totalDeleted = 0;
+      foreach (array_chunk($cleanIds, 500) as $chunk) {
+        $totalDeleted += self::whereIn('id', $chunk)->delete();
+      }
+      return $totalDeleted;
+    });
+
+    if ($deleted <= 0) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Pincode'])]);
+    }
+
+    return response()->json([
+      'success' => true,
+      'message' => $successMessage !== '' ? $successMessage : __('response.success.delete', ['item' => 'Pincode']),
+    ]);
   }
 }

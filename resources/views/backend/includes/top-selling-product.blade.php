@@ -31,9 +31,21 @@
     </div>
   </div>
   <div class="card-body">
-    <div class="text-center">
-      <div id="topSellingProductsChart"></div>
+    <div class="chart-summary-strip" id="salesTrendsSummary">
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Top Item</span>
+        <strong class="chart-summary-value" id="trendsSummaryTop">--</strong>
+      </div>
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Total Units Sold</span>
+        <strong class="chart-summary-value" id="trendsSummaryUnits">--</strong>
+      </div>
+      <div class="chart-summary-item">
+        <span class="chart-summary-label">Product Sales</span>
+        <strong class="chart-summary-value" id="trendsSummaryRevenue">--</strong>
+      </div>
     </div>
+    <div id="topSellingProductsChart"></div>
   </div>
 </div>
 @push('component-scripts')
@@ -77,29 +89,72 @@
           })
           .then(r => r.ok ? r.json() : Promise.reject(r))
           .then(options => {
-            if (options.dataLabels?.enabled) {
-              options.dataLabels.formatter = val => val?.toLocaleString() || '';
+            const topEl = document.getElementById('trendsSummaryTop');
+            const unitsEl = document.getElementById('trendsSummaryUnits');
+            const revEl = document.getElementById('trendsSummaryRevenue');
+            const unitsArr = (options.series && options.series[0] && Array.isArray(options.series[0].data)) ? options.series[0].data : [];
+            const catsArr = (options.xaxis && Array.isArray(options.xaxis.categories)) ? options.xaxis.categories : [];
+            const revenuesArr = (options.meta && Array.isArray(options.meta.revenues)) ? options.meta.revenues : [];
+            const totalUnits = unitsArr.reduce((acc, v) => acc + Number(v || 0), 0);
+            const totalProdRev = revenuesArr.reduce((acc, v) => acc + Number(v || 0), 0);
+
+            if (topEl) topEl.textContent = catsArr.length ? catsArr[0] : '--';
+            if (unitsEl) unitsEl.textContent = totalUnits.toLocaleString('en-IN');
+            if (revEl) revEl.textContent = '₹ ' + totalProdRev.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const hasData = Array.isArray(options.series) && options.series.some(
+              s => Array.isArray(s.data) && s.data.some(v => Number(v) > 0)
+            );
+            if (!hasData) {
+              if (chart) {
+                chart.destroy();
+                chart = null;
+              }
+              chartElement.innerHTML = '<div class="dashboard-chart-empty"><i class="mdi mdi-chart-bar"></i><span>No product sales in selected period</span></div>';
+              return;
             }
+            chartElement.innerHTML = '';
+            options.colors = ['#182230', '#0f766e', '#0369a1', '#d97706', '#475467', '#334155'];
+            options.chart = Object.assign({}, options.chart || {}, { height: 315 });
+
+            options.dataLabels = {
+              enabled: true,
+              formatter: val => Number(val) === 1 ? '1 unit' : `${Number(val).toLocaleString('en-IN')} units`,
+              style: { fontSize: '11px', fontWeight: 600 }
+            };
 
             if (options.xaxis?.categories) {
               options.xaxis.categories = options.xaxis.categories.map(name =>
-                name.length > 40 ? name.slice(0, 37) + '...' : name
+                name.length > 32 ? name.slice(0, 29) + '...' : name
               );
             }
+            options.xaxis = Object.assign({}, options.xaxis || {}, {
+              title: { text: 'Units Sold' },
+              labels: {
+                formatter: val => Number.isInteger(Number(val)) ? Number(val).toLocaleString('en-IN') : ''
+              }
+            });
+            options.yaxis = Object.assign({}, options.yaxis || {}, {
+              labels: { maxWidth: 165 }
+            });
 
             options.tooltip = {
               y: {
-                formatter: (val) => Number(val).toLocaleString(undefined, {
-                  minimumFractionDigits: 0,
-                  maximumFractionDigits: 2
-                })
+                formatter: (val, { dataPointIndex }) => {
+                  const unitsLabel = Number(val) === 1 ? '1 unit' : `${Number(val).toLocaleString('en-IN')} units`;
+                  const rev = revenuesArr[dataPointIndex];
+                  return typeof rev === 'number'
+                    ? `${unitsLabel} · ₹ ${rev.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                    : unitsLabel;
+                }
               }
             };
             options.plotOptions = {
               bar: {
                 horizontal: true,
-                barHeight: '70%',
-                distributed: true
+                barHeight: '64%',
+                distributed: true,
+                borderRadius: 4
               }
             };
 

@@ -1,199 +1,350 @@
 <div>
-  <div class="d-flex filter-small justify-content-end align-items-center mb-2">
-    {{-- <div class="d-flex min-250 me-2" wire:ignore>
-      <select class="form-select select2" name="customer_list" id="customer_list">
-        <option value="">Select Customer</option>
-        @foreach ($customers as $customer)
-          <option value="{{ Hashids::encode($customer->id) }}">
-            {{ $customer->email }}</option>
-        @endforeach
-      </select>
-    </div> --}}
-    <div class="d-flex min-250 me-2" wire:ignore>
-      <select class="form-select select2" name="variant_list" id="variant_list">
-        <option value="">Select Product</option>
-        {{-- @php
-          dd($productRevews);
-        @endphp --}}
-        @foreach ($productVariants as $productVariant)
-          <option value="{{ Hashids::encode($productVariant->id) }}">
-            {{ $productVariant->name }}</option>
-        @endforeach
-      </select>
+  <div class="order-summary-table-wrap">
+    <div class="table-responsive">
+      <table class="table table-centered mb-0">
+        @php
+          $canEdit = hasUserPermission('admin.product-reviews.edit');
+          $canDelete = hasUserPermission('admin.product-reviews.delete');
+        @endphp
+        <thead>
+          <tr>
+            <th class="">Sl.</th>
+
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'user_id',
+                'displayName' => 'Customer Name',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'user_id',
+                'displayName' => 'Customer Email',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'variant_id',
+                'displayName' => 'Product',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'rating',
+                'displayName' => 'Rating',
+            ])
+            <th class="">Comment</th>
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'status',
+                'displayName' => 'Status',
+            ])
+            @include('livewire.includes.datatable-header-sort', [
+                'colName' => 'created_at',
+                'displayName' => 'Added On',
+            ])
+          </tr>
+        </thead>
+        <tbody>
+          @php $sl = 1; @endphp
+          @if (count($productRevews) > 0)
+            @foreach ($productRevews as $productRevew)
+              @php $hashedID = Hashids::encode($productRevew->id); @endphp
+              <tr id="row_{{ $hashedID }}">
+                <td class="">{{ $serialNumber++ }}</td>
+                <td>
+                  {{ $productRevew->user ? trim("{$productRevew->user->first_name} {$productRevew->user->middle_name} {$productRevew->user->last_name}") : 'N/A' }}
+                </td>
+                <td>
+                  {{ $productRevew->user ? trim("{$productRevew->user->email}") : 'N/A' }}
+                </td>
+                <td class="">{{ $productRevew->variant->name ?? 'N/A' }}</td>
+                <td class="">{{ number_format($productRevew->rating ?? 0, 1) }}</td>
+                <td class="">{!! \Illuminate\Support\Str::limit($productRevew->productreview ?? 'N/A', 50) !!}</td>
+                <td class="">
+                  <span class="badge badge-{{ $productRevew->status ? 'success' : 'danger' }}-lighten"
+                    title="{{ $productRevew->status ? 'Active' : 'Inactive' }}" id="status_{{ $hashedID }}"
+                    {{ $canEdit ? 'role=button tabindex=0 onclick=changeStatus("' . $hashedID . '")' : '' }}>
+                    {{ $productRevew->status ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td class=" updatedby">
+                  <div class="thumb">
+                    <div class="inf">
+                      <span>{{ convertDateTimeHours($productRevew->created_at) }}</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            @endforeach
+          @else
+            <tr>
+              <td colspan="8" class="table-empty-cell">
+                <div class="table-empty-card">
+                  <div class="table-empty-icon">
+                    <i class="mdi mdi-star-outline"></i>
+                  </div>
+                  <h6 class="table-empty-title">No Product Reviews Found</h6>
+                  <p class="table-empty-desc">No product review records match the current variant, date range, or search filter.</p>
+                </div>
+              </td>
+            </tr>
+          @endif
+        </tbody>
+      </table>
     </div>
-    <div class="d-flex me-2">
-      <div class="input-group input-group-text font-14 bg-white" id="reportrange" wire:ignore>
-        <i class="mdi mdi-calendar-range font-14 d-flex me-2"></i>
-        <span class=""></span>
+    <div class="table-footer-bar">
+      <div class="table-footer-rows">
+        <label class="mb-0 fw-semibold">Show rows:</label>
+        <select class="form-select w-auto" wire:model.live.delay="perPage">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <div class="table-footer-pagination">
+        {{ $productRevews->links('vendor.livewire.bootstrap') }}
       </div>
     </div>
-
-    @include('livewire.includes.datatable-search')
-
   </div>
-  @include('livewire.includes.datatable-pagecount')
-  <div class="table-responsive">
-    <table class="table table-centered mb-0">
-      @php
-        $canEdit = hasUserPermission('admin.product-reviews.edit');
-        $canDelete = hasUserPermission('admin.product-reviews.delete');
-      @endphp
-      <thead>
-        <tr>
-          {{-- <th class="sl-col">
-            <div class="form-check">
-              <input type="checkbox" class="form-check-input {{ $canDelete ? '' : 'disabled-link' }}"
-                id="{{ $canDelete ? 'maincheck' : '' }}">
-              <label class="form-check-label" for="customCheck1"></label>
-            </div>
-          </th> --}}
-          <th class="">Sl.</th>
-          {{-- <th class="">Action</th> --}}
 
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'user_id',
-              'displayName' => 'Customer Name',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'user_id',
-              'displayName' => 'Customer Email',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'variant_id',
-              'displayName' => 'Product',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'rating',
-              'displayName' => 'Rating',
-          ])
-          <th class="">Comment</th>
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'status',
-              'displayName' => 'Status',
-          ])
-          @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'created_at',
-              'displayName' => 'Added On',
-          ])
-          {{-- @include('livewire.includes.datatable-header-sort', [
-              'colName' => 'updated_by',
-              'displayName' => 'Updated By',
-          ]) --}}
-        </tr>
-      </thead>
-      <tbody>
-        @php $sl = 1; @endphp
-        @if (count($productRevews) > 0)
-          @foreach ($productRevews as $productRevew)
-            @php $hashedID = Hashids::encode($productRevew->id); @endphp
-            <tr id="row_{{ $hashedID }}">
-              {{-- <td>
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input {{ $canDelete ? '' : 'disabled-link' }}"
-                    {!! $canDelete ? 'id="check_' . $hashedID . '"' : '' !!}>
-                  <label class="form-check-label"></label>
-                </div>
-              </td> --}}
-              <td class="">{{ $serialNumber++ }}</td>
-              {{-- <td class="table-action ">
-                <div class="d-flex">
-                  <a href="{{ $canEdit ? route('admin.products.edit', $hashedID) : 'javascript:void(0);' }}"
-                    class="action-icon text-info {{ $canEdit ? '' : 'disabled-link' }}" title="Edit">
-                    <i class="ri-pencil-line"></i>
-                  </a>
-                  <a href="javascript:void(0);" class="action-icon text-danger {{ $canDelete ? '' : 'disabled-link' }}"
-                    title="Remove" onclick="{{ $canDelete ? 'deleteRecord(' . json_encode($hashedID) . ')' : '' }}">
-                    <i class="ri-delete-bin-line"></i>
-                  </a>
-                </div>
-              </td> --}}
-              {{-- <td class=""> --}}
-              <td>
-                {{ $productRevew->user ? trim("{$productRevew->user->first_name} {$productRevew->user->middle_name} {$productRevew->user->last_name}") : 'N/A' }}
-              </td>
-              <td>
-                {{ $productRevew->user ? trim("{$productRevew->user->email}") : 'N/A' }}
-              </td>
-
-              {{-- </td> --}}
-              {{-- <td>
-                <div class="d-flex justify-content-start align-items-center">
-                  <i class="{{ $product->icon }} font-24 me-1"></i> {{ $product->name }}
-                </div>
-              </td> --}}
-              <td class="">{{ $productRevew->variant->name ?? 'N/A' }}</td>
-              <td class="">{{ number_format($productRevew->rating ?? 0, 1) }}</td>
-              <td class="">{!! \Illuminate\Support\Str::limit($productRevew->productreview ?? 'N/A', 50) !!}</td>
-              <td class="">
-                <span class="badge badge-{{ $productRevew->status ? 'success' : 'danger' }}-lighten"
-                  title="{{ $productRevew->status ? 'Active' : 'Inactive' }}" id="status_{{ $hashedID }}"
-                  {{ $canEdit ? 'role=button tabindex=0 onclick=changeStatus("' . $hashedID . '")' : '' }}>
-                  {{ $productRevew->status ? 'Active' : 'Inactive' }}
-                </span>
-              </td>
-              <td class=" updatedby">
-                <div class="thumb">
-                  {{-- <span class="account-user-avatar">
-                    <img src={{ userImageById('', $productRevew->created_by)['thumbnail'] }} alt="user-image"
-                      width="32" class="rounded-circle">
-                  </span> --}}
-                  <div class="inf">
-                    <span>{{ convertDateTimeHours($productRevew->created_at) }}</span>
-                  </div>
-                </div>
-              </td>
-
-            </tr>
-          @endforeach
-        @else
-          <tr>
-            <td colspan="8" class="">
-              <div role="alert" class="alert alert-danger text-center text-danger">No Ratings Found
+  {{-- Filter Product Reviews Modal --}}
+  <div wire:ignore>
+    <div class="modal fade submodule-filter-modal" id="productReviewFilterModal" tabindex="-1"
+      aria-labelledby="productReviewFilterModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title d-flex align-items-center gap-2" id="productReviewFilterModalLabel">
+              <i class="ri-filter-3-line font-18"></i>
+              <span>Filter Product Reviews</span>
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label mb-0 fw-semibold" for="reviewDateRange">Select Date</label>
+                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none d-none"
+                  id="clearReviewDateBtn">Clear</button>
               </div>
-            </td>
-          </tr>
-        @endif
-      </tbody>
-    </table>
+              <div class="input-group input-group-text font-14 bg-white w-100 justify-content-between submodule-date-trigger"
+                id="reviewDateRange" role="button" tabindex="0">
+                <span class="d-inline-flex align-items-center gap-2">
+                  <i class="mdi mdi-calendar-range font-15"></i>
+                  <span class="js-review-date-label">Select a Date</span>
+                </span>
+                <i class="mdi mdi-chevron-down font-15 text-muted"></i>
+              </div>
+            </div>
+
+            <div class="mb-1">
+              <label class="form-label fw-semibold" for="variant_list">Filter by Product Variant</label>
+              <select class="form-select select2" name="variant_list" id="variant_list">
+                <option value="">All Product Variants</option>
+                @foreach ($productVariants as $productVariant)
+                  <option value="{{ Hashids::encode($productVariant->id) }}">
+                    {{ $productVariant->name }}
+                  </option>
+                @endforeach
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="resetReviewFilterBtn">Reset</button>
+            <div class="d-flex align-items-center gap-2">
+              <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-sm btn-dark" id="applyReviewFilterBtn">Apply Filter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  {{ $productRevews->links('vendor.livewire.bootstrap') }}
 </div>
 
 @push('component-scripts')
-  {{-- <script>
-    < link href = "https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
-    rel = "stylesheet" / >
-
-      <
-      script src = "https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js" >
-      <
-      /> <
-    script src = "https://code.jquery.com/jquery-3.6.0.min.js" >
-  </script>
-
-  </script> --}}
   <script>
-    // $('#customer_list').select2({
-    //   placeholder: 'Filter by Customers Email',
-    //   allowClear: true,
+    function initProductReviewFilterModal() {
+      const modalEl = document.getElementById('productReviewFilterModal');
+      if (!modalEl || modalEl.dataset.filterModalInit === '1') return;
+      modalEl.dataset.filterModalInit = '1';
 
-    // });
+      const $modal = $(modalEl);
+      const $dateTrigger = $('#reviewDateRange');
+      const $dateLabel = $dateTrigger.find('.js-review-date-label');
+      const $clearDateBtn = $('#clearReviewDateBtn');
+      const $variantSelect = $('#variant_list');
+      const $applyBtn = $('#applyReviewFilterBtn');
+      const $resetBtn = $('#resetReviewFilterBtn');
+      const cardRoot = modalEl.closest('.js-list-card-root');
 
-    $('#variant_list').select2({
-      placeholder: 'Filter by Product Variant',
-      allowClear: true,
+      const committed = {
+        variantId: '',
+        start: null,
+        end: null,
+        startMoment: null,
+        endMoment: null
+      };
 
+      const pending = {
+        start: null,
+        end: null,
+        startMoment: null,
+        endMoment: null
+      };
+
+      function getWireComponent() {
+        const wireEl = modalEl.closest('[wire\\:id]');
+        return wireEl && window.Livewire ? window.Livewire.find(wireEl.getAttribute('wire:id')) : null;
+      }
+
+      function updateFilterBadge() {
+        if (!cardRoot) return;
+        const filterBtn = cardRoot.querySelector('.js-list-card-filter-btn');
+        const badgeEl = cardRoot.querySelector('.js-filter-active-count');
+        const count = (committed.variantId ? 1 : 0) + (committed.start && committed.end ? 1 : 0);
+
+        if (filterBtn) {
+          filterBtn.classList.toggle('has-active-filters', count > 0);
+        }
+        if (badgeEl) {
+          badgeEl.textContent = String(count);
+          badgeEl.classList.toggle('d-none', count === 0);
+        }
+      }
+
+      function setPendingDate(startMoment, endMoment) {
+        if (startMoment && endMoment) {
+          pending.startMoment = startMoment.clone();
+          pending.endMoment = endMoment.clone();
+          pending.start = startMoment.format('YYYY-MM-DD 00:00:00');
+          pending.end = endMoment.format('YYYY-MM-DD 23:59:59');
+          $dateLabel.text(startMoment.format('MMMM D, YYYY') + ' - ' + endMoment.format('MMMM D, YYYY'));
+          $clearDateBtn.removeClass('d-none');
+        } else {
+          pending.startMoment = null;
+          pending.endMoment = null;
+          pending.start = null;
+          pending.end = null;
+          $dateLabel.text('Select a Date');
+          $clearDateBtn.addClass('d-none');
+          const drp = $dateTrigger.data('daterangepicker');
+          if (drp) {
+            drp.setStartDate(moment());
+            drp.setEndDate(moment());
+          }
+        }
+      }
+
+      if ($variantSelect.length && $.fn.select2) {
+        $variantSelect.select2({
+          placeholder: 'Filter by Product Variant',
+          allowClear: true,
+          width: '100%',
+          dropdownParent: $modal
+        });
+      }
+
+      if ($dateTrigger.length && $.fn.daterangepicker && typeof moment !== 'undefined') {
+        $dateTrigger.daterangepicker({
+          startDate: moment(),
+          endDate: moment(),
+          maxDate: moment(),
+          opens: 'right',
+          parentEl: '#productReviewFilterModal',
+          ranges: {
+            Today: [moment(), moment()],
+            Yesterday: [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+            'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+            'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+            'This Month': [moment().startOf('month'), moment().endOf('month')],
+            'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            'This Year': [moment().startOf('year'), moment()]
+          }
+        });
+
+        $dateTrigger.on('apply.daterangepicker', function(ev, picker) {
+          setPendingDate(picker.startDate, picker.endDate);
+        });
+
+        $dateTrigger.on('cancel.daterangepicker', function() {
+          setPendingDate(null, null);
+        });
+      }
+
+      $clearDateBtn.on('click', function() {
+        setPendingDate(null, null);
+      });
+
+      $modal.on('show.bs.modal', function() {
+        setPendingDate(committed.startMoment, committed.endMoment);
+        if (committed.startMoment && committed.endMoment) {
+          const drp = $dateTrigger.data('daterangepicker');
+          if (drp) {
+            drp.setStartDate(committed.startMoment.clone());
+            drp.setEndDate(committed.endMoment.clone());
+          }
+        }
+        if ($variantSelect.length) {
+          $variantSelect.val(committed.variantId || '').trigger('change.select2');
+        }
+      });
+
+      function hideFilterModal() {
+        if (window.bootstrap && window.bootstrap.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+        } else {
+          $modal.modal('hide');
+        }
+      }
+
+      $applyBtn.on('click', function() {
+        committed.variantId = $variantSelect.val() || '';
+        committed.start = pending.start;
+        committed.end = pending.end;
+        committed.startMoment = pending.startMoment ? pending.startMoment.clone() : null;
+        committed.endMoment = pending.endMoment ? pending.endMoment.clone() : null;
+        updateFilterBadge();
+
+        const comp = getWireComponent();
+        if (comp) {
+          comp.call('applyFilters', committed.variantId || null, committed.start, committed.end);
+        }
+        hideFilterModal();
+      });
+
+      function resetAllFilters(dispatchLivewire) {
+        committed.variantId = '';
+        committed.start = null;
+        committed.end = null;
+        committed.startMoment = null;
+        committed.endMoment = null;
+        setPendingDate(null, null);
+        if ($variantSelect.length) {
+          $variantSelect.val('').trigger('change.select2');
+        }
+        updateFilterBadge();
+
+        if (dispatchLivewire) {
+          const comp = getWireComponent();
+          if (comp) {
+            comp.call('applyFilters', null, null, null);
+          }
+        }
+      }
+
+      $resetBtn.on('click', function() {
+        resetAllFilters(true);
+        hideFilterModal();
+      });
+
+      if (cardRoot) {
+        cardRoot.addEventListener('list-card:refresh', function() {
+          resetAllFilters(false);
+        });
+      }
+    }
+
+    $(function() {
+      initProductReviewFilterModal();
     });
 
-    $('#customer_list').on('change', function() {
-      var customerId = $(this).val();
-      Livewire.dispatch('customerChangedComponent', [customerId]);
-    });
-
-    $('#variant_list').on('change', function() {
-      var customerVariantId = $(this).val();
-      //alert(customerRating);
-      Livewire.dispatch('customerVariantChangedComponent', [customerVariantId]);
+    document.addEventListener('livewire:navigated', function() {
+      initProductReviewFilterModal();
     });
 
     function changeStatus(id) {

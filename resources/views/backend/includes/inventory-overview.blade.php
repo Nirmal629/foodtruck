@@ -29,7 +29,7 @@
   </div>
 
   <div class="card-body d-flex flex-column justify-content-between">
-    <div id="inventory-pie-chart" style="height: 500px;"></div>
+    <div id="inventory-pie-chart" style="height: 350px;"></div>
   </div>
 </div>
 
@@ -85,10 +85,21 @@
         })
         .then(res => res.ok ? res.json() : Promise.reject(res))
         .then(data => {
+          const series = Array.isArray(data.series) ? data.series : [];
+          const hasData = series.some(v => Number(v) > 0);
+          if (!hasData) {
+            if (chart) {
+              chart.destroy();
+              chart = null;
+            }
+            chartElement.innerHTML = '<div class="dashboard-chart-empty"><i class="mdi mdi-package-variant-closed"></i><span>No inventory stock data available</span></div>';
+            return;
+          }
+          chartElement.innerHTML = '';
           const options = {
             chart: {
               type: 'pie',
-              height: 500,
+              height: 340,
               toolbar: {
                 show: false
               },
@@ -96,6 +107,7 @@
                 enabled: false
               }
             },
+            colors: ['#182230', '#0f766e', '#d97706', '#0369a1', '#475467', '#b45309'],
             title: {
               // text: 'Stock Levels by Product/Category',
               align: 'center'

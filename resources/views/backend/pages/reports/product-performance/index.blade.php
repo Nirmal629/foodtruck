@@ -10,16 +10,18 @@
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels=[] />
 
   <div class="row">
-    <div class="col-xl-6 col-lg-6">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.top-products')
     </div>
+  </div>
 
-    <div class="col-xl-6 col-lg-6">
+  <div class="row">
+    <div class="col-xl-12 col-lg-12">
       @include('backend.includes.product-revenue')
     </div>
   </div>
 
-  <x-list-card :cardHeader="'Product Performance'" :baseRoute="'admin.departments'" :addBtnShow="false">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.departments'" :addBtnShow="false" :headerFilters="true">
     <livewire:reports.product-performance-table />
   </x-list-card>
 @endsection

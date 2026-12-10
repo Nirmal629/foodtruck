@@ -361,17 +361,18 @@ class Order extends Model
 
   public static function topSellingProducts($daterange = null)
   {
-    return OrderProduct::with('variant.product')
-      ->join('product_variants', 'order_products.variant_id', '=', 'product_variants.id')
-      ->join('products', 'product_variants.product_id', '=', 'products.id')
-      ->whereHas('order', function ($query) use ($daterange) {
-        $query->where('payment_status', 1)
-          ->when($daterange && count($daterange) === 2, function ($q) use ($daterange) {
-            $q->whereBetween('created_at', $daterange);
-          });
+    return OrderProduct::query()
+      ->join('orders', 'order_products.order_id', '=', 'orders.id')
+      ->leftJoin('product_variants', 'order_products.variant_id', '=', 'product_variants.id')
+      ->leftJoin('products', 'product_variants.product_id', '=', 'products.id')
+      ->where('orders.payment_status', 1)
+      ->whereNull('orders.deleted_at')
+      ->whereNull('order_products.deleted_at')
+      ->when($daterange && count($daterange) === 2, function ($q) use ($daterange) {
+        $q->whereBetween('orders.created_at', $daterange);
       })
-      ->selectRaw('products.name as product_name, COUNT(*) as order_count')
-      ->groupBy('products.name')
+      ->selectRaw("COALESCE(products.name, NULLIF(order_products.sku, ''), 'Unnamed Product') as product_name, SUM(COALESCE(order_products.quantity, 1)) as order_count, SUM(COALESCE(order_products.sell_price, 0) * COALESCE(order_products.quantity, 1)) as total_revenue")
+      ->groupByRaw("COALESCE(products.name, NULLIF(order_products.sku, ''), 'Unnamed Product')")
       ->orderByDesc('order_count')
       ->limit(10)
       ->get();

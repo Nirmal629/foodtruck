@@ -1,9 +1,9 @@
 @extends('backend.layouts.app')
 @section('page-styles')
+  <link rel="stylesheet" href="{{ asset('/public/backend/assetss/select2/select2.min.css') }}">
   <link rel="stylesheet" href="{{ asset('/public/backend/assetss/daterangepicker.css') }}">
 @endsection
 @section('content')
-  <div class="container-fluid">
     <!-- start page title -->
     <div class="row">
       <div class="col-12">
@@ -28,18 +28,31 @@
     @include('backend.includes.orders-overview')
 
 
-    @include('backend.includes.revenue-overview')
+    <div class="row">
+      <div class="col-xl-12 col-lg-12">
+        @include('backend.includes.revenue-overview')
+      </div>
+    </div>
+    <!-- end row -->
 
     @include('backend.includes.users', ['filter' => false, 'link' => true])
 
     <div class="row">
-      <div class="col-xl-4 col-lg-4">
+      <div class="col-xl-12 col-lg-12">
         @include('backend.includes.sale-status', ['filter' => false, 'link' => true])
       </div>
-      <div class="col-xl-4 col-lg-4">
+    </div>
+    <!-- end row -->
+
+    <div class="row">
+      <div class="col-xl-12 col-lg-12">
         @include('backend.includes.top-selling-product', ['filter' => false, 'link' => true])
       </div>
-      <div class="col-xl-4 col-lg-4">
+    </div>
+    <!-- end row -->
+
+    <div class="row">
+      <div class="col-xl-12 col-lg-12">
         {{-- @include('backend.includes.customer-growth') --}}
         @include('backend.includes.customer-analytics.new-vs-returning-customers', [
             'filter'    => false,
@@ -47,24 +60,31 @@
             'zoomInOut' => false
         ])
       </div>
-
     </div>
     <!-- end row -->
 
 
     <div class="row">
       @include('backend.includes.orders-summary')
-      @include('backend.includes.inventory')
-
     </div>
     <!-- end row -->
 
     <div class="row">
-      <div class="col-xl-4 col-lg-4">
-        @include('backend.includes.deals-overview', ['width' => 50])
-        @include('backend.includes.inventory-overview', ['width' => 50])
+      @include('backend.includes.inventory')
+    </div>
+    <!-- end row -->
 
-      </div> <!-- end col -->
+    <div class="row dashboard-split-charts">
+      <div class="col-xl-6 col-lg-6">
+        @include('backend.includes.deals-overview', ['width' => 100])
+      </div>
+      <div class="col-xl-6 col-lg-6">
+        @include('backend.includes.inventory-overview', ['width' => 100])
+      </div>
+    </div>
+    <!-- end row -->
+
+    <div class="row dashboard-full-table-row">
       @include('backend.includes.best-selling-product')
     </div>
     <!-- end row -->
@@ -81,9 +101,6 @@
       </div>
 
     </div>
-
-
-  </div>
 @endsection
 @section('page-scripts')
   <script src="{{ asset('/public/backend/assetss/js/moment.min.js') }}"></script>

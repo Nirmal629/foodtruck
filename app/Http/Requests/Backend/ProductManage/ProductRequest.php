@@ -3,6 +3,9 @@
 namespace App\Http\Requests\Backend\ProductManage;
 
 use App\Http\Requests\BaseRequest;
+use App\Models\ProductVariant;
+use App\Models\ProductVariantImages;
+use Illuminate\Validation\Rule;
 use Vinkla\Hashids\Facades\Hashids;
 
 class ProductRequest extends BaseRequest
@@ -14,33 +17,92 @@ class ProductRequest extends BaseRequest
    */
   public function rules(): array
   {
+    $id = $this->route('id') ? (int) $this->route('id') : null;
+    $primaryVariantId = $id
+      ? ProductVariant::where('product_id', $id)->orderBy('id', 'asc')->value('id')
+      : null;
 
-    $id = $this->route('id') ?? null;
-    $categoryID = $this->request->get('category_id') ? Hashids::decode($this->request->get('category_id'))[0] : '';
-    $this->merge(['category_id' => $categoryID]);
+    $remainingExistingImages = 0;
+    if ($primaryVariantId) {
+      $removeIds = collect((array) $this->input('remove_image_ids', []))
+        ->map(static fn($h) => Hashids::decode($h)[0] ?? null)
+        ->filter()
+        ->all();
+
+      $remainingExistingImages = ProductVariantImages::where('product_variant_id', $primaryVariantId)
+        ->when(!empty($removeIds), static fn($q) => $q->whereNotIn('id', $removeIds))
+        ->count();
+    }
+
+    $requireImage = !$id || $remainingExistingImages === 0;
+
     return [
-      'category_id' => 'required|max:10|exists:product_categories,id',
-      // 'product_type' => 'required|in:simple,variable',
-      'product_name' => 'required|max:100|unique:products,name,' . $id . ',id,deleted_at,NULL',
-      'SKU' => 'required|max:100|unique:products,sku,' . $id . ',id,deleted_at,NULL',
-      'product_desc' => 'nullable|string|max:1000',
-      'status' => 'required|in:1,0',
+      'product_name' => [
+        'required',
+        'string',
+        'min:2',
+        'max:100',
+        Rule::unique('products', 'name')->ignore($id)->whereNull('deleted_at'),
+      ],
+      'subtitle' => ['nullable', 'string', 'max:150'],
+      'SKU' => [
+        'required',
+        'string',
+        'max:100',
+        Rule::unique('products', 'sku')->ignore($id),
+        Rule::unique('product_variants', 'sku')->ignore($primaryVariantId),
+      ],
+      'regular_price'        => ['required', 'numeric', 'min:0', 'max:999999.99'],
+      'sale_price'           => ['nullable', 'numeric', 'min:0', 'lte:regular_price'],
+      'stock'                => ['required', 'integer', 'min:0', 'max:999999'],
+      'max_selling_quantity' => ['nullable', 'integer', 'min:0', 'max:9999'],
+      'is_popular'           => ['nullable', 'in:0,1'],
+      'status'               => ['required', 'in:0,1'],
+      'product_desc'         => ['nullable', 'string', 'max:1000'],
+      'product_details'      => ['nullable', 'string', 'max:5000'],
+      'product_images'       => [$requireImage ? 'required' : 'nullable', 'array', $requireImage ? 'min:1' : 'min:0', 'max:6'],
+      'product_images.*'     => ['file', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:3072'],
+      'default_image_index'  => ['nullable', 'integer', 'min:0', 'max:10'],
+      'existing_default_image_id' => ['nullable', 'string'],
+      'remove_image_ids'     => ['nullable', 'array'],
+      'remove_image_ids.*'   => ['nullable', 'string'],
     ];
   }
 
   public function messages(): array
   {
     return [
-      'category_id.required' => __('validation.required', ['attribute' => 'Product Category']),
-      'category_id.exists' => __('validation.exists', ['attribute' => 'Product Category']),
-      // 'product_type.required' => __('validation.required', ['attribute' => 'Product Type']),
-      'product_name.required' => __('validation.required', ['attribute' => 'Product Name']),
-      'product_name.unique' => __('validation.unique', ['attribute' => 'Product Name']),
-      'SKU.required' => __('validation.required', ['attribute' => 'SKU']),
-      'SKU.unique' => __('validation.unique', ['attribute' => 'SKU']),
-      'product_desc.max' => __('validation.maxlength', ['attribute' => 'Product Description', 'max' => '1000']),
-      'status.required' => __('validation.required', ['attribute' => 'Status']),
-      'status.in' => __('validation.in', ['attribute' => 'Status']),
+      'product_name.required'  => __('validation.required', ['attribute' => 'Dish Name']),
+      'product_name.min'       => __('validation.minlength', ['attribute' => 'Dish Name', 'min' => '2']),
+      'product_name.max'       => __('validation.max', ['attribute' => 'Dish Name', 'max' => '100']),
+      'product_name.unique'    => __('validation.unique', ['attribute' => 'Dish Name']),
+
+      'SKU.required'           => __('validation.required', ['attribute' => 'SKU']),
+      'SKU.unique'             => __('validation.unique', ['attribute' => 'SKU']),
+
+      'regular_price.required' => __('validation.required', ['attribute' => 'Price']),
+      'regular_price.numeric'  => 'Please enter a valid Regular Price.',
+      'regular_price.min'      => 'Regular Price must be 0 or greater.',
+
+      'sale_price.numeric'     => 'Please enter a valid Sale Price.',
+      'sale_price.min'         => 'Sale Price must be 0 or greater.',
+      'sale_price.lte'         => 'Sale Price cannot exceed Regular Price.',
+
+      'stock.required'         => __('validation.required', ['attribute' => 'Stock Quantity']),
+      'stock.integer'          => 'Stock Quantity must be a whole number.',
+      'stock.min'              => 'Stock Quantity must be 0 or greater.',
+
+      'status.required'        => __('validation.required', ['attribute' => 'Status']),
+      'status.in'              => __('validation.in', ['attribute' => 'Status']),
+
+      'product_desc.max'       => __('validation.maxlength', ['attribute' => 'Short Description', 'max' => '1000']),
+
+      'product_images.required' => 'Please upload at least one dish image.',
+      'product_images.min'      => 'Please upload at least one dish image.',
+      'product_images.max'      => 'You can upload up to 6 images at once.',
+      'product_images.*.image'  => 'Each uploaded file must be a valid image.',
+      'product_images.*.mimes'  => 'Only JPEG, PNG, JPG, GIF, and WebP images are allowed.',
+      'product_images.*.max'    => 'Each dish image must not exceed 3MB.',
     ];
   }
 }

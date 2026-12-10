@@ -9,6 +9,7 @@ class InventoriesTable extends BaseComponent
 {
   public $filename = '';
   public $page = 'inventory';
+  public bool $showInnerToolbar = true;
 
   public $columnsWithAliases = [
     'sl'                    => 'Sl.',

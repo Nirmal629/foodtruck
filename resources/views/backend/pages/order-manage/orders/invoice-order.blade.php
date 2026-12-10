@@ -317,15 +317,15 @@
       <td style="width: 48%; vertical-align: top;">
         <div class="address-card">
           <div class="address-title">Billed To</div>
-          <div class="address-name">{{ $billingAddress->name ?? ($order->user->name ?? 'Valued Customer') }}</div>
+          <div class="address-name">{{ $billingAddress->name ?? ($order->user?->name ?? 'Valued Customer') }}</div>
           <div class="address-text">
             @if(!empty($billingAddress->phone))
               Phone: {{ $billingAddress->phone }}<br>
             @endif
             @if(!empty($billingAddress->address))
               {{ $billingAddress->address }}
-            @elseif(!empty($order->user->email))
-              Email: {{ $order->user->email }}
+            @elseif(!empty($order->user?->email))
+              Email: {{ $order->user?->email }}
             @endif
           </div>
         </div>
@@ -334,7 +334,7 @@
       <td style="width: 48%; vertical-align: top;">
         <div class="address-card">
           <div class="address-title">Shipped To</div>
-          <div class="address-name">{{ $shippingAddress->name ?? ($billingAddress->name ?? ($order->user->name ?? 'Valued Customer')) }}</div>
+          <div class="address-name">{{ $shippingAddress->name ?? ($billingAddress->name ?? ($order->user?->name ?? 'Valued Customer')) }}</div>
           <div class="address-text">
             @if(!empty($shippingAddress->phone))
               Phone: {{ $shippingAddress->phone }}<br>

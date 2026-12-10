@@ -88,7 +88,8 @@ function ajaxPostCall(url, data = {}) {
                 resolve(response);
             },
             error: function (error) {
-                swalNotify("Error!", error.responseJSON.message, "error");
+                const msg = error?.responseJSON?.message || "Something went wrong. Please try again.";
+                swalNotify("Error!", msg, "error");
             },
         });
     });

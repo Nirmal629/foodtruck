@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Backend\OrderManage;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Backend\OrderManage\CustomerRequest;
-use App\Http\Requests\Backend\BulkDestroyRequest;
 use App\Models\AdminActivity;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Vinkla\Hashids\Facades\Hashids;
 
 class CustomerController extends Controller
 {
@@ -90,17 +91,26 @@ class CustomerController extends Controller
   }
 
 
-  public function multiDestroy(BulkDestroyRequest $request): JsonResponse
+  public function multiDestroy(Request $request): JsonResponse
   {
-    $decodedIds = $request->decodedIds();
-
-    foreach ($decodedIds as $id) {
-      $result = User::remove($id)->getData(true);
-      if ($result["success"] === false) {
-        return response()->json($result);
-      }
+    if ($request->boolean('delete_all')) {
+      return User::removeAll();
     }
 
-    return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'Customer(s)'])]);
+    $validated = $request->validate([
+      'ids' => ['required', 'array', 'min:1'],
+      'ids.*' => ['required', 'string'],
+    ]);
+
+    $decodedIds = [];
+    foreach ($validated['ids'] as $hashid) {
+      $decoded = Hashids::decode($hashid);
+      if (empty($decoded) || !is_numeric($decoded[0])) {
+        return response()->json(['success' => false, 'message' => __('validation.invalid', ['attribute' => 'IDs'])], 422);
+      }
+      $decodedIds[] = (int) $decoded[0];
+    }
+
+    return User::removeMultiple($decodedIds);
   }
 }

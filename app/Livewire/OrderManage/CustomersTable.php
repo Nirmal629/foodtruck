@@ -4,13 +4,13 @@ namespace App\Livewire\OrderManage;
 
 use App\Livewire\BaseComponent;
 use App\Models\User;
+use App\Models\UserActivity;
 
 class CustomersTable extends BaseComponent
 {
   public $filename = '';
-
-  public $startDate;
-  public $endDate;
+  public bool $canEditRow = true;
+  public bool $canDeleteRow = true;
 
   public $columnsWithAliases = [
     'sl'                                => 'Sl.',
@@ -27,32 +27,73 @@ class CustomersTable extends BaseComponent
     $this->sortDirection = 'DESC';
   }
 
-  public function getQuery($filtered = false)
+  public function mount()
   {
-    $query = User::select('users.*')
-      ->selectSub(function ($q) {
-        $q->from('user_activities')
-          ->select('created_at')
-          ->whereColumn('user_activities.user_id', 'users.id')
-          ->orderByDesc('created_at')
-          ->limit(1);
-      }, 'last_login')
-      ->whereIn('status', [1, 2]);
+    $adminId = auth('admin')->id();
+    if ($adminId) {
+      $role = \App\Models\AdminRole::getRole($adminId);
+      if ($role && (int) $role->id === 1) {
+        $this->canEditRow = true;
+        $this->canDeleteRow = true;
+      } elseif ($role) {
+        $this->canEditRow = \App\Models\RolePermission::hasPermission($role->id, 'admin.customers.edit');
+        $this->canDeleteRow = \App\Models\RolePermission::hasPermission($role->id, 'admin.customers.delete');
+      } else {
+        $this->canEditRow = false;
+        $this->canDeleteRow = false;
+      }
+    }
+  }
+
+  public function sortByCol($field)
+  {
+    parent::sortByCol($field);
+    $this->resetPage();
+  }
+
+  public function updatedPerPage()
+  {
+    $allowed = [10, 20, 50, 100];
+    $this->perPage = in_array((int) $this->perPage, $allowed, true) ? (int) $this->perPage : 10;
+    $this->resetPage();
+  }
+
+  public function getQuery($filtered = false, $includeLastLoginSubquery = false)
+  {
+    $query = User::select([
+      'users.id',
+      'users.first_name',
+      'users.middle_name',
+      'users.last_name',
+      'users.email',
+      'users.phone',
+      'users.status',
+      'users.avatar',
+      'users.created_at',
+      'users.updated_at',
+    ])->whereIn('users.status', [1, 2]);
+
+    if ($includeLastLoginSubquery || $this->sortColumn === 'last_login') {
+      $query->withMax('userActivity as last_login', 'created_at');
+    }
 
     if ($filtered) {
-      $query->search($this->search)
+      $search = trim((string) $this->search);
+      $query->search($search)
         ->when($this->startDate && $this->endDate, function ($query) {
           $query->where(function ($q) {
-            $q->whereBetween('created_at', [$this->startDate, $this->endDate])
-              ->orWhereBetween('updated_at', [$this->startDate, $this->endDate]);
+            $q->whereBetween('users.created_at', [$this->startDate, $this->endDate])
+              ->orWhereBetween('users.updated_at', [$this->startDate, $this->endDate]);
           });
         });
     }
 
-    $query->when(in_array($this->sortColumn, ['first_name', 'middle_name', 'last_name', 'email', 'phone', 'created_at', 'updated_at', 'last_login']), function ($q) {
-      $q->orderBy($this->sortColumn, $this->sortDirection);
+    $direction = strtoupper((string) $this->sortDirection) === 'ASC' ? 'ASC' : 'DESC';
+
+    $query->when(in_array($this->sortColumn, ['first_name', 'middle_name', 'last_name', 'email', 'phone', 'status', 'created_at', 'updated_at', 'last_login'], true), function ($q) use ($direction) {
+      $q->orderBy($this->sortColumn, $direction);
     }, function ($q) {
-      $q->orderBy('created_at', 'desc');
+      $q->orderBy('users.created_at', 'desc');
     });
 
     return $query;
@@ -61,12 +102,30 @@ class CustomersTable extends BaseComponent
 
   public function exportToCSV($filtered = false)
   {
-    return $this->exportCSVTrait($this->getQuery($filtered), $this->columnsWithAliases, $this->sortColumn, $this->sortDirection, $this->filename);
+    return $this->exportCSVTrait($this->getQuery($filtered, true), $this->columnsWithAliases, $this->sortColumn, $this->sortDirection, $this->filename);
   }
 
   public function render()
   {
-    $customers = $this->getQuery(true)->paginate($this->perPage);
+    $allowed = [10, 20, 50, 100];
+    $perPage = in_array((int) $this->perPage, $allowed, true) ? (int) $this->perPage : 10;
+
+    $customers = $this->getQuery(true)->paginate($perPage);
+    if ($customers->isEmpty() && $customers->currentPage() > 1) {
+      $this->setPage(max(1, $customers->lastPage()));
+      $customers = $this->getQuery(true)->paginate($perPage);
+    }
+
+    if ($this->sortColumn !== 'last_login' && $customers->isNotEmpty()) {
+      $lastLogins = UserActivity::whereIn('user_id', $customers->pluck('id')->all())
+        ->selectRaw('user_id, MAX(created_at) as last_login')
+        ->groupBy('user_id')
+        ->pluck('last_login', 'user_id');
+
+      foreach ($customers->getCollection() as $customer) {
+        $customer->setAttribute('last_login', $lastLogins->get($customer->id));
+      }
+    }
 
     $serialNumber = ($customers->currentPage() - 1) * $customers->perPage() + 1;
 

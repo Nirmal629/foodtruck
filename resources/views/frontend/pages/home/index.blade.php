@@ -101,11 +101,11 @@
 
     @include('frontend.includes.featured-category-slider', ['category' => $featuredCategory ?? null])
 
-    @include('frontend.includes.home-video-showcase')
+    @include('frontend.includes.home-video-showcase', ['foodTruckVideos' => $foodTruckVideos ?? collect()])
 
     {{-- @include('frontend.includes.get-in-touch') --}}
 
-    {{-- @include('frontend.includes.banners.subscribe') --}}
+    @include('frontend.includes.banners.subscribe')
     {{-- @include('frontend.includes.banners.showrooms') --}}
   </div>
 </div>
@@ -258,32 +258,13 @@
     color: var(--primary-glow, #f99603) !important;
   }
 
-  /* Subscribe Section - Warm Theme Tinted Surface */
-  .modern-home-page .furniture__subscription_wrap {
-    background: linear-gradient(135deg, #fff5e8 0%, #ffe9d6 52%, #fde4df 100%) !important;
-    border: 1px solid rgba(236, 97, 0, 0.16) !important;
-    box-shadow: 0 18px 42px -14px rgba(236, 97, 0, 0.14), 0 4px 14px rgba(15, 23, 42, 0.04) !important;
-    margin-left: 10px !important;
-    margin-right: 10px !important;
-    border-radius: 16px !important;
-  }
-
-  .modern-home-page .furniture__subscription_wrap .rounded-circle {
-    background: rgba(236, 97, 0, 0.1) !important;
-  }
-
-  .modern-home-page .furniture__subscription_wrap .rounded-circle .material-symbols-outlined {
-    color: #ec6100 !important;
-    color: var(--primary, #ec6100) !important;
-  }
+  /* Subscribe Section styled via newsletter-section.css */
 
   /* Home Page Theme Buttons */
   .modern-home-page .btn.learnmore_btn,
   .modern-home-page .custom-submit-btn,
-  .modern-home-page .custom-subscribe-btn,
   main .modern-home-page .btn.learnmore_btn,
-  main .modern-home-page .custom-submit-btn,
-  main .modern-home-page .custom-subscribe-btn {
+  main .modern-home-page .custom-submit-btn {
     background-color: #ec6100 !important;
     background-image: linear-gradient(135deg, #f99603, #ec6100 45%, #cc2823) !important;
     background-image: linear-gradient(135deg, var(--primary-glow, #f99603), var(--primary, #ec6100) 45%, var(--accent, #cc2823)) !important;
@@ -300,37 +281,20 @@
   }
 
   .modern-home-page .btn.learnmore_btn::before,
-  .modern-home-page .custom-submit-btn::before,
-  .modern-home-page .custom-subscribe-btn::before {
+  .modern-home-page .custom-submit-btn::before {
     display: none !important;
     content: none !important;
   }
 
   .modern-home-page .btn.learnmore_btn:hover,
   .modern-home-page .custom-submit-btn:hover,
-  .modern-home-page .custom-subscribe-btn:hover,
   main .modern-home-page .btn.learnmore_btn:hover,
-  main .modern-home-page .custom-submit-btn:hover,
-  main .modern-home-page .custom-subscribe-btn:hover {
+  main .modern-home-page .custom-submit-btn:hover {
     color: #ffffff !important;
     border-color: transparent !important;
     transform: translateY(-2px) !important;
     filter: brightness(1.06) saturate(1.06) !important;
     box-shadow: 0 10px 24px rgba(204, 40, 35, 0.38) !important;
-  }
-
-  .modern-home-page .custom-subscribe-btn,
-  main .modern-home-page .custom-subscribe-btn {
-    padding: 10px 26px !important;
-    border-radius: 50rem !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .modern-home-page .custom-subscribe-btn::after,
-  main .modern-home-page .custom-subscribe-btn::after {
-    display: none !important;
   }
 </style>
 @endpush

@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Http\JsonResponse;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
@@ -163,15 +166,90 @@ class User extends Authenticatable implements JWTSubject
 
   public static function remove(int $id = 0): JsonResponse
   {
-    $user = self::find($id);
-    if (!$user)
+    $user = self::withTrashed()->find($id);
+    if (!$user) {
       return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Customer'])]);
+    }
 
-    $user->delete();
-    $user->deleted_by = auth('admin')->id();
-    $user->save();
+    return self::removeMultiple([$user->id], __('response.success.delete', ['item' => 'Customer']));
+  }
 
-    return response()->json(['success' => true, 'message' => __('response.success.delete', ['item' => 'Customer'])]);
+  public static function removeAll(): JsonResponse
+  {
+    $ids = self::withTrashed()->pluck('id')->all();
+    if (empty($ids)) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Customer'])]);
+    }
+
+    return self::removeMultiple($ids, __('response.success.delete', ['item' => 'All Customer(s)']));
+  }
+
+  public static function removeMultiple(array $ids, string $successMessage = ''): JsonResponse
+  {
+    $cleanIds = array_values(array_unique(array_filter(array_map('intval', $ids), fn($id) => $id > 0)));
+    if (empty($cleanIds)) {
+      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'Customer'])]);
+    }
+
+    try {
+      DB::transaction(function () use ($cleanIds) {
+        foreach (array_chunk($cleanIds, 500) as $chunk) {
+          // Clean up customer-owned records in batches so FKs with ON DELETE RESTRICT allow permanent removal
+          DB::table('user_activities')->whereIn('user_id', $chunk)->delete();
+          DB::table('addresses')->whereIn('user_id', $chunk)->delete();
+          DB::table('carts')->whereIn('user_id', $chunk)->delete();
+          DB::table('customer_rewards')->whereIn('customer_id', $chunk)->delete();
+          DB::table('customer_reward_logs')->whereIn('customer_id', $chunk)->delete();
+          DB::table('order_returns')->whereIn('user_id', $chunk)->delete();
+          DB::table('verifications')->whereIn('user_id', $chunk)->delete();
+          DB::table('search_queries')->whereIn('user_id', $chunk)->delete();
+          DB::table('sessions')->whereIn('user_id', $chunk)->delete();
+
+          $reviewIds = DB::table('product_reviews')->whereIn('user_id', $chunk)->pluck('id')->all();
+          if (!empty($reviewIds)) {
+            foreach (array_chunk($reviewIds, 500) as $reviewChunk) {
+              DB::table('product_review_images')->whereIn('review_id', $reviewChunk)->delete();
+            }
+          }
+          DB::table('product_reviews')->whereIn('user_id', $chunk)->delete();
+
+          // Clear nullable audit FKs on shared tables before permanently deleting user rows
+          foreach (['carts', 'orders', 'order_histories', 'order_products', 'product_reviews', 'product_review_images'] as $table) {
+            DB::table($table)->whereIn('created_by', $chunk)->update(['created_by' => null]);
+            DB::table($table)->whereIn('updated_by', $chunk)->update(['updated_by' => null]);
+          }
+
+          $avatars = DB::table('users')
+            ->whereIn('id', $chunk)
+            ->whereNotNull('avatar')
+            ->where('avatar', '!=', '')
+            ->pluck('avatar')
+            ->all();
+
+          foreach ($avatars as $avatar) {
+            $avatarFile = ltrim((string) $avatar, '/');
+            foreach ([
+              public_path('uploads/profile/' . $avatarFile),
+              public_path('uploads/profile/thumbnail/' . $avatarFile),
+            ] as $path) {
+              if (File::isFile($path)) {
+                File::delete($path);
+              }
+            }
+          }
+
+          DB::table('users')->whereIn('id', $chunk)->delete();
+        }
+      });
+
+      return response()->json([
+        'success' => true,
+        'message' => $successMessage !== '' ? $successMessage : __('response.success.delete', ['item' => 'Customer(s)']),
+      ]);
+    } catch (\Throwable $e) {
+      Log::error('Bulk customer delete failed', ['count' => count($cleanIds), 'error' => $e->getMessage()]);
+      return response()->json(['success' => false, 'message' => __('response.error.delete', ['item' => 'Customer(s)'])], 500);
+    }
   }
 
   public static function scopeSearch($query, $search)

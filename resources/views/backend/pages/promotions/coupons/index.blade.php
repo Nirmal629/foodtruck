@@ -7,7 +7,7 @@
 @section('content')
   <x-breadcrumb :pageTitle="$pageTitle" :skipLevels="[]" />
 
-  <x-list-card :cardHeader="$cardHeader" :baseRoute="'admin.coupons'">
+  <x-list-card :cardHeader="''" :baseRoute="'admin.coupons'" :headerFilters="true">
     <livewire:promotions.coupon-table />
   </x-list-card>
 @endsection

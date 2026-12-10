@@ -24,6 +24,7 @@ class BaseComponent extends Component
   {
     $this->startDate = $start;
     $this->endDate = $end;
+    $this->resetPage();
   }
 
   public function sortByCol($field)

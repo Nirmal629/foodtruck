@@ -8,6 +8,7 @@ use App\Http\Resources\Api\Frontend\LimitedDealResource;
 use App\Models\Blog;
 use App\Models\Currency;
 use App\Models\EmailSubscribe;
+use App\Models\FoodTruckVideo;
 use App\Models\HomeMenu;
 use App\Models\ProductCategory;
 use App\Models\ProductVariant;
@@ -175,6 +176,7 @@ class HomePageService
     }
 
     $homeMenus = HomeMenu::getActiveForHome();
+    $foodTruckVideos = FoodTruckVideo::getActiveForHome();
     $menuCurrency = Cache::remember('home_menu_currency_meta', now()->addHours(6), function () {
       $currencyId = SiteSetting::where('key', 'currency_id')->value('value');
       $currency = $currencyId ? Currency::find($currencyId) : null;
@@ -188,6 +190,7 @@ class HomePageService
     return [
       'title'                    => 'Home',
       'homeMenus'               => $homeMenus,
+      'foodTruckVideos'         => $foodTruckVideos,
       'menuCurrency'            => $menuCurrency,
       'productCategories'       => $topFourProductCategoriesData,
       'mainSliders'             => $homePageBannerSlider->take(4),
@@ -268,8 +271,16 @@ class HomePageService
         'confirmationUrl' => $confirmationUrl, // Pass this to the Blade view
       ];
 
-      // Send email
-      app('EmailService')->sendEmail($email, $subject, $template, $params);
+      // Send confirmation email after response so UI feedback stays responsive
+      dispatch(static function () use ($email, $subject, $template, $params) {
+        try {
+          if (app()->bound('EmailService')) {
+            app('EmailService')->sendEmail($email, $subject, $template, $params);
+          }
+        } catch (\Throwable $e) {
+          \Illuminate\Support\Facades\Log::warning('Newsletter confirmation email error: ' . $e->getMessage());
+        }
+      })->afterResponse();
     }
 
     return $response;

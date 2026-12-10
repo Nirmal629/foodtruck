@@ -1,19 +1,13 @@
 <!-- Footer Start -->
-<footer class="footer text-dark">
+<footer class="footer">
   <div class="container-fluid">
-    <div class="row">
+    <div class="row align-items-center">
       <div class="col-md-6">
-        {{ date('Y') }} © {{ config('app.name') }}
+        <span class="footer-copy">{{ date('Y') }} &copy; TingTong Thela. All rights reserved.</span>
       </div>
       <div class="col-md-6">
         <div class="text-md-end footer-links d-none d-md-block">
-          <p class="copyright">Made with <span style="color: red; font-size: 1.2em;">&#x2661;</span>
-            {{-- by: <a href=""><img src={{ asset('/public/backend/assetss/images/svg/sundew-icon.svg') }}
-                alt="Mediaclock"></a></p> --}}
-            by: </p>
-          {{-- by:
-          <h4>Mediaclock</h4> --}}
-          </p>
+          <span class="footer-meta">Admin Panel</span>
         </div>
       </div>
     </div>

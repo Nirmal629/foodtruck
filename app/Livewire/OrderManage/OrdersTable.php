@@ -28,6 +28,7 @@ class OrdersTable extends BaseComponent
   ];
 
   public $status = null;
+  public bool $showInnerToolbar = true;
 
   public function __construct()
   {
@@ -40,7 +41,22 @@ class OrdersTable extends BaseComponent
 
   public function setValues($status)
   {
-    $this->status = Hashids::decode($status)[0] ?? null;
+    $this->status = ($status !== null && $status !== '') ? (Hashids::decode($status)[0] ?? null) : null;
+    $this->resetPage();
+  }
+
+  public function applyFilters($status = null, $start = null, $end = null)
+  {
+    $this->status = ($status !== null && $status !== '') ? (Hashids::decode($status)[0] ?? null) : null;
+    $this->startDate = $start ?: null;
+    $this->endDate = $end ?: null;
+    $this->resetPage();
+  }
+
+  public function refresh()
+  {
+    $this->status = null;
+    parent::refresh();
   }
 
   public function getQuery($filtered = false)
@@ -54,8 +70,8 @@ class OrdersTable extends BaseComponent
               ->orWhereBetween('updated_at', [$this->startDate, $this->endDate]);
           });
         })
-        ->when($this->status, function ($query) {
-          $query->where('order_status', $this->status);
+        ->when($this->status !== null && $this->status !== '', function ($query) {
+          $query->where('order_status', (int) $this->status);
         });
     }
     return $query->orderBy($this->sortColumn, $this->sortDirection);
@@ -70,7 +86,14 @@ class OrdersTable extends BaseComponent
   {
     $orders = $this->getQuery(true)->paginate($this->perPage);
     $serialNumber = ($orders->currentPage() - 1) * $orders->perPage() + 1;
+    $activeFilterCount = (($this->status !== null && $this->status !== '') ? 1 : 0)
+      + (($this->startDate && $this->endDate) ? 1 : 0);
 
-    return view('livewire.order-manage.orders-table', ['orders' => $orders, 'serialNumber' => $serialNumber, 'orderStatus' => OrderStatus::labels()]);
+    return view('livewire.order-manage.orders-table', [
+      'orders' => $orders,
+      'serialNumber' => $serialNumber,
+      'orderStatus' => OrderStatus::labels(),
+      'activeFilterCount' => $activeFilterCount,
+    ]);
   }
 }

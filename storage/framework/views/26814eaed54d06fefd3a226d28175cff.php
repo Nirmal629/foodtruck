@@ -1,8 +1,11 @@
 <?php $__currentLoopData = $variants; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $variant): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
   <?php
-    $productName = $variant->product?->name;
-    $searchSlug = str_replace(' ', '-', strtolower($productName));
-    $defaultImage = $variant->images[0]->gallery->file_name ?? null;
+    $productName = $variant->product?->name ?? $variant->name;
+    $hasDistinctSubtitle = !empty($variant->name) && strcasecmp(trim($variant->name), trim((string) $productName)) !== 0;
+    $eyebrowLabel = $hasDistinctSubtitle ? $productName : 'Freshly Prepared';
+    $headlineLabel = $hasDistinctSubtitle ? $variant->name : $productName;
+    $searchSlug = str_replace(' ', '-', strtolower((string) $productName));
+    $defaultImage = $variant->images->first()?->gallery?->file_name ?? null;
     $promo = findSalePrice($variant->id);
     $displayPrice = $promo['display_price'];
     $regularPrice = $promo['regular_price'];
@@ -54,8 +57,9 @@
 
           <a class="details_link" href="<?php echo e(route('product.show', $variant->sku)); ?>">
             <div class="image-container ">
-              <img class="active product-image" alt="<?php echo e($defaultImage ?? 'Product image'); ?>"
+              <img class="active product-image" alt="<?php echo e($productName ?? 'Dish image'); ?>"
                 src="<?php echo e($defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : asset('public/backend/assetss/images/products/product_thumb.jpg')); ?>"
+                loading="lazy" decoding="async"
                 style="object-fit: cover;" />
             </div>
             <div class="spinner-border text-primary product-spinner" role="status"
@@ -68,9 +72,9 @@
       <div class="card-body d-flex flex-column p-2 product-details">
         <div class="d-flex gap-2 justify-content-between align-items-start">
           <div class="category m-0">
-            <h4 class="fw-normal mb-0"><a href="<?php echo e(route('product.show', $variant->sku)); ?>" title="<?php echo e($productName); ?>"
+            <h4 class="fw-normal mb-0"><a href="<?php echo e(route('product.show', $variant->sku)); ?>" title="<?php echo e($eyebrowLabel); ?>"
                 class="product_title_featured" style="letter-spacing: 0.5px;">
-                <?php echo e($productName); ?>
+                <?php echo e($eyebrowLabel); ?>
 
               </a></h4>
           </div>
@@ -96,7 +100,7 @@
         <div class="product_name mt-1 mb-1 flex-grow-1">
           <h3 class="title_featured">
             <a class="details_link text-dark text-decoration-none" href="<?php echo e(route('product.show', $variant->sku)); ?>"
-              title="<?php echo e($variant->name); ?>" ><?php echo e(\Illuminate\Support\Str::limit($variant->name, 45)); ?></a>
+              title="<?php echo e($headlineLabel); ?>" ><?php echo e(\Illuminate\Support\Str::limit($headlineLabel, 45)); ?></a>
           </h3>
           <p class="description_featured" >
             <?php echo e(\Illuminate\Support\Str::limit(strip_tags($variant->product->description ?? ''), 60)); ?>

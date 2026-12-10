@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Backend\OrderManage;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Backend\BulkDestroyRequest;
 use App\Http\Requests\Backend\OrderManage\PincodeRequest;
 use Illuminate\Http\Request;
 use App\Models\Pincode;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 
@@ -54,5 +54,23 @@ class PincodeController extends Controller
   public function toggle($id): JsonResponse
   {
     return $this->model::toggleStatus($id);
+  }
+
+  public function destroy(int $id = 0): JsonResponse
+  {
+    return $this->model::remove($id);
+  }
+
+  public function multidestroy(Request $request): JsonResponse
+  {
+    if ($request->boolean('delete_all')) {
+      return $this->model::removeAll();
+    }
+
+    $bulkRequest = app(BulkDestroyRequest::class);
+    return $this->model::removeMultiple(
+      $bulkRequest->decodedIds(),
+      __('response.success.delete', ['item' => 'Selected Pincode(s)'])
+    );
   }
 }

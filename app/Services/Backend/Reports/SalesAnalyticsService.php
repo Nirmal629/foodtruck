@@ -19,64 +19,125 @@ class SalesAnalyticsService
 
   public function getSaleStatusJson($dateRange)
   {
-    $monthlyData = Order::saleStatus([$dateRange->start_date, $dateRange->end_date . ' 23:59:59']);
-    $categories = [];
-    $orderCounts = [];
-    $totalSales = [];
+    $start = \Carbon\Carbon::parse($dateRange->start_date)->startOfDay();
+    $end = \Carbon\Carbon::parse($dateRange->end_date)->endOfDay();
+    $isDaily = $start->diffInDays($end) <= 45;
 
-    foreach ($monthlyData as $row) {
-      $categories[] = $row->month_name;
-      $orderCounts[] = (int) $row->order_count;
-      $totalSales[] = (float) $row->total_sales;
+    if ($isDaily) {
+      $rows = Order::query()
+        ->selectRaw('DATE(created_at) as period_key')
+        ->selectRaw('COUNT(*) as order_count')
+        ->selectRaw('SUM(net_total) as total_sales')
+        ->where('payment_status', 1)
+        ->whereBetween('created_at', [$start, $end])
+        ->groupByRaw('DATE(created_at)')
+        ->orderByRaw('DATE(created_at)')
+        ->get()
+        ->keyBy('period_key');
+
+      $totalSales = [];
+      $orderCounts = [];
+      $cursor = $start->copy();
+      while ($cursor->lte($end)) {
+        $key = $cursor->format('Y-m-d');
+        $ts = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $key . ' 12:00:00', 'UTC')->getTimestampMs();
+        $row = $rows->get($key);
+        $totalSales[] = [$ts, $row ? round((float) $row->total_sales, 2) : 0];
+        $orderCounts[] = [$ts, $row ? (int) $row->order_count : 0];
+        $cursor->addDay();
+      }
+    } else {
+      $rows = Order::query()
+        ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as period_key")
+        ->selectRaw('COUNT(*) as order_count')
+        ->selectRaw('SUM(net_total) as total_sales')
+        ->where('payment_status', 1)
+        ->whereBetween('created_at', [$start, $end])
+        ->groupByRaw("DATE_FORMAT(created_at, '%Y-%m')")
+        ->orderByRaw("DATE_FORMAT(created_at, '%Y-%m')")
+        ->get()
+        ->keyBy('period_key');
+
+      $totalSales = [];
+      $orderCounts = [];
+      $cursor = $start->copy()->startOfMonth();
+      $endMonth = $end->copy()->startOfMonth();
+      while ($cursor->lte($endMonth)) {
+        $key = $cursor->format('Y-m');
+        $ts = \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $key . '-15 12:00:00', 'UTC')->getTimestampMs();
+        $row = $rows->get($key);
+        $totalSales[] = [$ts, $row ? round((float) $row->total_sales, 2) : 0];
+        $orderCounts[] = [$ts, $row ? (int) $row->order_count : 0];
+        $cursor->addMonthNoOverflow();
+      }
     }
 
     return response()->json([
       'series' => [
         [
-          'name' => 'Total Sales',
+          'name' => 'Revenue (₹)',
           'type' => 'column',
           'data' => $totalSales
         ],
         [
-          'name' => 'Order Count',
+          'name' => 'Paid Orders',
           'type' => 'line',
           'data' => $orderCounts
         ]
       ],
+      'meta' => [
+        'granularity' => $isDaily ? 'daily' : 'monthly',
+      ],
       'chart' => [
-        'height' => 350,
+        'height' => 315,
         'type' => 'line',
+        'zoom' => [
+          'enabled' => true,
+          'type' => 'x',
+          'autoScaleYaxis' => false,
+        ],
         'toolbar' => [
           'show' => true,
+          'autoSelected' => 'zoom',
           'export' => [
             'csv' => [
               'filename' => 'sales-status-' . date('Y-m-d H:i:s')
             ],
           ],
           'tools' => [
-            'download' => false
+            'download' => false,
+            'selection' => true,
+            'zoom' => true,
+            'zoomin' => true,
+            'zoomout' => true,
+            'pan' => true,
+            'reset' => true,
           ]
         ]
       ],
       'stroke' => [
-        'width' => [0, 4]  // No stroke for column, 4px for line
+        'width' => [0, 3],
+        'curve' => 'smooth',
+      ],
+      'markers' => [
+        'size' => [0, 4],
       ],
       'dataLabels' => [
         'enabled' => true
       ],
       'xaxis' => [
-        'categories' => $categories
+        'type' => 'datetime',
       ],
       'yaxis' => [
         [
-          'title' => ['text' => 'Total Sales']
+          'title' => ['text' => 'Revenue (₹)']
         ],
         [
           'opposite' => true,
-          'title' => ['text' => 'Order Count']
+          'title' => ['text' => 'Paid Orders']
         ]
       ],
-      'colors' => ['#0062d0', '#00E396'],
+      'colors' => ['#182230', '#0f766e'],
       'legend' => [
         'position' => 'top',
         'horizontalAlign' => 'left'
@@ -89,23 +150,34 @@ class SalesAnalyticsService
     $topVariants = Order::topSellingProducts([$dateRange->start_date, $dateRange->end_date . ' 23:59:59']);
     $categories = [];
     $orderCounts = [];
+    $revenues = [];
 
     foreach ($topVariants as $item) {
-      $variantName = $item->product_name ?? 'Unnamed Product';
+      $rawName = trim((string) ($item->product_name ?? 'Unnamed Product'));
+      if (preg_match('/-\d{2}-/', $rawName)) {
+        $cleanSku = preg_replace('/-\d{2}-.*$/', '', $rawName);
+        $variantName = Str::title(str_replace(['-', '_'], ' ', strtolower($cleanSku)));
+      } else {
+        $variantName = $rawName;
+      }
       $categories[] = Str::limit($variantName, 40);
       $orderCounts[] = (int) $item->order_count;
+      $revenues[] = round((float) ($item->total_revenue ?? 0), 2);
     }
 
     return response()->json([
       'series' => [
         [
-          'name' => 'Order Count',
+          'name' => 'Units Sold',
           'data' => $orderCounts
         ]
       ],
+      'meta' => [
+        'revenues' => $revenues
+      ],
       'chart' => [
         'type' => 'bar',
-        'height' => 400,
+        'height' => 330,
         'toolbar' => [
           'show' => false,
           'export' => [
@@ -116,24 +188,20 @@ class SalesAnalyticsService
         ],
       ],
       'xaxis' => [
-        'categories' => $categories
+        'categories' => $categories,
+        'title' => ['text' => 'Units Sold']
       ],
       'plotOptions' => [
         'bar' => [
           'horizontal' => true,
-          'barHeight' => '70%',
+          'barHeight' => '64%',
           'distributed' => true
         ]
       ],
       'dataLabels' => [
         'enabled' => true
       ],
-      'tooltip' => [
-        'y' => [
-          'formatter' => 'function(val) { return val + " orders"; }'
-        ]
-      ],
-      'colors' => ['#0062d0'],
+      'colors' => ['#182230', '#0f766e', '#0369a1', '#d97706', '#475467', '#334155'],
       'legend' => [
         'show' => false
       ]
