@@ -7,14 +7,15 @@
 
 @php
   $productName = $title ?? ($productVariant->name ?? ($productVariant->product->name ?? 'Product Details'));
+  $siteBrand = siteName();
   $rawDesc = $productVariant->product->description ?? ($productVariant->product->product_details ?? '');
   $cleanDesc = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($rawDesc, ENT_QUOTES, 'UTF-8'))));
-  $fallbackDesc = !empty($cleanDesc) 
-      ? \Illuminate\Support\Str::limit($cleanDesc, 160) 
-      : ('Buy ' . $productName . ' online at best price from Fortier Healthcare PVT. LTD. Fast pan-India delivery on healthcare and wellness products.');
-  $fallbackTitle = $productName . ' | Fortier Healthcare PVT. LTD.';
+  $fallbackDesc = !empty($cleanDesc)
+      ? \Illuminate\Support\Str::limit($cleanDesc, 160)
+      : ('Order ' . $productName . ' online at best price from ' . $siteBrand . '.');
+  $fallbackTitle = $productName . ' | ' . $siteBrand;
   $categoryTitle = $category->title ?? ($productVariant->category->title ?? '');
-  $fallbackKeywords = implode(', ', array_filter([$productName, $categoryTitle, 'Fortier Healthcare', 'buy online', 'healthcare']));
+  $fallbackKeywords = implode(', ', array_filter([$productName, $categoryTitle, $siteBrand, 'order online']));
 @endphp
 
 @section('title', $productName)

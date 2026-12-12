@@ -16,8 +16,8 @@
 
             
             <div class="furniture__headerlogo d-flex align-items-center">
-              <a href="<?php echo e(route('home')); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
-                <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" title="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="header-brand-img" decoding="sync" fetchpriority="high" />
+              <a href="<?php echo e(route('home')); ?>" title="<?php echo e($siteSettings['sitename'] ?? siteName()); ?>" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
+                <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? siteName()); ?>" title="<?php echo e($siteSettings['sitename'] ?? siteName()); ?>" class="header-brand-img" decoding="sync" fetchpriority="high" />
               </a>
             </div>
 
@@ -142,7 +142,7 @@
   <div class="sidebar-drawer-header d-flex justify-content-between align-items-center">
     <div class="sidebar-brand d-flex align-items-center" style="gap: 10px;">
       <a href="<?php echo e(route('home')); ?>" class="sidebar-brand-logo d-inline-flex align-items-center text-decoration-none">
-        <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? 'Ting Tong Thela'); ?>" class="sidebar-brand-img" />
+        <img src="<?php echo e(siteLogo()); ?>" alt="<?php echo e($siteSettings['sitename'] ?? siteName()); ?>" class="sidebar-brand-img" />
       </a>
     </div>
     <button type="button" class="sidebar-close-btn" id="customSidebarCloseBtn" onclick="closeCustomMobileSidebar()" aria-label="Close sidebar">
