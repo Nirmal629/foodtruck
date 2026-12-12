@@ -167,6 +167,29 @@ if (!function_exists('siteNewLogo')) {
   }
 }
 
+if (!function_exists('siteName')) {
+  function siteName()
+  {
+    $defaultName = config('app.name', 'TingTong Thela');
+    if (empty($defaultName) || $defaultName === 'Laravel') {
+      $defaultName = 'TingTong Thela';
+    }
+    if (!_commonHasTable('site_settings')) {
+      return $defaultName;
+    }
+    $req = app()->bound('request') ? request() : null;
+    if ($req && $req->attributes->has('_ch_site_name')) {
+      $name = $req->attributes->get('_ch_site_name');
+    } else {
+      $name = SiteSetting::where('key', 'sitename')->value('value');
+      if ($req) {
+        $req->attributes->set('_ch_site_name', $name);
+      }
+    }
+    return !empty($name) ? $name : $defaultName;
+  }
+}
+
 if (!function_exists('getStatuses')) {
   function getStatuses()
   {

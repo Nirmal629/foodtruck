@@ -117,15 +117,16 @@ class ProductController extends Controller
     $isInCart = isInCart($productVariant->id, false);
     $isInWishlist = isInCart($productVariant->id, true);
 
+    $siteBrand = siteName();
     $productName = $productVariant->name ?? ($productVariant->product->name ?? 'Product Details');
     $rawDesc = $productVariant->product->description ?? ($productVariant->product->product_details ?? '');
     $cleanDesc = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($rawDesc, ENT_QUOTES, 'UTF-8'))));
     $productMetaDesc = !empty($cleanDesc)
       ? Str::limit($cleanDesc, 160)
-      : ('Buy ' . $productName . ' online at best price from Fortier Healthcare PVT. LTD. Fast pan-India delivery on healthcare and wellness products.');
-    $productMetaTitle = $productName . ' | Fortier Healthcare PVT. LTD.';
+      : ('Order ' . $productName . ' online at best price from ' . $siteBrand . '.');
+    $productMetaTitle = $productName . ' | ' . $siteBrand;
     $categoryTitle = $category->title ?? ($productVariant->category->title ?? '');
-    $productKeywords = implode(', ', array_filter([$productName, $categoryTitle, 'Fortier Healthcare', 'buy online', 'healthcare']));
+    $productKeywords = implode(', ', array_filter([$productName, $categoryTitle, $siteBrand, 'order online']));
 
     return view('frontend.pages.products-manage.show', [
       'title' => $productName,
@@ -251,13 +252,14 @@ class ProductController extends Controller
             return isset($settings['single_option']) && $settings['single_option'] == $targetCategoryId;
         });
 
+      $siteBrand = siteName();
       $productName = $product->name ?? 'Products';
       $cleanDesc = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($product->description ?? $product->product_details ?? '', ENT_QUOTES, 'UTF-8'))));
       $productMetaDesc = !empty($cleanDesc)
         ? Str::limit($cleanDesc, 160)
-        : ('Shop ' . $productName . ' and all related products online at Fortier Healthcare PVT. LTD.');
-      $productMetaTitle = $productName . ' | Fortier Healthcare PVT. LTD.';
-      $productKeywords = implode(', ', array_filter([$productName, optional($category)->title, 'Fortier Healthcare', 'all products']));
+        : ('Order ' . $productName . ' and related dishes online at ' . $siteBrand . '.');
+      $productMetaTitle = $productName . ' | ' . $siteBrand;
+      $productKeywords = implode(', ', array_filter([$productName, optional($category)->title, $siteBrand, 'all products']));
 
       return view('frontend.pages.products-manage.index', [
         'title' => $productName,
@@ -275,17 +277,18 @@ class ProductController extends Controller
       ]);
     }
 
+    $siteBrand = siteName();
     $queryKeyword = $params['q'] ?? null;
     if (!empty($queryKeyword)) {
       $searchTitle = 'Search Results for "' . $queryKeyword . '"';
-      $searchMetaTitle = 'Search: ' . $queryKeyword . ' | Fortier Healthcare PVT. LTD.';
-      $searchMetaDesc = 'Find products matching ' . $queryKeyword . ' at Fortier Healthcare PVT. LTD. Quality healthcare, medical, and wellness supplies online.';
-      $searchKeywords = $queryKeyword . ', healthcare products, search, Fortier Healthcare';
+      $searchMetaTitle = 'Search: ' . $queryKeyword . ' | ' . $siteBrand;
+      $searchMetaDesc = 'Find dishes matching ' . $queryKeyword . ' at ' . $siteBrand . '.';
+      $searchKeywords = $queryKeyword . ', menu items, search, ' . $siteBrand;
     } else {
       $searchTitle = 'All Products';
-      $searchMetaTitle = 'All Products | Fortier Healthcare PVT. LTD.';
-      $searchMetaDesc = 'Explore our full range of healthcare, wellness, and medical supplies at Fortier Healthcare PVT. LTD. Quality assured with delivery across India.';
-      $searchKeywords = 'all products, healthcare products, medical supplies, wellness items, Fortier Healthcare';
+      $searchMetaTitle = 'All Products | ' . $siteBrand;
+      $searchMetaDesc = 'Explore our full range of dishes and food truck specials at ' . $siteBrand . '.';
+      $searchKeywords = 'all products, menu items, street food, ' . $siteBrand;
     }
 
     return view('frontend.pages.products-manage.search-products', [

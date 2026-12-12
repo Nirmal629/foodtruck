@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
   <meta name="color-scheme" content="light" />
-  <title><?php echo e(config('app.name', 'Fortier Healthcare')); ?></title>
+  <title><?php echo e(function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela')); ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -66,8 +66,7 @@
 <body style="margin: 0; padding: 0; background-color: #f1f5f9; -webkit-font-smoothing: antialiased;">
   <?php
     $siteLogoUrl = function_exists('siteLogo') ? siteLogo() : null;
-    $rawAppName = config('app.name', 'Fortier Healthcare');
-    $appName = ($rawAppName === 'Laravel' || $rawAppName === 'Maroon Crane') ? 'Fortier Healthcare' : ucwords(strtolower($rawAppName));
+    $appName = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
     $supportEmail = config('app.support_email', 'fortiercustomersupport@gmail.com');
     $appUrl = config('app.url', '#');
   ?>

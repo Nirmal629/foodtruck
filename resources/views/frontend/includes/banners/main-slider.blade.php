@@ -24,7 +24,7 @@
                   class="imageFit" />
               </figure>
 
-              <div class="txt-wrp">
+              <!-- <div class="txt-wrp">
                 <div class="container">
                   <div class="row">
                     <div class="col-lg-12">
@@ -40,7 +40,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
 
             </div>
           @endforeach
@@ -52,7 +52,7 @@
                 class="imageFit" />
             </figure>
 
-            <div class="txt-wrp">
+            <!-- <div class="txt-wrp">
               <div class="container">
                 <div class="row">
                   <div class="col-lg-12">
@@ -68,7 +68,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
 
           <div class="swiper-slide">
@@ -77,7 +77,7 @@
                 class="imageFit" />
             </figure>
 
-            <div class="txt-wrp">
+            <!-- <div class="txt-wrp">
               <div class="container">
                 <div class="row">
                   <div class="col-lg-12">
@@ -93,7 +93,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </div> -->
           </div>
         @endif
 
@@ -197,7 +197,7 @@
     min-height: 100% !important;
     max-height: 100% !important;
     object-fit: cover !important;
-    object-position: center center !important;
+    object-position: center top !important;
     display: block !important;
     border-radius: 10px !important;
     border: none !important;

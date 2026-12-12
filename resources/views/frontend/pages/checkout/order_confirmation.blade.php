@@ -1,8 +1,14 @@
 @extends('frontend.layouts.app')
 @push('styles')
+  <link
+    href="{{ asset('public/frontend/assets/dart-scss/cart-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/cart-page.css')) }}"
+    rel="stylesheet">
+  <link
+    href="{{ asset('public/frontend/assets/dart-scss/order-confirmation.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/order-confirmation.css')) }}"
+    rel="stylesheet">
   <style>
     .tooltip-inner {
-      background-color: #333;
+      background-color: #23140d;
       color: #fff;
       font-size: 14px;
       padding: 8px 12px;
@@ -10,7 +16,7 @@
     }
 
     .tooltip.bs-tooltip-top .tooltip-arrow::before {
-      border-top-color: #333;
+      border-top-color: #23140d;
     }
 
     #scratchCard {
@@ -21,7 +27,7 @@
 
 @section('title', @$title)
 @section('content')
-  <section class="breadcrumb-wrapper py-4 border-top">
+  <section class="breadcrumb-wrapper order-confirm-breadcrumb py-3">
     <div class="container-xxl">
       <ul class="breadcrumbs">
         <li><a href="{{ route('home') }}">Home</a></li>
@@ -30,8 +36,8 @@
     </div>
   </section>
 
-  <section class="furniture_order_confirmation_wrap">
-    <div class="container-xxl flow-rootX3">
+  <section class="furniture_order_confirmation_wrap order-confirm-section">
+    <div class="container-xxl">
       <div class="cart_stepper_wrap mb-4">
         <div class="cart_stepper_item">
           <span class="step_num">1</span>
@@ -40,7 +46,7 @@
         <div class="cart_stepper_divider"></div>
         <div class="cart_stepper_item">
           <span class="step_num">2</span>
-          <span class="step_text">Checkout & Address</span>
+          <span class="step_text">Checkout &amp; Address</span>
         </div>
         <div class="cart_stepper_divider"></div>
         <div class="cart_stepper_item active">
@@ -49,27 +55,60 @@
         </div>
       </div>
 
-      <div class="order_received_heading">
-        <div class="icon">
-          <figure class="mb-0"><img src="{{ asset('public/frontend/assets/img/success-tick.gif') }}" alt="Success"
-              title="Success" class="" /></figure>
+      <div class="order-confirm-card">
+        <span class="order-confirm-eyebrow">
+          <span class="material-symbols-outlined">check_circle</span>
+          Order Confirmed
+        </span>
+
+        <div class="order-confirm-icon-wrap">
+          <img src="{{ asset('public/frontend/assets/img/success-tick.gif') }}" alt="Success" title="Success" />
         </div>
-        <div class="head">
-          <h1 class="fw-normal mt-0 font45 c--blackc">Your order has been received!</h1>
-          <p class="fw-normal m-0 font18 c--blackc">Thank you for your purchase! Your Medicine order Order ID: <span
-              class="c--primary">#{{ $order->order_number }}</span> is <br>confirmed. We'll update you shortly with
-            packing and shipping details. </p>
-          <div class="btnwrap">
-            <a href="{{ route('orders') }}" class="btn custom-submit-btn learnmore_btn">View All Orders</a>
-            <a href="{{ route('home') }}" class="btn custom-submit-btn learnmore_btn">Continue Shopping</a>
+
+        <h1 class="order-confirm-title">
+          Your Order Has Been <span class="order-confirm-accent">Received!</span>
+        </h1>
+
+        <p class="order-confirm-desc">
+          Thank you for ordering from {{ function_exists('siteName') ? siteName() : 'TingTong Thela' }}! Your order
+          <span class="order-id-highlight">#{{ $order->order_number }}</span>
+          is confirmed. We'll update you shortly with preparation and delivery details.
+        </p>
+
+        <div class="order-confirm-meta-grid">
+          <div class="order-confirm-meta-item">
+            <div class="order-confirm-meta-label">
+              <span class="material-symbols-outlined">tag</span>
+              Order Number
+            </div>
+            <div class="order-confirm-meta-value">#{{ $order->order_number }}</div>
           </div>
+
+          <div class="order-confirm-meta-item">
+            <div class="order-confirm-meta-label">
+              <span class="material-symbols-outlined">verified</span>
+              Order Status
+            </div>
+            <div class="order-confirm-meta-value">{{ ucfirst($order->status ?? 'Confirmed') }}</div>
+          </div>
+        </div>
+
+        <div class="order-confirm-actions">
+          <a href="{{ route('orders') }}" class="btn order-confirm-btn-primary">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span>View All Orders</span>
+          </a>
+          <a href="{{ route('home') }}" class="btn order-confirm-btn-secondary">
+            <span class="material-symbols-outlined">storefront</span>
+            <span>Continue Shopping</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Scratch Card Modal -->
-  <div class="modal fade" id="scratchCardModal" tabindex="-1" aria-labelledby="scratchCardModalLabel" aria-hidden="true">
+  <div class="modal fade scratch-theme-modal" id="scratchCardModal" tabindex="-1" aria-labelledby="scratchCardModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -82,19 +121,19 @@
             <div id="rewardText"
               style="width: 300px; height: 150px;
                             display: flex; align-items: center; justify-content: center;
-                            background: #fff; border: 1px solid #ccc; border-radius: 10px;
-                            font-size: 24px; font-weight: bold; cursor: pointer;
+                            background: #fffaf4; border: 1.5px dashed rgba(236, 97, 0, 0.35); border-radius: 12px;
+                            color: #23140d; font-size: 24px; font-weight: bold; cursor: pointer;
                             position: absolute; top: 0; left: 0; z-index: 1;">
             </div>
 
             <!-- Scratch canvas -->
             <canvas id="scratchCard" width="300" height="150"
-              style="border: 1px solid #ccc; border-radius: 10px; position: relative; z-index: 2;">
+              style="border: 1.5px solid rgba(236, 97, 0, 0.28); border-radius: 12px; position: relative; z-index: 2;">
             </canvas>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn scratch-close-btn" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
     </div>

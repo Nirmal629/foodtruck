@@ -4,8 +4,8 @@
     <div class="row gy-4 justify-content-between">
       <div class="col-lg-4 col-md-6 col-12">
         <div class="footermenu_box footer-logo-wrap">
-          <a href="{{ route('home') }}" title="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" class="footer-brand-logo">
-            <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" title="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" />
+          <a href="{{ route('home') }}" title="{{ $siteSettings['sitename'] ?? siteName() }}" class="footer-brand-logo">
+            <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? siteName() }}" title="{{ $siteSettings['sitename'] ?? siteName() }}" />
           </a>
 
           <p class="cdc_text">
@@ -103,7 +103,7 @@
   <div class="container-xxl">
     <div class="wrap w-100">
       <p class="text mb-0">
-        Copyright &copy; {{ date('Y') }} All Rights Reserve by {{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}
+        Copyright &copy; {{ date('Y') }} All Rights Reserve by {{ $siteSettings['sitename'] ?? siteName() }}
       </p>
       <span class="end-footer-tagline">
         <span class="material-symbols-outlined">restaurant</span>

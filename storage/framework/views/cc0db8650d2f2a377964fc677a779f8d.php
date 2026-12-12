@@ -6,22 +6,24 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <?php
+  $headBrandName = function_exists('siteName') ? siteName() : ($siteSettings['sitename'] ?? config('app.name', 'TingTong Thela'));
   $headMetaTitle = trim($__env->yieldContent('meta_title', $meta_title ?? ''));
   if (empty($headMetaTitle)) {
       $rawTitle = trim($__env->yieldContent('title', $title ?? ''));
-      if (str_contains($rawTitle, 'Fortier Healthcare')) {
+      if (str_contains(strtolower($rawTitle), strtolower($headBrandName))) {
           $headMetaTitle = $rawTitle;
       } else {
-          $headMetaTitle = $rawTitle !== '' ? ($rawTitle . ' | Fortier Healthcare PVT. LTD.') : 'Fortier Healthcare PVT. LTD.';
+          $headMetaTitle = $rawTitle !== '' ? ($rawTitle . ' | ' . $headBrandName) : $headBrandName;
       }
   }
 
   $headMetaDesc = trim($__env->yieldContent('meta_description', $meta_description ?? ($meta_desc ?? '')));
   if (empty($headMetaDesc)) {
-      $headMetaDesc = 'Fortier Healthcare PVT. LTD. - Quality healthcare, medical supplies, and wellness products online.';
+      $headMetaDesc = $headBrandName . ' - Fresh street food, signature dishes, and food truck specials delivered hot.';
   }
 
   $headMetaKeywords = trim($__env->yieldContent('meta_keywords', $meta_keywords ?? ''));
+  $headFaviconUrl = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('public/favicon.ico');
 ?>
 <meta name="keywords" content="<?php echo e(strip_tags($headMetaKeywords)); ?>">
 <meta name="description" content="<?php echo e(strip_tags($headMetaDesc)); ?>">
@@ -30,15 +32,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="<?php echo e(url()->current()); ?>">
 
-<link rel="shortcut icon" href="<?php echo e(asset('public/favicon.ico')); ?>">
-<link rel="icon" type="image/png" sizes="16x16"
-  href="<?php echo e(asset('public/frontend/assets/img/favicon/favicon-16x16.png')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/img/favicon/favicon-16x16.png'))); ?>">
-<link rel="icon" type="image/png" sizes="32x32"
-  href="<?php echo e(asset('public/frontend/assets/img/favicon/favicon-32x32.png')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/img/favicon/favicon-32x32.png'))); ?>">
-<link rel="icon" type="image/png" sizes="48x48"
-  href="<?php echo e(asset('public/frontend/assets/img/favicon/favicon-48x48.png')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/img/favicon/favicon-48x48.png'))); ?>">
-<link rel="apple-touch-icon" sizes="180x180"
-  href="<?php echo e(asset('public/frontend/assets/img/favicon/apple-touch-icon.png')); ?>?v=<?php echo e(filemtime(public_path('frontend/assets/img/favicon/apple-touch-icon.png'))); ?>">
+<link rel="icon" href="<?php echo e($headFaviconUrl); ?>">
+<link rel="shortcut icon" href="<?php echo e($headFaviconUrl); ?>">
+<link rel="apple-touch-icon" href="<?php echo e($headFaviconUrl); ?>">
 <!-- Libraries Stylesheet -->
 <link href="<?php echo e(asset('public/frontend/assets/lib/swiper@9/swiper-bundle.min.css')); ?>" rel="stylesheet">
 

@@ -1,13 +1,14 @@
    @extends('frontend.layouts.app')
    @php
+     $siteBrand = siteName();
      $catTitle = $title ?? ($category->title ?? 'Category');
-     $pageMetaTitle = !empty($category->meta_title) ? $category->meta_title : ($catTitle . ' | Fortier Healthcare PVT. LTD.');
-     $pageMetaDesc = !empty($category->meta_desc) 
-         ? $category->meta_desc 
-         : ('Shop ' . $catTitle . ' products online at best prices from Fortier Healthcare PVT. LTD. Explore high-quality healthcare and wellness items.');
-     $pageMetaKeywords = !empty($category->meta_keywords) 
-         ? $category->meta_keywords 
-         : ($catTitle . ', healthcare products, Fortier Healthcare');
+     $pageMetaTitle = !empty($category->meta_title) ? $category->meta_title : ($catTitle . ' | ' . $siteBrand);
+     $pageMetaDesc = !empty($category->meta_desc)
+         ? $category->meta_desc
+         : ('Order ' . $catTitle . ' dishes online at best prices from ' . $siteBrand . '.');
+     $pageMetaKeywords = !empty($category->meta_keywords)
+         ? $category->meta_keywords
+         : ($catTitle . ', street food, ' . $siteBrand);
    @endphp
 
    @section('title', $catTitle)

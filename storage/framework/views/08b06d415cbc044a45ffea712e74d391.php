@@ -8,13 +8,14 @@
   <?php echo $__env->yieldPushContent('styles'); ?>
 
   <?php
+    $appBrandName = function_exists('siteName') ? siteName() : ($siteSettings['sitename'] ?? config('app.name', 'TingTong Thela'));
     $appMetaTitle = trim($__env->yieldContent('meta_title', $meta_title ?? ''));
     if (empty($appMetaTitle)) {
-        $appTitle = trim($__env->yieldContent('title', $title ?? 'E-Commerce'));
-        if (str_contains($appTitle, 'Fortier Healthcare')) {
+        $appTitle = trim($__env->yieldContent('title', $title ?? 'Home'));
+        if (str_contains(strtolower($appTitle), strtolower($appBrandName))) {
             $appMetaTitle = $appTitle;
         } else {
-            $appMetaTitle = $appTitle !== '' ? ($appTitle . ' | Fortier Healthcare PVT. LTD.') : 'Fortier Healthcare PVT. LTD.';
+            $appMetaTitle = $appTitle !== '' ? ($appTitle . ' | ' . $appBrandName) : $appBrandName;
         }
     }
   ?>

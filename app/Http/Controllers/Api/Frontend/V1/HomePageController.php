@@ -56,7 +56,7 @@ class HomePageController extends Controller
 
     $data = [
       'site_logo' => siteLogo(),
-      'site_name' => $siteName ?? 'Fortier Healthcare PVT. LTD.',
+      'site_name' => $siteName ?? siteName(),
       'cart_count' => count($cartItems),
       'wishlist_count' => count($savedItems),
       'productCategories' => $topFourProductCategoriesData,
