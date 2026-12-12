@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>{{ config('app.name') }} | {{ $pageTitle ?? '' }}</title>
+  <title>{{ siteName() }}{{ !empty($pageTitle) ? ' | ' . $pageTitle : '' }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Theme Config Js -->
@@ -17,7 +17,11 @@
   <link href={{ asset('/public/backend/assetss/icons.min.css') }} rel="stylesheet" type="text/css" />
 
   {{-- Favicon --}}
-  <link rel="shortcut icon" href={{ asset('/public/backend/assetss/images/favicon/favicon-32x32.png') }}>
+  @php
+    $guestFaviconUrl = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('/public/backend/assetss/images/favicon/favicon-32x32.png');
+  @endphp
+  <link rel="icon" href="{{ $guestFaviconUrl }}">
+  <link rel="shortcut icon" href="{{ $guestFaviconUrl }}">
 
   @yield('page-styles')
   <style>
@@ -43,7 +47,7 @@
             <div class="card border-0 bg-transparent">
 
               <div class="py-3 text-center bg-transparent loginlogo">
-                <h2>Fortier Healthcare PVT. LTD.</h2>
+                <h2>{{ siteName() }}</h2>
                 {{-- <a href="javascript:void(0);"> --}}
                 {{-- <span><img src={{ siteLogo() }} alt="logo" height="45"></span> --}}
                 {{-- </a> --}}

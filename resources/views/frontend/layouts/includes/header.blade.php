@@ -16,8 +16,8 @@
 
             {{-- Left: Brand Logo --}}
             <div class="furniture__headerlogo d-flex align-items-center">
-              <a href="{{ route('home') }}" title="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
-                <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" title="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" class="header-brand-img" decoding="sync" fetchpriority="high" />
+              <a href="{{ route('home') }}" title="{{ $siteSettings['sitename'] ?? siteName() }}" class="header-logo-link d-inline-flex align-items-center flex-shrink-0">
+                <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? siteName() }}" title="{{ $siteSettings['sitename'] ?? siteName() }}" class="header-brand-img" decoding="sync" fetchpriority="high" />
               </a>
             </div>
 
@@ -158,7 +158,7 @@
   <div class="sidebar-drawer-header d-flex justify-content-between align-items-center">
     <div class="sidebar-brand d-flex align-items-center" style="gap: 10px;">
       <a href="{{ route('home') }}" class="sidebar-brand-logo d-inline-flex align-items-center text-decoration-none">
-        <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? 'Ting Tong Thela' }}" class="sidebar-brand-img" />
+        <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? siteName() }}" class="sidebar-brand-img" />
       </a>
     </div>
     <button type="button" class="sidebar-close-btn" id="customSidebarCloseBtn" onclick="closeCustomMobileSidebar()" aria-label="Close sidebar">

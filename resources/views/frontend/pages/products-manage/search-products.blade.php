@@ -1,17 +1,18 @@
 @extends('frontend.layouts.app')
 @php
+  $siteBrand = siteName();
   $fullQuery = request()->query();
   $pageKeyword = $queryKeyword ?? ($fullQuery['q'] ?? null);
   if (!empty($pageKeyword)) {
       $pageTitle = 'Search Results for "' . $pageKeyword . '"';
-      $fallbackTitle = 'Search: ' . $pageKeyword . ' | Fortier Healthcare PVT. LTD.';
-      $fallbackDesc = 'Find products matching ' . $pageKeyword . ' at Fortier Healthcare PVT. LTD. Quality healthcare, medical, and wellness supplies online.';
-      $fallbackKeywords = $pageKeyword . ', healthcare products, search, Fortier Healthcare';
+      $fallbackTitle = 'Search: ' . $pageKeyword . ' | ' . $siteBrand;
+      $fallbackDesc = 'Find dishes matching ' . $pageKeyword . ' at ' . $siteBrand . '.';
+      $fallbackKeywords = $pageKeyword . ', menu items, search, ' . $siteBrand;
   } else {
       $pageTitle = 'All Products';
-      $fallbackTitle = 'All Products | Fortier Healthcare PVT. LTD.';
-      $fallbackDesc = 'Explore our full range of healthcare, wellness, and medical supplies at Fortier Healthcare PVT. LTD. Quality assured with delivery across India.';
-      $fallbackKeywords = 'all products, healthcare products, medical supplies, wellness items, Fortier Healthcare';
+      $fallbackTitle = 'All Products | ' . $siteBrand;
+      $fallbackDesc = 'Explore our full range of dishes and food truck specials at ' . $siteBrand . '.';
+      $fallbackKeywords = 'all products, menu items, street food, ' . $siteBrand;
   }
 @endphp
 

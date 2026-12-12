@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>{{ $pageTitle ?? '' }} | {{ config('app.name') }}</title>
+  <title>{{ !empty($pageTitle) ? ($pageTitle . ' | ' . siteName()) : siteName() }}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -22,4 +22,8 @@
   <link href="{{ asset('/public/backend/assetss/css/admin-theme.css') }}?v={{ filemtime(public_path('backend/assetss/css/admin-theme.css')) }}" rel="stylesheet" type="text/css" />
 
   {{-- Favicon --}}
-  <link rel="shortcut icon" href={{ asset('/public/backend/assetss/images/favicon/favicon-32x32.png') }}>
+  @php
+    $backendFaviconUrl = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('/public/backend/assetss/images/favicon/favicon-32x32.png');
+  @endphp
+  <link rel="icon" href="{{ $backendFaviconUrl }}">
+  <link rel="shortcut icon" href="{{ $backendFaviconUrl }}">

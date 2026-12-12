@@ -28,13 +28,14 @@
   </style>
 @endpush
 @php
+  $siteBrand = siteName();
   $pageTitle = $title ?? ($product->name ?? 'Products');
   $cleanDesc = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($product->description ?? $product->product_details ?? '', ENT_QUOTES, 'UTF-8'))));
   $fallbackDesc = !empty($cleanDesc)
       ? \Illuminate\Support\Str::limit($cleanDesc, 160)
-      : ('Shop ' . $pageTitle . ' and all related products online at Fortier Healthcare PVT. LTD.');
-  $fallbackTitle = $pageTitle . ' | Fortier Healthcare PVT. LTD.';
-  $fallbackKeywords = implode(', ', array_filter([$pageTitle, optional($product->category)->title, 'Fortier Healthcare', 'all products']));
+      : ('Order ' . $pageTitle . ' and related dishes online at ' . $siteBrand . '.');
+  $fallbackTitle = $pageTitle . ' | ' . $siteBrand;
+  $fallbackKeywords = implode(', ', array_filter([$pageTitle, optional($product->category)->title, $siteBrand, 'all products']));
 @endphp
 
 @section('title', $pageTitle)
