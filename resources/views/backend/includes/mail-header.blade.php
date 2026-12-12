@@ -1,6 +1,7 @@
 @php
   $siteLogoUrl = function_exists('siteLogo') ? siteLogo() : null;
-  $appName = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+  $rawAppName = config('app.name', 'Fortier Healthcare');
+  $appName = ($rawAppName === 'Laravel' || $rawAppName === 'Maroon Crane') ? 'Fortier Healthcare' : ucwords(strtolower($rawAppName));
   $appUrl = config('app.url', '#');
 @endphp
 
