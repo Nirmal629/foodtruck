@@ -8,8 +8,12 @@
             <img src="{{ siteLogo() }}" alt="{{ $siteSettings['sitename'] ?? siteName() }}" title="{{ $siteSettings['sitename'] ?? siteName() }}" />
           </a>
 
-          <p class="cdc_text">
+          <!-- <p class="cdc_text">
             Every product. Every promise. Every time — held to the highest standard.
+          </p> -->
+
+           <p class="cdc_text">
+           Desi Khana Ghar Tak
           </p>
 
           <div class="footer-trust-pills">
@@ -103,11 +107,11 @@
   <div class="container-xxl">
     <div class="wrap w-100">
       <p class="text mb-0">
-        Copyright &copy; {{ date('Y') }} All Rights Reserve by {{ $siteSettings['sitename'] ?? siteName() }}
+        Copyright &copy; {{ date('Y') }} All Rights Reserved by {{ $siteSettings['sitename'] ?? siteName() }}
       </p>
       <span class="end-footer-tagline">
         <span class="material-symbols-outlined">restaurant</span>
-        Good Food · Good Mood
+        Desi Khana Ghar Tak
       </span>
     </div>
   </div>
