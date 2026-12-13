@@ -60,7 +60,7 @@
               <img class="active product-image" alt="{{ $productName ?? 'Dish image' }}"
                 src="{{ $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
                 loading="lazy" decoding="async"
-                style="object-fit: cover;" />
+                 />
             </div>
             <div class="spinner-border text-primary product-spinner" role="status"
               style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:3rem; height:3rem; z-index:10;">
@@ -134,9 +134,9 @@
       display: none;
     }
 
-    .product-card .image-container {
+    /* .product-card .image-container {
       display: block;
-    }
+    } */
 
     .product-card.loading .product_name,
     .product-card.loading .details_link,

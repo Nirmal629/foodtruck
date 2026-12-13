@@ -10290,15 +10290,15 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
   }
 
   /* Product Card Images */
-  .product-card .main-image-wrap {
+  /* .product-card .main-image-wrap {
     height: 200px !important;
-  }
+  } */
 
-  .product-card .main-image-wrap img.product-image {
+  /* .product-card .main-image-wrap img.product-image {
     height: 200px !important;
     width: 100% !important;
     object-fit: cover !important;
-  }
+  } */
 
   /* Home Page Tablet Styles */
   .furniture__disclaimer.aboutus_sec {
@@ -10616,15 +10616,15 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
   }
 
-  .product-card .main-image-wrap {
+  /* .product-card .main-image-wrap {
     height: 150px !important;
     border-radius: 14px 14px 0 0 !important;
-  }
+  } */
 
-  .product-card .main-image-wrap img.product-image {
+  /* .product-card .main-image-wrap img.product-image {
     height: 150px !important;
     object-fit: cover !important;
-  }
+  } */
 
   .product-card .tag {
     font-size: 10px !important;
