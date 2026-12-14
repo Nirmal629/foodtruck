@@ -694,6 +694,13 @@
     $saleVal = isset($primaryVariant->sale_price) && $primaryVariant->sale_price !== null && $primaryVariant->sale_price !== ''
       ? (fmod((float) $primaryVariant->sale_price, 1.0) === 0.0 ? (int) $primaryVariant->sale_price : $primaryVariant->sale_price)
       : '';
+    $hasPlateOptions = (bool) ($primaryVariant->has_plate_options ?? false);
+    $halfPlateVal = isset($primaryVariant->half_plate_price) && $primaryVariant->half_plate_price !== null && $primaryVariant->half_plate_price !== ''
+      ? (fmod((float) $primaryVariant->half_plate_price, 1.0) === 0.0 ? (int) $primaryVariant->half_plate_price : $primaryVariant->half_plate_price)
+      : '';
+    $fullPlateVal = isset($primaryVariant->full_plate_price) && $primaryVariant->full_plate_price !== null && $primaryVariant->full_plate_price !== ''
+      ? (fmod((float) $primaryVariant->full_plate_price, 1.0) === 0.0 ? (int) $primaryVariant->full_plate_price : $primaryVariant->full_plate_price)
+      : '';
 
     $initialPrimaryExisting = $galleryImages->firstWhere('is_default', 1) ?? $galleryImages->first();
     $initialPrimaryExistingHash = $initialPrimaryExisting ? Hashids::encode($initialPrimaryExisting->id) : '';
@@ -993,7 +1000,26 @@
           </div>
 
           <div class="dish-card-body">
-            <div class="row g-3">
+            <div class="dish-toggle-card mb-3">
+              <div>
+                <div class="fw-semibold text-dark" style="font-size: 0.85rem;">Half / Full Plate Pricing</div>
+                <small class="text-muted">Enable if this dish is sold in Half Plate &amp; Full Plate portions.</small>
+              </div>
+              <div class="form-check form-switch m-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="has_plate_options_switch"
+                  name="has_plate_options"
+                  value="1"
+                  {{ $hasPlateOptions ? 'checked' : '' }}
+                  style="width: 2.5rem; height: 1.25rem; cursor: pointer;"
+                >
+              </div>
+            </div>
+
+            <div class="row g-3 {{ $hasPlateOptions ? 'd-none' : '' }}" id="standardPricingFields">
               <div class="col-sm-6">
                 <div class="required">
                   <div class="dish-label-row">
@@ -1011,7 +1037,7 @@
                       step="0.01"
                       min="0"
                       max="999999.99"
-                      required
+                      {{ $hasPlateOptions ? 'disabled' : 'required' }}
                     >
                   </div>
                   <div id="regular_price-error-container" class="error"></div>
@@ -1035,12 +1061,65 @@
                       step="0.01"
                       min="0"
                       max="999999.99"
+                      {{ $hasPlateOptions ? 'disabled' : '' }}
                     >
                   </div>
                   <div id="sale_price-error-container" class="error"></div>
                 </div>
               </div>
+            </div>
 
+            <div class="row g-3 {{ $hasPlateOptions ? '' : 'd-none' }}" id="platePricingFields">
+              <div class="col-sm-6">
+                <div class="required">
+                  <div class="dish-label-row">
+                    <label for="half_plate_price" class="form-label">Half Plate Price</label>
+                  </div>
+                  <div class="input-group dish-input-group">
+                    <span class="input-group-text">₹</span>
+                    <input
+                      type="number"
+                      name="half_plate_price"
+                      id="half_plate_price"
+                      class="form-control dish-input"
+                      placeholder="80"
+                      value="{{ $halfPlateVal }}"
+                      step="0.01"
+                      min="0"
+                      max="999999.99"
+                      {{ $hasPlateOptions ? 'required' : 'disabled' }}
+                    >
+                  </div>
+                  <div id="half_plate_price-error-container" class="error"></div>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="required">
+                  <div class="dish-label-row">
+                    <label for="full_plate_price" class="form-label">Full Plate Price</label>
+                  </div>
+                  <div class="input-group dish-input-group">
+                    <span class="input-group-text">₹</span>
+                    <input
+                      type="number"
+                      name="full_plate_price"
+                      id="full_plate_price"
+                      class="form-control dish-input"
+                      placeholder="140"
+                      value="{{ $fullPlateVal }}"
+                      step="0.01"
+                      min="0"
+                      max="999999.99"
+                      {{ $hasPlateOptions ? 'required' : 'disabled' }}
+                    >
+                  </div>
+                  <div id="full_plate_price-error-container" class="error"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mt-1">
               <div class="col-12">
                 <div class="dish-savings-box" id="liveSavingsSummary">
                   <span><i class="ri-information-line me-1"></i>Enter regular price</span>
@@ -1387,13 +1466,40 @@
         updateLivePreview();
       });
 
+      function syncPlatePricingFields() {
+        const usePlates = $('#has_plate_options_switch').is(':checked');
+        $('#standardPricingFields').toggleClass('d-none', usePlates);
+        $('#platePricingFields').toggleClass('d-none', !usePlates);
+
+        $('#regular_price').prop('disabled', usePlates).prop('required', !usePlates);
+        $('#sale_price').prop('disabled', usePlates);
+        $('#half_plate_price').prop('disabled', !usePlates).prop('required', usePlates);
+        $('#full_plate_price').prop('disabled', !usePlates).prop('required', usePlates);
+
+        if (usePlates) {
+          $('#regular_price, #sale_price').removeClass('is-invalid is-valid');
+          $('#regular_price-error-container, #sale_price-error-container').empty();
+        } else {
+          $('#half_plate_price, #full_plate_price').removeClass('is-invalid is-valid');
+          $('#half_plate_price-error-container, #full_plate_price-error-container').empty();
+        }
+      }
+
+      $('#has_plate_options_switch').on('change', function () {
+        syncPlatePricingFields();
+        updateLivePreview();
+      });
+
       // Live pricing, savings & preview sync
       function updateLivePreview() {
         const dishName = ($('#product_name').val() || '').trim();
         const subtitle = ($('#subtitle').val() || '').trim();
         const desc = ($('#product_desc').val() || '').trim();
+        const usePlates = $('#has_plate_options_switch').is(':checked');
         const reg = parseFloat($('#regular_price').val());
         const sale = parseFloat($('#sale_price').val());
+        const halfPrice = parseFloat($('#half_plate_price').val());
+        const fullPrice = parseFloat($('#full_plate_price').val());
         const stock = parseInt($('#stock').val(), 10);
 
         const hasDistinctSubtitle = subtitle.length > 0 && subtitle.toLowerCase() !== dishName.toLowerCase();
@@ -1411,9 +1517,24 @@
 
         const hasReg = !isNaN(reg) && reg >= 0;
         const hasValidSale = hasReg && reg > 0 && !isNaN(sale) && sale >= 0 && sale < reg;
+        const hasHalf = !isNaN(halfPrice) && halfPrice >= 0;
+        const hasFull = !isNaN(fullPrice) && fullPrice >= 0;
         const isOutOfStock = !isNaN(stock) && stock < 1;
 
-        if (hasValidSale) {
+        if (usePlates) {
+          $badge.addClass('d-none').text('');
+          if (hasHalf || hasFull) {
+            const halfTxt = hasHalf ? formatInr(halfPrice) : '—';
+            const fullTxt = hasFull ? formatInr(fullPrice) : '—';
+            $savings.removeClass('has-discount').html(
+              `<span><i class="ri-restaurant-line me-1"></i>Plate Pricing Active</span><span>Half: ${halfTxt} &bull; Full: ${fullTxt}</span>`
+            );
+          } else {
+            $savings.removeClass('has-discount').html(
+              `<span><i class="ri-information-line me-1"></i>Enter Half &amp; Full Plate prices</span><span>—</span>`
+            );
+          }
+        } else if (hasValidSale) {
           const pct = Math.round(((reg - sale) / reg) * 100);
           const diff = reg - sale;
           $badge.text(pct + '% OFF').removeClass('d-none');
@@ -1440,7 +1561,14 @@
           $oldPrice.addClass('d-none').text('');
         } else {
           $cartDot.removeClass('d-none');
-          if (hasValidSale) {
+          if (usePlates) {
+            $cardBadge.addClass('d-none').text('');
+            const halfLabel = hasHalf ? `Half ${formatInr(halfPrice)}` : '';
+            const fullLabel = hasFull ? `Full ${formatInr(fullPrice)}` : '';
+            const combined = [halfLabel, fullLabel].filter(Boolean).join(' · ') || '₹0';
+            $finalPrice.attr('class', 'fw-bold text-dark small').text(combined);
+            $oldPrice.addClass('d-none').text('');
+          } else if (hasValidSale) {
             const pct = Math.round(((reg - sale) / reg) * 100);
             $cardBadge.attr('class', 'dish-live-badge').text(pct + '% Off');
             $finalPrice.attr('class', 'fw-bold text-dark fs-6').text(formatInr(sale));
@@ -1472,7 +1600,7 @@
         $('#previewCardImage').attr('src', primarySrc || fallbackPreviewSrc);
       }
 
-      $('#regular_price, #sale_price, #stock').on('input', function () {
+      $('#regular_price, #sale_price, #half_plate_price, #full_plate_price, #stock').on('input', function () {
         updateLivePreview();
       });
 
@@ -1741,8 +1869,10 @@
         rules: {
           product_name: { required: true, minlength: 2, maxlength: 100 },
           SKU: { required: true, maxlength: 100 },
-          regular_price: { required: true, number: true, min: 0 },
+          regular_price: { required: function () { return !$('#has_plate_options_switch').is(':checked'); }, number: true, min: 0 },
           sale_price: { number: true, min: 0, lteRegularPrice: true },
+          half_plate_price: { required: function () { return $('#has_plate_options_switch').is(':checked'); }, number: true, min: 0 },
+          full_plate_price: { required: function () { return $('#has_plate_options_switch').is(':checked'); }, number: true, min: 0 },
           stock: { required: true, digits: true, min: 0 },
           status: { required: true }
         },

@@ -437,7 +437,7 @@
     <thead>
       <tr>
         <th style="width: 5%; text-align: center;">#</th>
-        <th style="width: 43%; text-align: left;">Dish / Item</th>
+        <th style="width: 43%; text-align: left;">Dish Name</th>
         <th style="width: 14%; text-align: left;">SKU</th>
         <th style="width: 12%; text-align: right;">Unit Price</th>
         <th style="width: 8%; text-align: center;">Qty</th>
@@ -471,7 +471,7 @@
                   @endif
                   <td style="vertical-align: middle;">
                     <div style="font-weight: 700; color: #23140d;">
-                      {{ $productVariant->variant->name ?? ($productVariant->variant->product->name ?? 'Dish Item') }}
+                      {{ $productVariant->variant?->product?->name ?? ($productVariant->variant?->name ?? ($productVariant->sku ?? 'Dish Item')) }}@if(!empty($productVariant->plate_type)) ({{ ucfirst($productVariant->plate_type) }} Plate)@endif
                     </div>
                   </td>
                 </tr>

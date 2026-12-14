@@ -556,7 +556,7 @@ class CheckoutService
 
     foreach ($cartItems as $item) {
       $variant = $item->productVariant;
-      $promo = findSalePrice($variant->id);
+      $promo = findSalePrice($variant->id, $item->plate_type ?? null);
       $price = $promo['regular_price_true'] ? $promo['regular_price'] : $promo['display_price'];
 
       $subtotal += $price * $item->quantity;
@@ -647,7 +647,7 @@ class CheckoutService
       }
 
       $variant = $item->productVariant;
-      $promo = findSalePrice($variant->id);
+      $promo = findSalePrice($variant->id, $item->plate_type ?? null);
       $sellPrice = $promo['regular_price_true'] ? $promo['regular_price'] : $promo['display_price'];
       $promotionId = $promo['regular_price_true'] ? null : $promo['promotion_id'] ?? null;
 
@@ -657,6 +657,7 @@ class CheckoutService
         'variant_id' => $item->product_variant_id,
         'sku' => $variant->sku,
         'quantity' => $item->quantity,
+        'plate_type' => $item->plate_type ?? null,
         'promotion_id' => $promotionId,
         'regular_price' => $promo['regular_price'],
         'sell_price' => $sellPrice,

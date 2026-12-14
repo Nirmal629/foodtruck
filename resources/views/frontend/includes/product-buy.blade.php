@@ -84,7 +84,9 @@
   <!-- Price Card -->
   @if ($productVariant->inventory?->quantity > 0)
     @php
-      $promo = findSalePrice($productVariant->id);
+      $hasPlateOptions = $productVariant->hasPlatePricing();
+      $defaultPlate = $hasPlateOptions ? ($productVariant->half_plate_price !== null ? 'half' : 'full') : '';
+      $promo = findSalePrice($productVariant->id, $hasPlateOptions ? $defaultPlate : null);
       $displayPrice = $promo['display_price'];
       $regularPrice = $promo['regular_price'];
       $specialPrice = $promo['special_price'];
@@ -92,7 +94,10 @@
 
     <div class="modern-price-card">
       <div class="d-flex align-items-baseline gap-3 flex-wrap">
-        @if ($promo['regular_price_true'] == true)
+        @if ($hasPlateOptions)
+          <span class="modern-current-price" id="detailActivePlatePrice">{{ displayPrice($displayPrice) }}</span>
+          <span class="text-muted font13 fw-semibold" id="detailActivePlateLabel">({{ ucfirst($defaultPlate) }} Plate)</span>
+        @elseif ($promo['regular_price_true'] == true)
           <span class="modern-current-price">{{ displayPrice($regularPrice) }}</span>
         @else
           <span class="modern-current-price">{{ displayPrice($displayPrice) }}</span>
@@ -100,6 +105,33 @@
           <span class="modern-discount-badge">{{ $promo['display_discount'] }} OFF</span>
         @endif
       </div>
+
+      @if ($hasPlateOptions)
+        <div class="d-flex align-items-center gap-2 flex-wrap mt-3 js-detail-plate-group">
+          @if ($productVariant->half_plate_price !== null)
+            <button
+              type="button"
+              class="btn btn-sm js-detail-plate-btn {{ $defaultPlate === 'half' ? 'active' : '' }}"
+              data-plate="half"
+              data-price-text="{{ displayPrice($productVariant->half_plate_price) }}"
+              style="padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'half' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'half' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
+            >
+              Half Plate — {{ displayPrice($productVariant->half_plate_price) }}
+            </button>
+          @endif
+          @if ($productVariant->full_plate_price !== null)
+            <button
+              type="button"
+              class="btn btn-sm js-detail-plate-btn {{ $defaultPlate === 'full' ? 'active' : '' }}"
+              data-plate="full"
+              data-price-text="{{ displayPrice($productVariant->full_plate_price) }}"
+              style="padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'full' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'full' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
+            >
+              Full Plate — {{ displayPrice($productVariant->full_plate_price) }}
+            </button>
+          @endif
+        </div>
+      @endif
 
       @if ($specialPrice)
         <span class="special-offer-pill">Special Offer</span>
@@ -185,6 +217,7 @@
         @csrf
         <input type="hidden" name="product_variant_id" value="{{ Hashids::encode($productVariant->id) }}">
         <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="plate_type" class="js-detail-plate-input" value="{{ $defaultPlate ?? '' }}">
         <input type="hidden" name="is_saved_for_later" value="0">
         <input type="hidden" name="action" value="add_to_cart">
       </form>
@@ -211,6 +244,7 @@
         @csrf
         <input type="hidden" name="product_variant_id" value="{{ Hashids::encode($productVariant->id) }}">
         <input type="hidden" name="quantity" value="1">
+        <input type="hidden" name="plate_type" class="js-detail-plate-input" value="{{ $defaultPlate ?? '' }}">
         <input type="hidden" name="is_saved_for_later" value="0">
         <input type="hidden" name="action" value="buy_now">
       </form>

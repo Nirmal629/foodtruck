@@ -13,6 +13,7 @@ class Cart extends Model
     'user_id',
     'product_variant_id',
     'quantity',
+    'plate_type',
     'is_saved_for_later',
     'status',
     'created_by',

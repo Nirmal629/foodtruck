@@ -16,6 +16,7 @@ class OrderProduct extends Model
     'order_item_uid',
     'variant_id',
     'quantity',
+    'plate_type',
     'promotion_id',
     'sku',
     'regular_price',

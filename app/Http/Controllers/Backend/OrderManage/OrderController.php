@@ -80,20 +80,16 @@ class OrderController extends Controller
     return response()->json(['reply' => $reply]);
   }
   /**
-   * Generate and stream the invoice PDF for printing.
+   * Render the short shop-owner print receipt for admin.
    *
    * @param int $id Order ID
-   * @return \Illuminate\Http\Response
+   * @return \Illuminate\Contracts\View\View
    */
-  public function printInvoice($id)
+  public function printInvoice($id): View
   {
-    $pdf = $this->generateInvoicePdf($id, [
-      'paper' => 'A4',
-      'orientation' => 'portrait',
-      'dpi' => 96,
-    ]);
+    $order = $this->getOrder($id);
 
-    return $pdf->stream('Invoice-' . $this->getOrder($id)->order_number . '.pdf');
+    return view('backend.pages.order-manage.orders.print-invoice-shop', compact('order'));
   }
 
   /**
@@ -105,6 +101,7 @@ class OrderController extends Controller
   private function getOrder($id)
   {
     return Order::with([
+      'orderProducts.variant.product',
       'orderProducts.variant.images' => function ($query) {
         $query->where('is_default', 1);
       },

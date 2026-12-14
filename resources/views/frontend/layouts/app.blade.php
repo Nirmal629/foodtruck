@@ -633,6 +633,56 @@
         }
       });
     })();
+
+    // Half / Full Plate selector sync on product cards and product details
+    $(document).on('click', '.js-card-plate-btn', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const $btn = $(this);
+      const $group = $btn.closest('.js-card-plate-group');
+      const plate = $btn.data('plate');
+      const formId = $group.data('form-id');
+
+      $group.find('.js-card-plate-btn').each(function() {
+        const $item = $(this);
+        const active = $item.is($btn);
+        $item.toggleClass('active', active);
+        $item.css({
+          background: active ? '#ec6100' : '#fff7ed',
+          color: active ? '#ffffff' : '#9a3412'
+        });
+      });
+
+      if (formId) {
+        $('#' + formId).find('input[name="plate_type"]').val(plate);
+      }
+    });
+
+    $(document).on('click', '.js-detail-plate-btn', function(e) {
+      e.preventDefault();
+      const $btn = $(this);
+      const $group = $btn.closest('.js-detail-plate-group');
+      const plate = $btn.data('plate');
+      const priceText = $btn.data('price-text');
+
+      $group.find('.js-detail-plate-btn').each(function() {
+        const $item = $(this);
+        const active = $item.is($btn);
+        $item.toggleClass('active', active);
+        $item.css({
+          background: active ? '#ec6100' : '#fff7ed',
+          color: active ? '#ffffff' : '#9a3412'
+        });
+      });
+
+      if (priceText) {
+        $('#detailActivePlatePrice').text(priceText);
+      }
+      if (plate) {
+        $('#detailActivePlateLabel').text('(' + plate.charAt(0).toUpperCase() + plate.slice(1) + ' Plate)');
+        $('.js-detail-plate-input').val(plate);
+      }
+    });
   </script>
 
 </body>

@@ -40,6 +40,7 @@ class CartService
         ->map(fn($item) => (object) [
           'product_variant_id' => $item['product_variant_id'],
           'quantity' => $item['quantity'],
+          'plate_type' => $item['plate_type'] ?? null,
           'productVariant' => $variants[$item['product_variant_id']] ?? null,
         ]);
 
@@ -48,6 +49,7 @@ class CartService
         ->map(fn($item) => (object) [
           'product_variant_id' => $item['product_variant_id'],
           'quantity' => $item['quantity'],
+          'plate_type' => $item['plate_type'] ?? null,
           'productVariant' => $variants[$item['product_variant_id']] ?? null,
         ]);
     }
@@ -142,7 +144,15 @@ class CartService
     $variantId = $data['product_variant_id'];
     $quantity = $data['quantity'];
     $isSavedForLater = $data['is_saved_for_later'] ?? false;
-    $variantName = Str::limit(ProductVariant::find($variantId)->name ?? 'Item', 50, '');
+    $variantModel = ProductVariant::find($variantId);
+    $variantName = Str::limit($variantModel?->name ?? 'Item', 50, '');
+    $plateType = null;
+    if ($variantModel && $variantModel->hasPlatePricing()) {
+      $requestedPlate = strtolower((string) ($data['plate_type'] ?? ''));
+      $plateType = in_array($requestedPlate, ['half', 'full'], true)
+        ? $requestedPlate
+        : ($variantModel->half_plate_price !== null ? 'half' : 'full');
+    }
     $isInWishlist = isInCart($data['product_variant_id'], $data['is_saved_for_later']);
     //dd($isInWishlist, $variantName);
     if ($isInWishlist && $action !== 'buy_now') {
@@ -171,6 +181,7 @@ class CartService
         $guestCart[] = [
           'product_variant_id' => $variantId,
           'quantity' => $quantity,
+          'plate_type' => $plateType,
           'is_saved_for_later' => $isSavedForLater
         ];
       }
@@ -193,6 +204,7 @@ class CartService
         'quantity' => $cartItem->is_saved_for_later === $isSavedForLater
           ? $cartItem->quantity + $quantity
           : $quantity,
+        'plate_type' => $plateType,
         'is_saved_for_later' => $isSavedForLater,
         'updated_by' => $userId
       ])->save();
@@ -201,6 +213,7 @@ class CartService
         'user_id' => $userId,
         'product_variant_id' => $variantId,
         'quantity' => $quantity,
+        'plate_type' => $plateType,
         'is_saved_for_later' => $isSavedForLater,
         'created_by' => $userId,
         'updated_by' => $userId

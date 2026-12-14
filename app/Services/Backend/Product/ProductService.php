@@ -40,8 +40,11 @@ class ProductService extends BaseFormService
     return [
       ...$base,
       'primaryVariant' => new ProductVariant([
-        'regular_price' => '',
-        'sale_price'    => '',
+        'regular_price'     => '',
+        'sale_price'        => '',
+        'has_plate_options' => false,
+        'half_plate_price'  => '',
+        'full_plate_price'  => '',
       ]),
       'inventory'      => new Inventory([
         'quantity'             => 100,
@@ -149,31 +152,48 @@ class ProductService extends BaseFormService
 
         $subtitle = trim((string) $request->input('subtitle', ''));
         $variantName = $subtitle !== '' ? $subtitle : $name;
-        $regularPrice = round((float) $request->input('regular_price', 0), 2);
-        $rawSale = $request->input('sale_price');
-        $salePrice = ($rawSale !== null && $rawSale !== '') ? round((float) $rawSale, 2) : null;
+        $hasPlateOptions = $request->boolean('has_plate_options') ? 1 : 0;
+
+        if ($hasPlateOptions === 1) {
+          $halfPlatePrice = round((float) $request->input('half_plate_price', 0), 2);
+          $fullPlatePrice = round((float) $request->input('full_plate_price', 0), 2);
+          $regularPrice = $fullPlatePrice > 0 ? $fullPlatePrice : $halfPlatePrice;
+          $salePrice = null;
+        } else {
+          $halfPlatePrice = null;
+          $fullPlatePrice = null;
+          $regularPrice = round((float) $request->input('regular_price', 0), 2);
+          $rawSale = $request->input('sale_price');
+          $salePrice = ($rawSale !== null && $rawSale !== '') ? round((float) $rawSale, 2) : null;
+        }
 
         $variant = $existingProduct?->primaryVariant;
         if ($variant) {
           $variant->fill([
-            'name'          => $variantName,
-            'sku'           => $sku,
-            'regular_price' => $regularPrice,
-            'sale_price'    => $salePrice,
-            'status'        => $status,
-            'updated_by'    => $adminId,
+            'name'              => $variantName,
+            'sku'               => $sku,
+            'regular_price'     => $regularPrice,
+            'sale_price'        => $salePrice,
+            'has_plate_options' => $hasPlateOptions,
+            'half_plate_price'  => $halfPlatePrice,
+            'full_plate_price'  => $fullPlatePrice,
+            'status'            => $status,
+            'updated_by'        => $adminId,
           ]);
           $variant->save();
         } else {
           $variant = ProductVariant::create([
-            'product_id'    => $product->id,
-            'name'          => $variantName,
-            'sku'           => $sku,
-            'regular_price' => $regularPrice,
-            'sale_price'    => $salePrice,
-            'status'        => $status,
-            'created_by'    => $adminId,
-            'updated_by'    => $adminId,
+            'product_id'        => $product->id,
+            'name'              => $variantName,
+            'sku'               => $sku,
+            'regular_price'     => $regularPrice,
+            'sale_price'        => $salePrice,
+            'has_plate_options' => $hasPlateOptions,
+            'half_plate_price'  => $halfPlatePrice,
+            'full_plate_price'  => $fullPlatePrice,
+            'status'            => $status,
+            'created_by'        => $adminId,
+            'updated_by'        => $adminId,
           ]);
         }
 

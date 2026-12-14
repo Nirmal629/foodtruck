@@ -20,6 +20,7 @@ class AddtoCartRequest extends BaseRequest
     return [
       'product_variant_id' => 'required|exists:product_variants,id',
       'quantity' => 'required|integer|min:1',
+      'plate_type' => 'nullable|string|in:half,full',
       'is_saved_for_later' => 'sometimes|boolean'
     ];
   }

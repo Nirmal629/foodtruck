@@ -64,7 +64,7 @@ if (!function_exists('convertDateNew')) {
 }
 
 if (!function_exists('findSalePrice')) {
-  function findSalePrice($variantID)
+  function findSalePrice($variantID, ?string $plateType = null)
   {
     if (!is_numeric($variantID) || $variantID <= 0) {
       throw new InvalidArgumentException('Invalid variant ID');
@@ -72,6 +72,26 @@ if (!function_exists('findSalePrice')) {
 
     $variant = ProductVariant::find($variantID);
     if (!$variant) return null;
+
+    if ($variant->hasPlatePricing()) {
+      $resolvedPlate = in_array(strtolower((string) $plateType), ['half', 'full'], true)
+        ? strtolower((string) $plateType)
+        : ($variant->half_plate_price !== null ? 'half' : 'full');
+      $platePrice = $variant->getPlatePrice($resolvedPlate);
+
+      return [
+        'display_price'      => $platePrice,
+        'display_discount'   => null,
+        'regular_price'      => $platePrice,
+        'promotion_id'       => null,
+        'special_price'      => false,
+        'regular_price_true' => true,
+        'has_plate_options'  => true,
+        'plate_type'         => $resolvedPlate,
+        'half_plate_price'   => $variant->half_plate_price !== null ? round((float) $variant->half_plate_price, 2) : null,
+        'full_plate_price'   => $variant->full_plate_price !== null ? round((float) $variant->full_plate_price, 2) : null,
+      ];
+    }
 
     $now = now();
     $regular = (float) $variant->regular_price;
@@ -140,8 +160,12 @@ if (!function_exists('findSalePrice')) {
       'display_discount'    => $displayDiscount,
       'regular_price'       => $regular,
       'promotion_id'        => $promotionId,
-      'special_price'        => !empty($promotionId) &&  $promotionId ? true : false,
+      'special_price'       => !empty($promotionId) && $promotionId ? true : false,
       'regular_price_true'  => $displayPrice === $regular,
+      'has_plate_options'   => false,
+      'plate_type'          => null,
+      'half_plate_price'    => null,
+      'full_plate_price'    => null,
     ];
   }
 
