@@ -17,9 +17,10 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
   Route::get('/auth/google', 'redirectToGoogle')->name('auth.google');
   Route::get('/auth/google/callback', 'handleGoogleCallback');
 
-  // Register
+  // Register & Email OTP Verification
   Route::get('/register', 'showRegisterForm')->name('register');
   Route::post('/register', 'register');
+  Route::get('/verify-email', 'showVerifyEmailForm')->name('verify.email.form');
 
   // Password Reset
   Route::get('/forgot-password', 'showForgotPasswordForm')->name('password.request');

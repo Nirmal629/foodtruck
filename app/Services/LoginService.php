@@ -89,7 +89,7 @@ class LoginService
 
 
 
-  public static function sendEmailOTP($user, $hash = null): void
+  public static function sendEmailOTP($user, $hash = null, string $purpose = 'login'): void
   {
     if ($hash) {
       self::verifyHash($hash);
@@ -100,28 +100,30 @@ class LoginService
       $user = User::find($uid);
     }
 
-    // 🔹 Per-user rate limit: max 3 OTPs per 60s
+    // Per-user rate limit: max 3 OTPs per 60s
     $cacheKey = "otp_request_count_user_{$user->id}";
     $requestCount = Cache::get($cacheKey, 0);
 
     if ($requestCount >= 3) {
-      // Too many requests → abort with JSON
       abort(response()->json([
         'success' => false,
         'message' => __('response.otp.error.too_many_requests', ['seconds' => 60]),
       ], 429));
     }
 
-    // Increase request count, reset after 60 seconds
     Cache::put($cacheKey, $requestCount + 1, 60);
 
-    // 🔹 Generate OTP
-    $otp = rand(100000, 999999);
+    // Generate cryptographically random 6-digit OTP
+    $otp = (string) random_int(100000, 999999);
 
     // Save OTP in DB
     Verification::updateOrCreate(
       ['user_id' => $user->id],
-      ['email_otp' => $otp]
+      [
+        'email_otp'  => $otp,
+        'ip_address' => request()?->ip(),
+        'user_agent' => request()?->userAgent(),
+      ]
     );
 
     // Resolve registered customer name (avoiding "Guest")
@@ -131,14 +133,34 @@ class LoginService
         ? trim($user->first_name . ' ' . ($user->last_name ?? ''))
         : null);
 
-    // Send email
-    $subject = 'Your OTP Code';
+    $brandName = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+    $subject = $purpose === 'registration'
+      ? "Verify Your Email - {$brandName}"
+      : "Your OTP Code - {$brandName}";
     $template = 'emails.otp';
     $params = [
-      'name' => $customerName,
-      'otp'  => $otp,
+      'name'          => $customerName,
+      'otp'           => $otp,
+      'purpose'       => $purpose,
+      'expiryMinutes' => (int) config('app.otp_expiry', 10),
     ];
 
-    app('EmailService')->sendEmail($user->email, $subject, $template, $params, [], []);
+    $email = $user->email;
+    dispatch(static function () use ($email, $subject, $template, $params, $otp) {
+      try {
+        if (app()->bound('EmailService')) {
+          app('EmailService')->sendEmail($email, $subject, $template, $params, [], []);
+        } else {
+          Mail::send($template, $params, static function ($message) use ($email, $subject) {
+            $message->to($email)->subject($subject);
+          });
+        }
+      } catch (\Throwable $e) {
+        Log::warning("OTP email sending failed for {$email}: " . $e->getMessage());
+        if (app()->environment('local')) {
+          Log::info("Local fallback OTP for {$email}: {$otp}");
+        }
+      }
+    })->afterResponse();
   }
 }

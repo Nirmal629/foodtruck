@@ -134,6 +134,10 @@
                               {{ \Carbon\Carbon::parse($latestStatusLog->created_at)->format('D, j M') }}</div>
                             <div class="date font14 c--gry">
                               {{ '#' . $order['order_number'] }}</div>
+                            @include('frontend.includes.order-eta-badge', [
+                              'status' => $currentStatus,
+                              'estimatedDeliveryAt' => $order['estimated_delivery_at'] ?? null,
+                            ])
                           </div>
 
                         </div>
@@ -561,5 +565,6 @@
       });
     });
   </script>
+  @include('frontend.includes.order-eta-script')
   <script src="https://unpkg.com/ionicons@4.2.4/dist/ionicons.js"></script>
 @endpush

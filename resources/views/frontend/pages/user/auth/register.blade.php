@@ -31,7 +31,7 @@
             <div class="commonforms" id="signup">
               <div class="righthead">
                 <h3 class="font25">Let’s Get You Started!</h3>
-                <p class="c--menuc">Register in seconds and start exploring amazing collections.</p>
+                <p class="c--menuc">Register in seconds and verify your email to start ordering.</p>
               </div>
 
               <form id="registerForm" class="allForm" method="POST" action="{{ route('register') }}" autocomplete="off">
@@ -86,7 +86,7 @@
                   </label>
                 </div>
 
-                <button type="submit" class="btn btn-dark w-100 btn-auth-submit">Create Account</button>
+                <button type="submit" class="btn btn-dark w-100 btn-auth-submit">Continue &amp; Verify Email</button>
 
                 <!-- <div class="auth-divider">
                   <span>or continue with</span>
@@ -241,18 +241,18 @@
           method: 'POST',
           data: formData,
           beforeSend: function() {
-            form.find('button[type="submit"]').prop('disabled', true).text('Registering...');
+            form.find('button[type="submit"]').prop('disabled', true).text('Sending OTP...');
             form.find('.form-field').removeClass('is-invalid');
             form.find('.msg-error').text('');
           },
           success: function(res) {
             if (res && res.success) {
-              iziNotify("", res.message || 'Registration successful! Redirecting...', "success");
+              iziNotify("OTP Sent!", res.message || 'Please check your email for the 6-digit verification code.', "success");
               setTimeout(() => {
-                window.location.href = res.redirect || "{{ route('category.list') }}";
-              }, 1000);
+                window.location.href = res.redirect || "{{ route('verify.email.form') }}";
+              }, 700);
             } else {
-              form.find('button[type="submit"]').prop('disabled', false).text('Create Account');
+              form.find('button[type="submit"]').prop('disabled', false).text('Continue & Verify Email');
               iziNotify("Oops!", (res && res.message) ? res.message : 'Registration failed. Please check your details.', "error");
             }
           },
@@ -261,7 +261,6 @@
             let errors = (response && response.errors) ? response.errors : {};
             let message = (response && response.message) ? response.message : 'Something went wrong. Please try again.';
 
-            // Show only the first error
             let firstField = Object.keys(errors)[0];
             if (firstField && errors[firstField][0]) {
               iziNotify("Oops!", errors[firstField][0], "error");
@@ -280,7 +279,7 @@
               }
             }
 
-            form.find('button[type="submit"]').prop('disabled', false).text('Create Account');
+            form.find('button[type="submit"]').prop('disabled', false).text('Continue & Verify Email');
           }
         });
       });

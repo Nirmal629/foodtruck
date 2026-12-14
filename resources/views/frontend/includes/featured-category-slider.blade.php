@@ -78,7 +78,7 @@
                 </div>
                 <a class="details_link" href="{{ route('category.list') }}">
                   <div class="image-container">
-                    <img src="{{ asset($dish['img']) }}" class="active product-image" alt="{{ $dish['title'] }}" style="object-fit: cover;">
+                    <img src="{{ asset($dish['img']) }}" class="active product-image" alt="{{ $dish['title'] }}">
                   </div>
                 </a>
               </div>

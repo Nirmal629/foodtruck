@@ -8166,7 +8166,7 @@ fieldset:disabled .btn {
   }
 }
 
-@media (max-width: 575.98px) {
+/* @media {
   .offcanvas-sm.offcanvas-top {
     top: 0;
     right: 0;
@@ -8177,7 +8177,7 @@ fieldset:disabled .btn {
     -webkit-transform: translateY(-100%);
     transform: translateY(-100%);
   }
-}
+} */
 
 @media (max-width: 575.98px) {
   .offcanvas-sm.offcanvas-bottom {

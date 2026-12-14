@@ -161,7 +161,7 @@
                 <thead>
                   <tr>
                     <th>Image</th>
-                    <th>Item</th>
+                    <th>Dish Name</th>
                     <th>Product Code</th>
                     <th class="text-end">Price</th>
                     <th class="text-center">Qty</th>
@@ -173,6 +173,11 @@
                   @if ($order->orderProducts->count() > 0)
                     @foreach ($order->orderProducts as $productVariant)
                       @php
+                        $dishName = $productVariant->variant?->product?->name
+                          ?? ($productVariant->variant?->name ?? ($productVariant->sku ?? 'N/A'));
+                        if (!empty($productVariant->plate_type)) {
+                          $dishName .= ' (' . ucfirst($productVariant->plate_type) . ' Plate)';
+                        }
                         $defaultImage = $productVariant->variant?->images?->first()?->gallery?->file_name ?? null;
                         $thumbUrl = $defaultImage && file_exists(public_path('uploads/media/products/images/thumbnail/' . $defaultImage))
                           ? asset('public/uploads/media/products/images/thumbnail/' . $defaultImage)
@@ -181,10 +186,10 @@
                       @endphp
                       <tr>
                         <td>
-                          <img src="{{ $thumbUrl }}" alt="{{ $productVariant->variant?->name ?? 'Dish' }}" class="order-item-thumb" />
+                          <img src="{{ $thumbUrl }}" alt="{{ $dishName }}" class="order-item-thumb" />
                         </td>
                         <td class="fw-semibold">
-                          {{ $productVariant->variant?->name ?? 'N/A' }}
+                          {{ $dishName }}
                         </td>
                         <td>
                           <code class="order-sku-code">{{ $productVariant->variant?->sku ?? 'N/A' }}</code>

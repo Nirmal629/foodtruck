@@ -3,7 +3,7 @@
     @foreach ($items as $item)
       @php
         $variant = $item->productVariant;
-        $promo = findSalePrice($variant->id);
+        $promo = findSalePrice($variant->id, $item->plate_type ?? null);
         $displayPrice = $promo['display_price'];
         $regularPrice = $promo['regular_price'];
         $discount = $promo['display_discount'];
@@ -29,7 +29,12 @@
           <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div class="product_name_category">
               <a style="all: unset; cursor: pointer;" href="{{ route('product.show', $item->productVariant->sku) }}">
-                <h5>{{ $item->productVariant->name ?? '' }}</h5>
+                <h5>
+                  {{ $item->productVariant->name ?? '' }}
+                  @if (!empty($item->plate_type))
+                    <span class="badge bg-warning-subtle text-dark ms-1" style="font-size: 11px;">{{ ucfirst($item->plate_type) }} Plate</span>
+                  @endif
+                </h5>
               </a>
               @if(!empty($item->productVariant->sku))
                 <span class="text-muted font12">SKU: {{ $item->productVariant->sku }}</span>

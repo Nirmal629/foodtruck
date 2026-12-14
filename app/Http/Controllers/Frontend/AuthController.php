@@ -36,6 +36,27 @@ class AuthController extends Controller
     return view('frontend.pages.user.auth.register', $data);
   }
 
+  public function showVerifyEmailForm(): View|RedirectResponse
+  {
+    $sessionUserId = session('user_id');
+    if (!$sessionUserId) {
+      return redirect()->route('register')->with('error', 'Please register first to verify your email.');
+    }
+
+    $decoded = Hashids::decode((string) $sessionUserId);
+    $user = !empty($decoded[0]) ? User::find($decoded[0]) : null;
+    if (!$user) {
+      session()->forget(['user_id', 'otp_pending_email']);
+      return redirect()->route('register')->with('error', 'Verification session expired. Please register again.');
+    }
+
+    return view('frontend.pages.user.auth.verify-email', [
+      'title'             => 'Verify Your Email',
+      'pendingEmail'      => session('otp_pending_email', $user->email),
+      'login_page_banner' => $this->bannerService->getBanner('login_page_banner', true),
+    ]);
+  }
+
   public function showLoginRegisterForm(): View
   {
     $data = [];
@@ -58,24 +79,74 @@ class AuthController extends Controller
 
   public function verifyotp(OtpRequest $request): JsonResponse
   {
-    $userID = session('user_id');
-    if (!$userID)
-      return response()->json(['success' => false, 'message' => __('response.not_found', ['item' => 'User'])]);
+    $sessionUserId = session('user_id');
+    if (!$sessionUserId) {
+      return response()->json([
+        'success' => false,
+        'message' => 'Your verification session expired. Please register again.',
+      ], 422);
+    }
 
-    $userID = Hashids::decode($userID)[0];
-    $verification = Verification::where('user_id', $userID)->where('email_otp', $request->otp)->first();
+    $decoded = Hashids::decode((string) $sessionUserId);
+    $userID = $decoded[0] ?? null;
+    if (!$userID) {
+      return response()->json([
+        'success' => false,
+        'message' => __('response.not_found', ['item' => 'User']),
+      ], 404);
+    }
 
-    if (!$verification)
-      return response()->json(['success' => false, 'message' => __('response.otp.error.invalid')]);
+    $verification = Verification::where('user_id', $userID)
+      ->where('email_otp', $request->otp)
+      ->first();
 
-    if ($verification->updated_at->addMinutes(config('app.otp_expiry', 5)) < now())
-      return response()->json(['success' => false, 'message' => __('response.otp.error.expired')]);
+    if (!$verification) {
+      return response()->json([
+        'success' => false,
+        'message' => __('response.otp.error.invalid'),
+      ], 422);
+    }
+
+    if ($verification->updated_at->addMinutes((int) config('app.otp_expiry', 10)) < now()) {
+      return response()->json([
+        'success' => false,
+        'message' => __('response.otp.error.expired'),
+      ], 422);
+    }
 
     $verification->update(['email_otp' => null]);
-    session()->forget('user_id');
-    Auth::loginUsingId($userID);
+
+    $user = User::find($userID);
+    if (!$user) {
+      return response()->json([
+        'success' => false,
+        'message' => __('response.not_found', ['item' => 'User']),
+      ], 404);
+    }
+
+    $isNewRegistrationVerification = empty($user->email_verified_at);
+    $user->forceFill([
+      'email_verified_at' => $user->email_verified_at ?? now(),
+      'status'            => 1,
+    ])->save();
+
+    session()->forget(['user_id', 'otp_pending_email']);
+    Auth::guard('web')->login($user);
     UserActivity::insertAgentActivity($this->getUserAgent($request));
     $this->syncGuestCartToUser();
+
+    if ($isNewRegistrationVerification) {
+      $brandName = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+      dispatch(static function () use ($user, $brandName) {
+        try {
+          if (app()->bound('EmailService')) {
+            app('EmailService')->sendEmail($user->email, "Welcome to {$brandName}!", 'emails.frontend.welcome', ['user' => $user], [], []);
+          }
+        } catch (\Throwable $e) {
+          Log::warning("Failed to send welcome email to {$user->email}: " . $e->getMessage());
+        }
+      })->afterResponse();
+    }
 
     // Used to set location pincode after OTP verification
     if (session()->has('user_pincode')) {
@@ -93,34 +164,39 @@ class AuthController extends Controller
 
     session(['user_addresses' => Auth::user()->addresses]);
 
-    $redirectUrl = route('category.list');
+    $redirectUrl = session('intended_url') ?: route('category.list');
 
     return response()->json([
       'success' => true,
-      'message' => __('response.otp.success.verified'),
+      'message' => 'Email verified successfully! Welcome aboard.',
       'redirect' => $redirectUrl
     ]);
   }
 
   /**
-   * Handle user registration.
+   * Handle user registration (step 1: save pending account & send email OTP).
    */
   public function register(RegisterRequest $request, AuthService $authService): JsonResponse
   {
     try {
       $user = $authService->register($request->validated());
 
-      Auth::guard('web')->login($user);
+      session([
+        'user_id'           => Hashids::encode($user->id),
+        'otp_pending_email' => $user->email,
+      ]);
 
-      $this->syncGuestCartToUser();
-
-      $redirectUrl = route('category.list');
+      LoginService::sendEmailOTP($user, null, 'registration');
 
       return response()->json([
-        'success' => true,
-        'message' => 'Welcome! Your account has been created.',
-        'redirect' => $redirectUrl,
+        'success'      => true,
+        'requires_otp' => true,
+        'email'        => $user->email,
+        'redirect'     => route('verify.email.form'),
+        'message'      => 'A 6-digit verification code has been sent to your email.',
       ]);
+    } catch (\Illuminate\Http\Exceptions\HttpResponseException $e) {
+      return $e->getResponse();
     } catch (\Illuminate\Validation\ValidationException $e) {
       $errors = $e->errors();
       $firstError = collect($errors)->flatten()->first() ?? 'Registration failed.';
@@ -207,6 +283,8 @@ class AuthController extends Controller
         'message' => 'Logged in successfully! Redirecting...',
         'redirect' => $redirectUrl,
       ]);
+    } catch (\Illuminate\Http\Exceptions\HttpResponseException $e) {
+      return $e->getResponse();
     } catch (\Illuminate\Validation\ValidationException $e) {
       $errors = $e->errors();
       $firstError = collect($errors)->flatten()->first() ?? 'Invalid email or password.';
@@ -226,20 +304,36 @@ class AuthController extends Controller
 
   public function resendotp(Request $request): JsonResponse
   {
-    $user = User::where('email', $request->email)->first();
+    $user = null;
+    $sessionUserId = session('user_id');
+    if ($sessionUserId) {
+      $decoded = Hashids::decode((string) $sessionUserId);
+      if (!empty($decoded[0])) {
+        $user = User::find($decoded[0]);
+      }
+    }
+
+    if (!$user && $request->filled('email')) {
+      $user = User::where('email', strtolower(trim((string) $request->email)))->first();
+    }
 
     if (!$user) {
       return response()->json([
         'success' => false,
-        'message' => 'User not found.',
+        'message' => 'User session not found. Please submit registration again.',
       ], 404);
     }
 
-    LoginService::sendEmailOTP($user);
+    session([
+      'user_id'           => Hashids::encode($user->id),
+      'otp_pending_email' => $user->email,
+    ]);
+
+    LoginService::sendEmailOTP($user, null, 'registration');
 
     return response()->json([
       'success' => true,
-      'message' => 'OTP resent successfully.',
+      'message' => 'A new 6-digit verification code has been sent to your email.',
     ]);
   }
 

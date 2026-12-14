@@ -70,7 +70,7 @@ class CategoryController extends Controller
   {
     $actualSlug = $child_slug ? $child_slug : $slug;
     $parentSlug = $child_slug ? $slug : null;
-    
+
     $category = $this->categoryService->getCategory($actualSlug, $parentSlug);
 
     if (! $category) {

@@ -14,6 +14,9 @@ class ProductVariant extends Model
     'name',
     'regular_price',
     'sale_price',
+    'has_plate_options',
+    'half_plate_price',
+    'full_plate_price',
     'sku',
     'sale_start_date',
     'sale_end_date',
@@ -25,7 +28,33 @@ class ProductVariant extends Model
 
   protected $casts = [
     'attribute_details' => 'array',
+    'has_plate_options' => 'boolean',
   ];
+
+  public function hasPlatePricing(): bool
+  {
+    return (bool) ($this->has_plate_options ?? false)
+      && ($this->half_plate_price !== null || $this->full_plate_price !== null);
+  }
+
+  public function getPlatePrice(?string $plateType = null): float
+  {
+    $plate = strtolower((string) $plateType);
+    if ($plate === 'half' && $this->half_plate_price !== null) {
+      return round((float) $this->half_plate_price, 2);
+    }
+    if ($plate === 'full' && $this->full_plate_price !== null) {
+      return round((float) $this->full_plate_price, 2);
+    }
+    if ($this->half_plate_price !== null) {
+      return round((float) $this->half_plate_price, 2);
+    }
+    if ($this->full_plate_price !== null) {
+      return round((float) $this->full_plate_price, 2);
+    }
+
+    return round((float) ($this->sale_price ?? $this->regular_price ?? 0), 2);
+  }
 
   protected static function booted(): void
   {

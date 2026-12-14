@@ -52,6 +52,7 @@
                     <div class="home-menu-price">
                       {{ $menuItem->formatPrice($currencyMeta['symbol'], $currencyMeta['position']) }}
                     </div>
+
                   </div>
                 </article>
               </div>
@@ -189,7 +190,7 @@
     align-items: center;
     text-align: center;
     padding: 16px 10px 16px;
-    border-radius: 22px;
+    border-radius: 5px;
     background: rgba(255, 255, 255, 0.78);
     border: 1px solid rgba(236, 97, 0, 0.11);
     box-shadow: 0 8px 20px -10px rgba(42, 24, 16, 0.1);
@@ -526,24 +527,28 @@
           clickable: true,
         },
         breakpoints: {
+           320: {
+            slidesPerView: 1,
+            spaceBetween: 12,
+          },
           480: {
-            slidesPerView: 3,
+            slidesPerView: 2,
             spaceBetween: 12,
           },
           768: {
-            slidesPerView: 4,
+            slidesPerView: 3,
             spaceBetween: 14,
           },
           992: {
-            slidesPerView: 6,
+            slidesPerView: 4,
             spaceBetween: 12,
           },
           1200: {
-            slidesPerView: 6,
+            slidesPerView: 5,
             spaceBetween: 14,
           },
           1400: {
-            slidesPerView: 6,
+            slidesPerView: 5,
             spaceBetween: 16,
           },
         },

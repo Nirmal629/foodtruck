@@ -36,6 +36,8 @@ class ProductRequest extends BaseRequest
 
     $requireImage = !$id || $remainingExistingImages === 0;
 
+    $hasPlateOptions = $this->boolean('has_plate_options');
+
     return [
       'product_name' => [
         'required',
@@ -52,8 +54,11 @@ class ProductRequest extends BaseRequest
         Rule::unique('products', 'sku')->ignore($id),
         Rule::unique('product_variants', 'sku')->ignore($primaryVariantId),
       ],
-      'regular_price'        => ['required', 'numeric', 'min:0', 'max:999999.99'],
-      'sale_price'           => ['nullable', 'numeric', 'min:0', 'lte:regular_price'],
+      'has_plate_options'    => ['nullable', 'in:0,1'],
+      'half_plate_price'     => [$hasPlateOptions ? 'required' : 'nullable', 'numeric', 'min:0', 'max:999999.99'],
+      'full_plate_price'     => [$hasPlateOptions ? 'required' : 'nullable', 'numeric', 'min:0', 'max:999999.99'],
+      'regular_price'        => [$hasPlateOptions ? 'nullable' : 'required', 'numeric', 'min:0', 'max:999999.99'],
+      'sale_price'           => $hasPlateOptions ? ['nullable', 'numeric', 'min:0', 'max:999999.99'] : ['nullable', 'numeric', 'min:0', 'lte:regular_price'],
       'stock'                => ['required', 'integer', 'min:0', 'max:999999'],
       'max_selling_quantity' => ['nullable', 'integer', 'min:0', 'max:9999'],
       'is_popular'           => ['nullable', 'in:0,1'],
@@ -80,9 +85,17 @@ class ProductRequest extends BaseRequest
       'SKU.required'           => __('validation.required', ['attribute' => 'SKU']),
       'SKU.unique'             => __('validation.unique', ['attribute' => 'SKU']),
 
-      'regular_price.required' => __('validation.required', ['attribute' => 'Price']),
-      'regular_price.numeric'  => 'Please enter a valid Regular Price.',
-      'regular_price.min'      => 'Regular Price must be 0 or greater.',
+      'regular_price.required'    => __('validation.required', ['attribute' => 'Price']),
+      'regular_price.numeric'     => 'Please enter a valid Regular Price.',
+      'regular_price.min'         => 'Regular Price must be 0 or greater.',
+
+      'half_plate_price.required' => 'Please enter Half Plate Price.',
+      'half_plate_price.numeric'  => 'Please enter a valid Half Plate Price.',
+      'half_plate_price.min'      => 'Half Plate Price must be 0 or greater.',
+
+      'full_plate_price.required' => 'Please enter Full Plate Price.',
+      'full_plate_price.numeric'  => 'Please enter a valid Full Plate Price.',
+      'full_plate_price.min'      => 'Full Plate Price must be 0 or greater.',
 
       'sale_price.numeric'     => 'Please enter a valid Sale Price.',
       'sale_price.min'         => 'Sale Price must be 0 or greater.',

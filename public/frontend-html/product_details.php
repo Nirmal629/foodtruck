@@ -26,49 +26,49 @@
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product1.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product1.png" alt="" title="" />
-                                        </a>   
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product2.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product2.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product3.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product3.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product4.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product4.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product5.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product5.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product4.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product4.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="easyzoom easyzoom--overlay">
                                         <a href="assets/img/product-details/product5.png" class="ratio ratio-1000x600">
                                             <img src="assets/img/product-details/product5.png" alt="" title="" />
-                                        </a> 
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -179,7 +179,7 @@
                     </div>
                     <div class="d-flex justify-content-end align-items-center gap-3 mt-5">
                         <a href="javascript:void();" class="btn btn-outline-dark w-50 py-3">Add to Cart</a>
-                        <a href="javascript:void();" class="btn btn-dark w-50 py-3">Buy Now</a>
+                        <a href="javascript:void();" class="btn btn-dark w-50 py-3">Place Order</a>
                     </div>
 
                     <div class="accordion accordion-flush" id="product-acoordion">

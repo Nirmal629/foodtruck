@@ -29,6 +29,8 @@ class Order extends Model
     'net_total',
     'total_tax',
     'order_status',
+    'estimated_delivery_minutes',
+    'estimated_delivery_at',
     'shipping_address',
     'billing_address',
     'other_charges',
@@ -42,6 +44,8 @@ class Order extends Model
     'order_total' => 'decimal:2',
     'shipping_charge' => 'decimal:2',
     'net_total' => 'decimal:2',
+    'estimated_delivery_minutes' => 'integer',
+    'estimated_delivery_at' => 'datetime',
   ];
   protected $appends = ['order_status_text', 'payment_method_display'];
 
@@ -151,6 +155,28 @@ class Order extends Model
       ]);
     }
 
+    $etaFields = self::resolveEstimatedDeliveryFields($data);
+    $adminId = optional(user('admin'))->id;
+
+    // Allow updating Estimated Delivery Time without changing order status (e.g., while Confirmed or Shipped)
+    if ((int) $decodedStatus === (int) $lastStatus) {
+      if ((int) $lastStatus === 5) {
+        return response()->json([
+          'success' => false,
+          'message' => 'This status has already been recorded.'
+        ]);
+      }
+
+      $order->update(array_merge([
+        'updated_by' => $adminId,
+      ], $etaFields));
+
+      return response()->json([
+        'success' => true,
+        'message' => __('response.success.update', ['item' => 'Shipment Details']),
+        'value' => Hashids::encode($order->id)
+      ]);
+    }
 
     if (!in_array($decodedStatus, $validTransitions[$lastStatus] ?? [])) {
       return response()->json([
@@ -171,10 +197,10 @@ class Order extends Model
     }
 
     // ✅ Update Order & History
-    $order->update([
+    $order->update(array_merge([
       'order_status' => $decodedStatus,
-      'updated_by' => user('admin')->id,
-    ]);
+      'updated_by' => $adminId,
+    ], $etaFields));
 
     $orderHistory = $order->orderHistories()->create([
       'scheduled_date' => formatDate($data->scheduled_date),
@@ -194,6 +220,29 @@ class Order extends Model
       'message' => __('response.success.update', ['item' => 'Order Status']),
       'value' => Hashids::encode($order->id)
     ]);
+  }
+
+  /**
+   * Resolve estimated delivery minutes & target timestamp from shipment update payload.
+   */
+  private static function resolveEstimatedDeliveryFields($data): array
+  {
+    $minutesRaw = is_object($data) && method_exists($data, 'input')
+      ? $data->input('estimated_delivery_minutes')
+      : ($data->estimated_delivery_minutes ?? null);
+
+    if ($minutesRaw !== null && $minutesRaw !== '' && (int) $minutesRaw > 0) {
+      $minutes = (int) $minutesRaw;
+      return [
+        'estimated_delivery_minutes' => $minutes,
+        'estimated_delivery_at' => now()->addMinutes($minutes),
+      ];
+    }
+
+    return [
+      'estimated_delivery_minutes' => null,
+      'estimated_delivery_at' => null,
+    ];
   }
 
   /**

@@ -30,7 +30,8 @@ class RegisterRequest extends FormRequest
         'email',
         'regex:/^[\w\.\-]+@([\w\-]+\.)+[\w]{2,4}$/',
         Rule::unique('users', 'email')->where(function ($query) {
-          return $query->where('first_name', '!=', 'Guest');
+          return $query->where('first_name', '!=', 'Guest')
+            ->whereNotNull('email_verified_at');
         }),
       ],
       'phone'      => [
@@ -38,7 +39,9 @@ class RegisterRequest extends FormRequest
         'regex:/^[0-9+\-\s()]{7,20}$/',
         'max:20',
         Rule::unique('users', 'phone')->where(function ($query) {
-          return $query->whereNotNull('phone')->where('phone', '!=', '')->where('first_name', '!=', 'Guest');
+          return $query->whereNotNull('phone')
+            ->where('phone', '!=', '')
+            ->where('email', '!=', strtolower(trim((string) $this->input('email'))));
         }),
       ],
       // 'password'  	=> 'required|string|min:8|max:20|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',

@@ -13,6 +13,8 @@
     $discount_percent = $promo['display_discount'];
 
     $isOutOfStock = $variant->inventory?->quantity < 1;
+    $hasPlateOptions = $variant->hasPlatePricing();
+    $defaultPlateType = $hasPlateOptions ? ($variant->half_plate_price !== null ? 'half' : 'full') : '';
 
     if ($promo['regular_price_true'] == true) {
         $finalPrice = $regularPrice;
@@ -31,6 +33,7 @@
           @csrf
           <input type="hidden" name="product_variant_id" value="{{ Hashids::encode($variant->id) }}">
           <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="plate_type" value="{{ $defaultPlateType }}">
           <input type="hidden" name="is_saved_for_later" value="0">
           <input type="hidden" name="action" value="add_to_cart">
         </form>
@@ -60,7 +63,7 @@
               <img class="active product-image" alt="{{ $productName ?? 'Dish image' }}"
                 src="{{ $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
                 loading="lazy" decoding="async"
-                style="object-fit: cover;" />
+                 />
             </div>
             <div class="spinner-border text-primary product-spinner" role="status"
               style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:3rem; height:3rem; z-index:10;">
@@ -110,6 +113,29 @@
           <div class="price font18 fw-bold text-dark d-flex align-items-center flex-wrap gap-2">
             @if ($isOutOfStock)
               <span class="text-danger fs-6">Currently Unavailable</span>
+            @elseif ($hasPlateOptions)
+              <div class="d-flex align-items-center flex-wrap gap-1 js-card-plate-group" data-form-id="add-to-cart-form-{{ $variant->id }}">
+                @if ($variant->half_plate_price !== null)
+                  <button
+                    type="button"
+                    class="btn btn-sm js-card-plate-btn {{ $defaultPlateType === 'half' ? 'active' : '' }}"
+                    data-plate="half"
+                    style="font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(236,97,0,0.35); background: {{ $defaultPlateType === 'half' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlateType === 'half' ? '#ffffff' : '#9a3412' }}; font-weight: 700;"
+                  >
+                    Half {{ displayPrice($variant->half_plate_price) }}
+                  </button>
+                @endif
+                @if ($variant->full_plate_price !== null)
+                  <button
+                    type="button"
+                    class="btn btn-sm js-card-plate-btn {{ $defaultPlateType === 'full' ? 'active' : '' }}"
+                    data-plate="full"
+                    style="font-size: 11.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(236,97,0,0.35); background: {{ $defaultPlateType === 'full' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlateType === 'full' ? '#ffffff' : '#9a3412' }}; font-weight: 700;"
+                  >
+                    Full {{ displayPrice($variant->full_plate_price) }}
+                  </button>
+                @endif
+              </div>
             @else
               <span class="fs-6">{{ displayPrice($finalPrice) }}</span>
               @if ($isDiscount)
@@ -134,9 +160,9 @@
       display: none;
     }
 
-    .product-card .image-container {
+    /* .product-card .image-container {
       display: block;
-    }
+    } */
 
     .product-card.loading .product_name,
     .product-card.loading .details_link,

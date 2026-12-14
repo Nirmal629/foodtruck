@@ -100,7 +100,12 @@
                 </td>
                 <td>
                   @if ($variant)
-                    @if ($salePrice !== null && $salePrice < $regPrice)
+                    @if ($variant->hasPlatePricing())
+                      <div class="d-flex flex-column gap-1">
+                        <span class="fw-semibold text-dark" style="font-size: 12px;">Half: ₹{{ number_format((float) $variant->half_plate_price, 2) }}</span>
+                        <span class="fw-semibold text-dark" style="font-size: 12px;">Full: ₹{{ number_format((float) $variant->full_plate_price, 2) }}</span>
+                      </div>
+                    @elseif ($salePrice !== null && $salePrice < $regPrice)
                       <span class="fw-bold text-dark">₹{{ number_format($salePrice, 2) }}</span>
                       <small class="text-muted text-decoration-line-through ms-1">₹{{ number_format($regPrice, 2) }}</small>
                     @else

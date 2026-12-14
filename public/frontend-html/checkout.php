@@ -228,7 +228,7 @@
                         </div>
                         <div class="individual_blocks pt-0">
                             <div class="cart_action">
-                                <a href="javascript:void();" class="btn btn-dark w-100 py-3">Pay Now</a>
+                                <a href="javascript:void();" class="btn btn-dark w-100 py-3">Order Now</a>
                             </div>
                         </div>
 

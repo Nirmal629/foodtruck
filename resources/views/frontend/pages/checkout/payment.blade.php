@@ -60,7 +60,7 @@
                 <div id="card-element" class="form-control"></div>
               </div>
               <button type="submit" class="btn btn-pay w-100 btn-success" id="pay-button">
-                <span id="button-text">Pay Now</span>
+                <span id="button-text">Order Now</span>
                 <span id="button-spinner" class="spinner-border spinner-border-sm d-none" role="status"
                   aria-hidden="true"></span>
               </button>
