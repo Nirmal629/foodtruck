@@ -25,7 +25,7 @@
       @foreach ($cart_items as $item)
         @php
           $variant = $item->productVariant;
-          $promo = findSalePrice($variant->id);
+          $promo = findSalePrice($variant->id, $item->plate_type ?? null);
 
           $displayPrice = $promo['display_price'];
           $regularPrice = $promo['regular_price'];
@@ -48,7 +48,7 @@
         <div class="summary_item_row">
           <div class="pe-2 text-truncate" style="max-width: 68%;">
             <a class="item_title" href="{{ route('product.show', $variant->sku) }}">
-              {{ $variant->name }}
+              {{ $variant->name }}@if(!empty($item->plate_type)) ({{ ucfirst($item->plate_type) }} Plate)@endif
             </a>
             <span class="item_qty">× {{ $item->quantity }}</span>
             <i class="ri-information-line text-primary ms-1 font13" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -136,15 +136,15 @@
     @if ($coupon)
       <form id="coupon-form" class="mt-2 mb-2">
         @csrf
-        <div class="input-group">
-          <input type="hidden" name="order_amount" id="order_amount" value="{{ $grandTotalWithDelivery }}">
+        <input type="hidden" name="order_amount" id="order_amount" value="{{ $grandTotalWithDelivery }}">
+        <div class="input-group align-items-stretch flex-nowrap">
           <input type="text" name="coupon_code" id="coupon_code" class="form-control font13"
-            placeholder="Coupon code" style="border-radius: 6px 0 0 6px;">
-          <button type="submit" class="btn text-white px-3 font13 fw-semibold" style="background-color: #f0b334; border-radius: 0 6px 6px 0;">Apply</button>
+            placeholder="Coupon code">
+          <button type="submit" class="btn text-white px-3 font13 fw-semibold">Apply</button>
         </div>
       </form>
       <div class="search-coupon text-end mb-2">
-        <a href="javascript:void(0);" onclick="showCouponModal()" class="font12 text-decoration-none" style="color: #f0b334; font-weight: 500;">
+        <a href="javascript:void(0);" onclick="showCouponModal()" class="font12 text-decoration-none">
           <i class="ri-coupon-3-line me-1"></i> View Available Coupons
         </a>
       </div>

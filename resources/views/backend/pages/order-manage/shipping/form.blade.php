@@ -114,6 +114,39 @@
               </div>
             </div>
 
+            @php
+              $prefillEtaMinutes = '';
+              if (!empty($order->estimated_delivery_at)) {
+                $remainingSec = now()->diffInSeconds($order->estimated_delivery_at, false);
+                $prefillEtaMinutes = $remainingSec > 0 ? (int) ceil($remainingSec / 60) : ($order->estimated_delivery_minutes ?? '');
+              } elseif (!empty($order->estimated_delivery_minutes)) {
+                $prefillEtaMinutes = (int) $order->estimated_delivery_minutes;
+              }
+            @endphp
+            <div class="col-md-6">
+              <div class="not-required">
+                <label for="estimated_delivery_minutes" class="form-label">Estimated Delivery Time (Minutes)</label>
+                <div class="shipment-input-icon-wrap">
+                  <i class="ri-timer-line shipment-field-icon"></i>
+                  <input type="number" min="1" max="10080" step="1"
+                    class="form-control"
+                    style="padding-left: 2.35rem;"
+                    name="estimated_delivery_minutes"
+                    id="estimated_delivery_minutes"
+                    value="{{ $prefillEtaMinutes }}"
+                    placeholder="Enter delivery time in minutes (e.g. 30)">
+                </div>
+                <small class="text-muted d-block mt-1">
+                  @if (!empty($order->estimated_delivery_at))
+                    Current ETA: <strong>{{ $order->estimated_delivery_at->format('d M Y, h:i A') }}</strong> (clear to show "Your order is processing").
+                  @else
+                    Leave empty to show <strong>"Your order is processing"</strong> on customer's order profile.
+                  @endif
+                </small>
+                <div id="estimated_delivery_minutes-error-container" class="shipment-error-msg"></div>
+              </div>
+            </div>
+
             <div class="col-12">
               <div class="not-required">
                 <label for="description" class="form-label">Description / Shipment Note</label>
@@ -206,6 +239,11 @@
           },
           scheduled_time: {
             required: true
+          },
+          estimated_delivery_minutes: {
+            digits: true,
+            min: 1,
+            max: 10080
           }
         },
         messages: {
@@ -217,6 +255,11 @@
           },
           scheduled_time: {
             required: "{{ __('validation.required', ['attribute' => 'Schedule Time']) }}"
+          },
+          estimated_delivery_minutes: {
+            digits: "Please enter whole minutes (e.g. 30).",
+            min: "Estimated delivery time must be at least 1 minute.",
+            max: "Estimated delivery time cannot exceed 10080 minutes."
           }
         },
         errorElement: "div",

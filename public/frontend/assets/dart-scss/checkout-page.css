@@ -88,10 +88,19 @@
 .furniture_cart_wrap #coupon-form .input-group {
   display: flex !important;
   align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
 }
 
 .furniture_cart_wrap #coupon-form #coupon_code {
-  height: 42px !important;
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 1% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
   border-radius: 9999px 0 0 9999px !important;
   border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
   border-right: none !important;
@@ -110,8 +119,18 @@
 }
 
 .furniture_cart_wrap #coupon-form button[type="submit"] {
-  height: 42px !important;
-  padding: 0 20px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 22px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
   border-radius: 0 9999px 9999px 0 !important;
   border: none !important;
   background-color: var(--primary, #ec6100) !important;

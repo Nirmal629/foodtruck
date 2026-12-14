@@ -23,6 +23,12 @@ class OrderHistoryRequest extends BaseRequest
       'scheduled_time' => [
         'required',
       ],
+      'estimated_delivery_minutes' => [
+        'nullable',
+        'integer',
+        'min:1',
+        'max:10080',
+      ],
 
     ];
   }
@@ -33,9 +39,12 @@ class OrderHistoryRequest extends BaseRequest
   public function messages(): array
   {
     return [
-      'scheduled_date.required' => __('validation.required', ['attribute' => 'Coupon Code']),
+      'scheduled_date.required' => __('validation.required', ['attribute' => 'Scheduled Date']),
 
-      'scheduled_time.required' => __('validation.required', ['attribute' => 'Discount Type']),
+      'scheduled_time.required' => __('validation.required', ['attribute' => 'Scheduled Time']),
+      'estimated_delivery_minutes.integer' => 'Estimated delivery time must be a valid number of minutes.',
+      'estimated_delivery_minutes.min' => 'Estimated delivery time must be at least 1 minute.',
+      'estimated_delivery_minutes.max' => 'Estimated delivery time cannot exceed 10080 minutes (7 days).',
 
     ];
   }

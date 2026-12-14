@@ -70,6 +70,10 @@
                                 <span class="fw-medium text-dark">{{ '#' . $order['order_number'] }}</span> &bull; 
                                 <span class="fw-bold text-dark">{{ displayPrice($order['net_total']) }}</span>
                               </div>
+                              @include('frontend.includes.order-eta-badge', [
+                                'status' => $currentStatus,
+                                'estimatedDeliveryAt' => $order['estimated_delivery_at'] ?? null,
+                              ])
                             </div>
                           </div>
                         </div>
@@ -507,5 +511,6 @@
       }
     });
   </script>
+  @include('frontend.includes.order-eta-script')
   <script src="https://unpkg.com/ionicons@4.2.4/dist/ionicons.js"></script>
 @endpush
