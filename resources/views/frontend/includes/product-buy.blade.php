@@ -251,7 +251,7 @@
       <button type="button" data-id="{{ Hashids::encode($productVariant->id) }}"
         data-serial="{{ $productVariant->id }}" class="btn modern-buy-now-btn buy-now-btn">
         <span class="material-symbols-outlined">bolt</span>
-        <span>Buy Now</span>
+        <span>Place Order</span>
       </button>
     </div>
   @else

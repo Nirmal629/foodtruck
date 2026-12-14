@@ -11,7 +11,7 @@
     <x-payment-methods />
     <div class="cart_summary_action_area pt-2">
       <div class="cart_action">
-        <button id="payNowBtn" class="btn learnmore_btn cart_checkout_btn w-100">Pay Now</button>
+        <button id="payNowBtn" class="btn learnmore_btn cart_checkout_btn w-100">Order Now</button>
       </div>
     </div>
   @endif

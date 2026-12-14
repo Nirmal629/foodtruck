@@ -87,13 +87,13 @@
             setTimeout(() => window.location.href = `${redirect}`, 1000);
           } else {
             iziNotify("Oops!", message, "error");
-            $('#payNowBtn').prop('disabled', false).html('Pay Now');
+            $('#payNowBtn').prop('disabled', false).html('Order Now');
           }
         },
         error: function(xhr) {
           let errorMessage = xhr.responseJSON?.message || 'An error occurred during payment processing';
           iziNotify("Oops!", errorMessage, "error");
-          $('#payNowBtn').prop('disabled', false).html('Pay Now');
+          $('#payNowBtn').prop('disabled', false).html('Order Now');
         }
       });
     });
