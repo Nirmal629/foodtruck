@@ -547,7 +547,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   background: #fff6ea;
   border: 1px solid rgba(236, 97, 0, 0.2);
   color: #23140d !important;
-  padding: 7px 14px;
+  padding: 7px 25px;
   border-radius: 9999px;
   font-size: 13.5px !important;
   font-weight: 700 !important;
