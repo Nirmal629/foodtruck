@@ -52,7 +52,7 @@
 
         <div class="showingbag position-absolute bottom-0 end-0 m-3 z-1 {{ isInCart($variant->id) || $isOutOfStock ? 'd-none' : '' }}">
           <a href="javascript:void(0)" class="add-to-cart-btn shadow-sm d-flex align-items-center justify-content-center bg-white" data-id="{{ Hashids::encode($variant->id) }}"
-            data-serial="{{ $variant->id }}" title="Add To Cart" style="width: 40px; height: 40px; border-radius: 50%; text-decoration: none; transition: all 0.2s;">
+            data-serial="{{ $variant->id }}" title="Add To Cart" style="width: 40px; height: 40px; border-radius: 5px; text-decoration: none; transition: all 0.2s;">
             <span class="material-symbols-outlined" style="font-size: 20px; line-height: 1; margin: 0; padding: 0;">local_mall</span>
           </a>
         </div>

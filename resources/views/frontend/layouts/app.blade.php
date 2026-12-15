@@ -22,6 +22,56 @@
   <title>{{ strip_tags($appMetaTitle) }}</title>
 
   <style>
+    .add-to-cart-btn,
+    .viewbtn,
+    .viewbtn.rounded-pill,
+    .home-menu-add-cart-btn,
+    .top-nav-item,
+    .top-nav-item.search-icon,
+    .top-nav-item.cart-icon,
+    .top-nav-item.profile-icon,
+    .search-icon,
+    .search_btn,
+    .profile-icon,
+    .user-icon,
+    .popular-dishes-eyebrow,
+    .video-showcase-eyebrow,
+    .home-video-eyebrow,
+    .home-menu-eyebrow {
+      border-radius: 5px !important;
+    }
+
+    .popular-dishes-eyebrow,
+    .video-showcase-eyebrow {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+    }
+
+    .home-video-showcase-section .video-showcase-eyebrow,
+    .home-video-showcase-section .video-showcase-card,
+    .home-video-showcase-section .video-showcase-media,
+    .home-video-showcase-section .video-card,
+    .home-video-showcase-section .video-media-wrap,
+    .home-video-showcase-section video,
+    .home-video-showcase-section img,
+    .home-video-showcase-section button {
+      border-radius: 5px !important;
+    }
+
+    header .navbar-nav .nav-link,
+    header .navbar-nav .nav-link:hover,
+    header .navbar-nav .nav-link.active,
+    header nav a,
+    header nav a:hover,
+    header nav a.active {
+      border-radius: 5px !important;
+    }
+
+    [class*="blog"][class*="hero"],
+    [class*="blog"][class*="hero"] * {
+      border-radius: 5px !important;
+    }
+
     .error {
       color: red;
     }

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Vinkla\Hashids\Facades\Hashids;
@@ -22,6 +23,9 @@ class HomeMenu extends Model
   protected $fillable = [
     'name',
     'price',
+    'has_plate_options',
+    'half_plate_price',
+    'full_plate_price',
     'image',
     'sort_order',
     'status',
@@ -31,9 +35,12 @@ class HomeMenu extends Model
   ];
 
   protected $casts = [
-    'price'      => 'float',
-    'sort_order' => 'integer',
-    'status'     => 'integer',
+    'price'             => 'float',
+    'has_plate_options' => 'boolean',
+    'half_plate_price'  => 'float',
+    'full_plate_price'  => 'float',
+    'sort_order'        => 'integer',
+    'status'            => 'integer',
   ];
 
   protected static function booted(): void
@@ -93,16 +100,44 @@ class HomeMenu extends Model
     return $this->image_url;
   }
 
-  public function formatPrice(string $symbol = '₹', string $position = 'left'): string
+  public function hasPlateOptions(): bool
   {
-    $price = (float) $this->price;
-    $formatted = fmod($price, 1.0) === 0.0
-      ? number_format($price, 0)
-      : number_format($price, 2);
+    return (bool) $this->has_plate_options
+      && ($this->half_plate_price !== null || $this->full_plate_price !== null);
+  }
+
+  public function formatAmount(float $amount, string $symbol = '₹', string $position = 'left'): string
+  {
+    $formatted = fmod($amount, 1.0) === 0.0
+      ? number_format($amount, 0)
+      : number_format($amount, 2);
 
     return $position === 'right'
       ? "{$formatted} {$symbol}"
       : "{$symbol}{$formatted}";
+  }
+
+  public function formatPrice(string $symbol = '₹', string $position = 'left'): string
+  {
+    return $this->formatAmount((float) $this->price, $symbol, $position);
+  }
+
+  public function formatHalfPrice(string $symbol = '₹', string $position = 'left'): ?string
+  {
+    if ($this->half_plate_price === null) {
+      return null;
+    }
+
+    return $this->formatAmount((float) $this->half_plate_price, $symbol, $position);
+  }
+
+  public function formatFullPrice(string $symbol = '₹', string $position = 'left'): ?string
+  {
+    if ($this->full_plate_price === null) {
+      return null;
+    }
+
+    return $this->formatAmount((float) $this->full_plate_price, $symbol, $position);
   }
 
   /**
@@ -159,7 +194,16 @@ class HomeMenu extends Model
       return self::query()
         ->active()
         ->ordered()
-        ->get(['id', 'name', 'price', 'image', 'sort_order']);
+        ->get([
+          'id',
+          'name',
+          'price',
+          'has_plate_options',
+          'half_plate_price',
+          'full_plate_price',
+          'image',
+          'sort_order',
+        ]);
     });
   }
 
@@ -227,5 +271,76 @@ class HomeMenu extends Model
   public function encodedId(): string
   {
     return Hashids::encode($this->id);
+  }
+
+  /**
+   * Resolve or create a linked ProductVariant & Inventory so a HomeMenu dish
+   * works seamlessly through Cart, Checkout, and Order workflows.
+   */
+  public function resolveCartVariant(): ProductVariant
+  {
+    return DB::transaction(function () {
+      $productSku = 'HM-PROD-' . $this->id;
+      $variantSku = 'HM-' . $this->id;
+
+      $categoryId = (int) (ProductCategory::query()->where('status', 1)->value('id')
+        ?? ProductCategory::query()->value('id')
+        ?? 1);
+
+      $product = Product::withTrashed()->firstOrCreate(
+        ['sku' => $productSku],
+        [
+          'category_id' => $categoryId,
+          'type' => 1,
+          'name' => $this->name,
+          'status' => 0,
+          'is_popular' => 0,
+        ]
+      );
+      if ($product->trashed()) {
+        $product->restore();
+      }
+      if ($product->name !== $this->name) {
+        $product->name = $this->name;
+        $product->save();
+      }
+
+      $hasPlate = $this->hasPlateOptions();
+      $basePrice = $hasPlate
+        ? (float) ($this->half_plate_price ?? $this->full_plate_price ?? $this->price)
+        : (float) $this->price;
+
+      $variant = ProductVariant::firstOrCreate(
+        ['sku' => $variantSku],
+        [
+          'product_id' => $product->id,
+          'name' => $this->name,
+          'regular_price' => $basePrice,
+          'sale_price' => $basePrice,
+          'has_plate_options' => $hasPlate ? 1 : 0,
+          'half_plate_price' => $hasPlate ? $this->half_plate_price : null,
+          'full_plate_price' => $hasPlate ? $this->full_plate_price : null,
+          'status' => 1,
+        ]
+      );
+
+      $variant->fill([
+        'product_id' => $product->id,
+        'name' => $this->name,
+        'regular_price' => $basePrice,
+        'sale_price' => $basePrice,
+        'has_plate_options' => $hasPlate ? 1 : 0,
+        'half_plate_price' => $hasPlate ? $this->half_plate_price : null,
+        'full_plate_price' => $hasPlate ? $this->full_plate_price : null,
+        'status' => 1,
+      ])->save();
+
+      Inventory::firstOrCreate(
+        ['product_id' => $product->id, 'product_variant_id' => $variant->id],
+        ['quantity' => 9999, 'threshold' => 10, 'max_selling_quantity' => 0]
+      );
+
+      return $variant;
+    });
   }
 }

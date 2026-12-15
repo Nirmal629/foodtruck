@@ -149,7 +149,7 @@
     height: 540px !important;
     min-height: 540px !important;
     max-height: 540px !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     overflow: hidden !important;
     border: none !important;
     outline: none !important;
@@ -165,7 +165,7 @@
     height: 100% !important;
     min-height: 100% !important;
     max-height: 100% !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     border: none !important;
     outline: none !important;
     background: transparent !important;
@@ -185,7 +185,7 @@
     margin: 0 !important;
     padding: 0 !important;
     position: relative !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     overflow: hidden !important;
     border: none !important;
     background: transparent !important;
@@ -199,7 +199,7 @@
     object-fit: cover !important;
     object-position: center top !important;
     display: block !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     border: none !important;
     transform: none !important;
   }
@@ -431,7 +431,7 @@
       height: 360px !important;
       min-height: 360px !important;
       max-height: 360px !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     section.living__home-hero.modern-home-hero .swiper__1,
@@ -442,7 +442,7 @@
       height: 100% !important;
       min-height: 100% !important;
       max-height: 100% !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
   }
@@ -457,7 +457,7 @@
       height: 240px !important;
       min-height: 240px !important;
       max-height: 240px !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     section.living__home-hero.modern-home-hero .swiper__1,
@@ -468,7 +468,7 @@
       height: 100% !important;
       min-height: 100% !important;
       max-height: 100% !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     .modern-home-hero .arrow-wrap {

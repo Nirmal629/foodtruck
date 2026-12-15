@@ -12970,7 +12970,7 @@ div#searchModal .searchable-dropdown-menu {
   min-height: 38px !important;
   max-width: 38px !important;
   max-height: 38px !important;
-  border-radius: 50% !important;
+  border-radius: 5px !important;
   background-color: #f0b334 !important;
   color: #ffffff !important;
   text-decoration: none !important;

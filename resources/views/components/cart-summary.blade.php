@@ -47,7 +47,7 @@
 
         <div class="summary_item_row">
           <div class="pe-2 text-truncate" style="max-width: 68%;">
-            <a class="item_title" href="{{ route('product.show', $variant->sku) }}">
+            <a class="item_title" href="{{ str_starts_with((string) ($variant->sku ?? ''), 'HM-') ? route('home') : route('product.show', $variant->sku) }}">
               {{ $variant->name }}@if(!empty($item->plate_type)) ({{ ucfirst($item->plate_type) }} Plate)@endif
             </a>
             <span class="item_qty">× {{ $item->quantity }}</span>

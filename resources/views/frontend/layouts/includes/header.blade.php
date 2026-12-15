@@ -899,7 +899,7 @@ body {
   text-decoration: none !important;
   color: #334155 !important;
   padding: 5px 20px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   background: transparent !important;
   text-shadow: none !important;
   transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease !important;
@@ -983,7 +983,7 @@ body {
   min-height: 40px !important;
   max-width: 40px !important;
   max-height: 40px !important;
-  border-radius: 50% !important;
+  border-radius: 5px !important;
   background-color: #f8fafc !important;
   border: 1.5px solid #e2e8f0 !important;
   color: #1e293b !important;

@@ -67,6 +67,7 @@ Route::prefix('cart')->name('cart.')->controller(CartController::class)->group(f
   Route::get('/count', 'count')->name('count');
   Route::get('/is-in-cart', 'isInCart')->name('is-in-cart');
   Route::post('/add', 'add')->name('add');
+  Route::post('/add-home-menu', 'addHomeMenu')->name('addHomeMenu');
   Route::post('/remove', 'remove')->name('remove');
   Route::post('/save-for-later', 'saveForLater')->name('saveForLater');
   Route::post('/move-to-cart', 'moveToCart')->name('moveToCart');

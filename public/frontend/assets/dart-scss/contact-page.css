@@ -22,8 +22,8 @@ main.pg_contact.contact-theme-page {
   align-items: center;
   gap: 6px;
   padding: 5px 15px;
-  border-radius: 999px;
-  background: rgba(236, 97, 0, 0.09);
+  border-radius: 5px;
+  background: rgb(255, 255, 255);
   border: 1px solid rgba(236, 97, 0, 0.22);
   color: var(--primary, #ec6100);
   font-size: 11.5px;
@@ -72,7 +72,7 @@ main.pg_contact .contact-showcase-section {
 
 .contact-showcase-card {
   position: relative;
-  border-radius: 18px;
+  border-radius: 5px;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid rgba(236, 97, 0, 0.16);
@@ -108,7 +108,7 @@ main.pg_contact .contact-showcase-section {
 
 .contact-visual-box {
   position: relative;
-  border-radius: 14px;
+  border-radius: 5px;
   overflow: hidden;
   background: #fffaf3;
   border: 3px solid rgba(255, 255, 255, 0.88);
@@ -119,7 +119,7 @@ main.pg_contact .contact-showcase-section {
   width: 100%;
   height: 230px;
   object-fit: cover;
-  object-position: center;
+  object-position: top center;
   display: block;
 }
 
@@ -131,7 +131,7 @@ main.pg_contact .contact-showcase-section {
   align-items: center;
   gap: 6px;
   padding: 6px 13px;
-  border-radius: 999px;
+  border-radius: 5px;
   background: rgba(35, 18, 11, 0.86);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -158,7 +158,7 @@ main.pg_contact .contact-showcase-section {
   align-items: center;
   gap: 14px;
   padding: 13px 15px;
-  border-radius: 12px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -173,9 +173,9 @@ main.pg_contact .contact-showcase-section {
 
 .contact-info-icon {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
   background: #ffffff;
   color: var(--accent, #cc2823);
   display: inline-flex;
@@ -270,7 +270,7 @@ main.pg_contact .contact-showcase-section {
   padding: 10px 14px 10px 42px !important;
   background-color: #fffaf4 !important;
   border: 1.5px solid #edd9c8 !important;
-  border-radius: 10px !important;
+  border-radius: 5px !important;
   color: #23140d !important;
   font-size: 14.5px !important;
   font-weight: 500 !important;
@@ -324,7 +324,7 @@ main.pg_contact .contact-showcase-section {
   align-items: center;
   gap: 8px;
   padding: 4px 6px;
-  border-radius: 10px;
+  border-radius: 5px;
   background: #fffaf4;
   border: 1.5px solid #edd9c8;
 }
@@ -338,9 +338,9 @@ main.pg_contact .contact-showcase-section {
 }
 
 .contact-captcha-refresh {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
+  width: 35px;
+  height: 35px;
+  border-radius: 5px;
   border: none;
   background: rgba(236, 97, 0, 0.12);
   color: var(--accent, #cc2823);

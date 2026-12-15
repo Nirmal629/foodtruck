@@ -68,13 +68,23 @@ class HomeMenuService extends BaseFormService
         $uploadedFilename = $upload['filename'];
       }
 
-      $item = DB::transaction(function () use ($request, $id, $existing, $uploadedFilename) {
+      $hasPlateOptions = $request->boolean('has_plate_options') ? 1 : 0;
+      $halfPlatePrice = $hasPlateOptions === 1 ? round((float) $request->input('half_plate_price'), 2) : null;
+      $fullPlatePrice = $hasPlateOptions === 1 ? round((float) $request->input('full_plate_price'), 2) : null;
+      $singlePrice = $hasPlateOptions === 1
+        ? ($halfPlatePrice ?? $fullPlatePrice ?? 0.0)
+        : round((float) $request->input('price'), 2);
+
+      $item = DB::transaction(function () use ($request, $id, $existing, $uploadedFilename, $hasPlateOptions, $halfPlatePrice, $fullPlatePrice, $singlePrice) {
         return HomeMenu::persist([
-          'name'       => trim((string) $request->input('name')),
-          'price'      => round((float) $request->input('price'), 2),
-          'sort_order' => (int) ($request->input('sort_order', 0) ?? 0),
-          'status'     => (int) $request->input('status', 1),
-          'image'      => $uploadedFilename ?? $existing?->image,
+          'name'              => trim((string) $request->input('name')),
+          'price'             => $singlePrice,
+          'has_plate_options' => $hasPlateOptions,
+          'half_plate_price'  => $halfPlatePrice,
+          'full_plate_price'  => $fullPlatePrice,
+          'sort_order'        => (int) ($request->input('sort_order', 0) ?? 0),
+          'status'            => (int) $request->input('status', 1),
+          'image'             => $uploadedFilename ?? $existing?->image,
         ], $id);
       });
 
