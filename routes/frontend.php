@@ -80,6 +80,7 @@ Route::post('/set-location', [LocationController::class, 'set'])->name('location
 Route::get('/blogs', [BlogController::class, 'index'])->name('blogs');
 Route::get('/sitemap.xml', [\App\Http\Controllers\Frontend\SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [\App\Http\Controllers\Frontend\SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/google6773b420177278e7.html', static fn() => response('google-site-verification: google6773b420177278e7.html', 200, ['Content-Type' => 'text/html; charset=UTF-8']));
 Route::post('/conatct-us/save', [ContactUsController::class, 'saveContactInformation'])->name('contact-us.store');
 Route::post('/contact-us/save', [ContactUsController::class, 'saveContactInformation']);
 
