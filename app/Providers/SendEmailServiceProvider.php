@@ -133,7 +133,7 @@ class SendEmailService
     }
 
     $template = 'emails.frontend.password-changed';
-    $appName = config('app.name', 'Fortier Healthcare');
+    $appName = config('app.name', 'TingTong Thela');
     $subject = 'Security Alert: Password Changed Successfully - ' . $appName;
 
     $fullName = (!empty($user->name) && strcasecmp(trim($user->name), 'guest') !== 0)
@@ -150,7 +150,7 @@ class SendEmailService
       'ipAddress' => request()->ip() ?? 'Unknown',
       'loginUrl' => route('signuplogin'),
       'resetUrl' => route('password.request'),
-      'supportEmail' => config('app.support_email', 'fortiercustomersupport@gmail.com'),
+      'supportEmail' => config('app.support_email', 'support@tingtongthela.in'),
       'appName' => $appName,
     ], $params);
 

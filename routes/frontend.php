@@ -78,6 +78,8 @@ Route::prefix('cart')->name('cart.')->controller(CartController::class)->group(f
 Route::post('/check-pincode', [LocationController::class, 'checkPincode'])->name('pincode.check');
 Route::post('/set-location', [LocationController::class, 'set'])->name('location.set')->middleware('throttle:3,1');
 Route::get('/blogs', [BlogController::class, 'index'])->name('blogs');
+Route::get('/sitemap.xml', [\App\Http\Controllers\Frontend\SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\Frontend\SeoController::class, 'robots'])->name('seo.robots');
 Route::post('/conatct-us/save', [ContactUsController::class, 'saveContactInformation'])->name('contact-us.store');
 Route::post('/contact-us/save', [ContactUsController::class, 'saveContactInformation']);
 

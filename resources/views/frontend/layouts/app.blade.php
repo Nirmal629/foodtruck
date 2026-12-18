@@ -54,7 +54,14 @@
     .home-video-showcase-section .video-media-wrap,
     .home-video-showcase-section video,
     .home-video-showcase-section img,
-    .home-video-showcase-section button {
+    .home-video-showcase-section button,
+    .video-cinema-dialog,
+    .video-cinema-dialog .video-cinema-close,
+    .video-cinema-dialog .video-cinema-stage,
+    .video-cinema-dialog video,
+    .video-cinema-dialog .video-cinema-footer,
+    .video-cinema-dialog .video-cinema-cta,
+    .video-cinema-cta {
       border-radius: 5px !important;
     }
 
@@ -69,6 +76,15 @@
 
     [class*="blog"][class*="hero"],
     [class*="blog"][class*="hero"] * {
+      border-radius: 5px !important;
+    }
+
+    header .dropdown-menu,
+    header .dropdown-menu .dropdown-item,
+    header .dropdown-menu .badge,
+    header .dropdown-menu .tag,
+    .profile-dropdown,
+    .profile-dropdown * {
       border-radius: 5px !important;
     }
 

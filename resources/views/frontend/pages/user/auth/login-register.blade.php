@@ -86,7 +86,7 @@
                   <input class="form-check-input" type="checkbox" name="flexCheckDefault" value="1"
                     id="flexCheckDefault" checked>
                   <label class="form-check-label font14" for="flexCheckDefault">
-                    By continuing, you agree to Fortier's <a href="{{ route('cms.page', 'terms-of-use') }}">Terms of
+                    By continuing, you agree to {{ function_exists('siteName') ? siteName() : 'TingTong Thela' }}'s <a href="{{ route('cms.page', 'terms-of-use') }}">Terms of
                       Use</a> and <a href="{{ route('cms.page', 'privacy-policy') }}">Privacy
                       Policy</a>.
                   </label>

@@ -318,6 +318,7 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
     pointer-events: auto !important;
     margin: 0 auto !important;
+    border-radius: 5px !important;
   }
 
   .modern-home-hero .arrow-wrap .inside {
@@ -328,7 +329,7 @@
   .modern-home-hero .swipper_button {
     width: 34px !important;
     height: 34px !important;
-    border-radius: 50% !important;
+    border-radius: 5px !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
@@ -368,7 +369,7 @@
   .modern-home-hero .swiper-pagination .swiper-pagination-bullet {
     width: 8px !important;
     height: 8px !important;
-    border-radius: 999px !important;
+    border-radius: 5px !important;
     background: rgba(255, 255, 255, 0.45) !important;
     border: none !important;
     opacity: 1 !important;

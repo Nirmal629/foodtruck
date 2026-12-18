@@ -32,7 +32,7 @@ class PasswordChangedMail extends Mailable
    */
   public function envelope(): Envelope
   {
-    $appName = config('app.name', 'Fortier Healthcare');
+    $appName = config('app.name', 'TingTong Thela');
     return new Envelope(
       subject: 'Security Alert: Password Changed Successfully - ' . $appName,
     );
@@ -54,7 +54,7 @@ class PasswordChangedMail extends Mailable
    */
   public function build()
   {
-    $appName = config('app.name', 'Fortier Healthcare');
+    $appName = config('app.name', 'TingTong Thela');
     return $this->subject('Security Alert: Password Changed Successfully - ' . $appName)
       ->view('emails.frontend.password-changed')
       ->with($this->buildViewData());
@@ -91,8 +91,8 @@ class PasswordChangedMail extends Mailable
       'ipAddress' => request()->ip() ?? 'Unknown',
       'loginUrl' => route('signuplogin'),
       'resetUrl' => route('password.request'),
-      'supportEmail' => config('app.support_email', 'fortiercustomersupport@gmail.com'),
-      'appName' => config('app.name', 'Fortier Healthcare'),
+      'supportEmail' => config('app.support_email', 'support@tingtongthela.in'),
+      'appName' => config('app.name', 'TingTong Thela'),
     ], $this->meta);
   }
 }

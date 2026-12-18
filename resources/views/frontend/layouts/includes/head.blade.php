@@ -6,31 +6,39 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 @php
-  $headBrandName = function_exists('siteName') ? siteName() : ($siteSettings['sitename'] ?? config('app.name', 'TingTong Thela'));
-  $headMetaTitle = trim($__env->yieldContent('meta_title', $meta_title ?? ''));
-  if (empty($headMetaTitle)) {
-      $rawTitle = trim($__env->yieldContent('title', $title ?? ''));
-      if (str_contains(strtolower($rawTitle), strtolower($headBrandName))) {
-          $headMetaTitle = $rawTitle;
-      } else {
-          $headMetaTitle = $rawTitle !== '' ? ($rawTitle . ' | ' . $headBrandName) : $headBrandName;
-      }
-  }
-
-  $headMetaDesc = trim($__env->yieldContent('meta_description', $meta_description ?? ($meta_desc ?? '')));
-  if (empty($headMetaDesc)) {
-      $headMetaDesc = $headBrandName . ' - Fresh street food, signature dishes, and food truck specials delivered hot.';
-  }
-
-  $headMetaKeywords = trim($__env->yieldContent('meta_keywords', $meta_keywords ?? ''));
+  $seo = \App\Services\Frontend\SeoService::buildMeta([
+      'title' => trim($__env->yieldContent('title', $title ?? '')),
+      'meta_title' => trim($__env->yieldContent('meta_title', $meta_title ?? '')),
+      'meta_description' => trim($__env->yieldContent('meta_description', $meta_description ?? ($meta_desc ?? ''))),
+      'meta_keywords' => trim($__env->yieldContent('meta_keywords', $meta_keywords ?? '')),
+      'og_type' => $og_type ?? 'website',
+      'og_image' => $og_image ?? null,
+      'robots' => $meta_robots ?? null,
+  ]);
   $headFaviconUrl = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('public/favicon.ico');
+  $jsonLdSchemas = array_merge(
+      [\App\Services\Frontend\SeoService::organizationSchema()],
+      is_array($seoSchemas ?? null) ? $seoSchemas : []
+  );
 @endphp
-<meta name="keywords" content="{{ strip_tags($headMetaKeywords) }}">
-<meta name="description" content="{{ strip_tags($headMetaDesc) }}">
-<meta property="og:title" content="{{ strip_tags($headMetaTitle) }}">
-<meta property="og:description" content="{{ strip_tags($headMetaDesc) }}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{{ url()->current() }}">
+<meta name="robots" content="{{ $seo['robots'] }}">
+<link rel="canonical" href="{{ $seo['canonical'] }}">
+<meta name="keywords" content="{{ $seo['keywords'] }}">
+<meta name="description" content="{{ $seo['description'] }}">
+<meta property="og:site_name" content="{{ $seo['brand'] }}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{{ $seo['title'] }}">
+<meta property="og:description" content="{{ $seo['description'] }}">
+<meta property="og:type" content="{{ $seo['og_type'] }}">
+<meta property="og:url" content="{{ $seo['canonical'] }}">
+<meta property="og:image" content="{{ $seo['og_image'] }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $seo['title'] }}">
+<meta name="twitter:description" content="{{ $seo['description'] }}">
+<meta name="twitter:image" content="{{ $seo['og_image'] }}">
+@foreach ($jsonLdSchemas as $schema)
+  <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endforeach
 
 <link rel="icon" href="{{ $headFaviconUrl }}">
 <link rel="shortcut icon" href="{{ $headFaviconUrl }}">
