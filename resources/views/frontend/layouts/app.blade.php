@@ -8,18 +8,12 @@
   @stack('styles')
 
   @php
-    $appBrandName = function_exists('siteName') ? siteName() : ($siteSettings['sitename'] ?? config('app.name', 'TingTong Thela'));
-    $appMetaTitle = trim($__env->yieldContent('meta_title', $meta_title ?? ''));
-    if (empty($appMetaTitle)) {
-        $appTitle = trim($__env->yieldContent('title', $title ?? 'Home'));
-        if (str_contains(strtolower($appTitle), strtolower($appBrandName))) {
-            $appMetaTitle = $appTitle;
-        } else {
-            $appMetaTitle = $appTitle !== '' ? ($appTitle . ' | ' . $appBrandName) : $appBrandName;
-        }
-    }
+    $appSeoMeta = \App\Services\Frontend\SeoService::buildMeta([
+      'title' => trim($__env->yieldContent('title', $title ?? 'Home')),
+      'meta_title' => trim($__env->yieldContent('meta_title', $meta_title ?? '')),
+    ]);
   @endphp
-  <title>{{ strip_tags($appMetaTitle) }}</title>
+  <title>{{ $appSeoMeta['title'] }}</title>
 
   <style>
     .add-to-cart-btn,
