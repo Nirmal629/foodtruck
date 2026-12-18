@@ -6,9 +6,9 @@
     <!-- Security Badge -->
     <table border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;">
       <tr>
-        <td style="background: #eff6ff; border: 1px solid #dbeafe; border-radius: 20px; padding: 4px 14px;">
-          <span style="font-size: 12px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.8px;">
-            🔒 Security Verification
+        <td style="background: #fff3e6; border: 1px solid #fbd5b5; border-radius: 20px; padding: 4px 14px;">
+          <span style="font-size: 12px; font-weight: 700; color: #ec6100; text-transform: uppercase; letter-spacing: 0.8px;">
+            &#128274; Security Verification
           </span>
         </td>
       </tr>
@@ -67,9 +67,9 @@
     </table>
 
     <!-- Fallback / Assistance -->
-    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #64748b;">
-      If you did not initiate this login attempt, please ignore this email or notify us immediately at 
-      <a href="mailto:{{ config('app.support_email') }}" style="color: #2563eb; text-decoration: underline;">{{ config('app.support_email') }}</a>.
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #7c5c4b;">
+      If you did not initiate this attempt, please ignore this email or notify us immediately at 
+      <a href="mailto:{{ config('app.support_email') }}" style="color: #ec6100; font-weight: 600; text-decoration: underline;">{{ config('app.support_email') }}</a>.
     </p>
   </td>
 </tr>

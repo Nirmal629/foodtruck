@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\{Product, ProductAttribute, ProductCategory, ProductVariant, SearchQuery};
-use App\Services\Frontend\{ProductCardService, ProductService, BannerService};
+use App\Services\Frontend\{ProductCardService, ProductService, BannerService, SeoService};
 use Illuminate\{Http\Request, Pagination\LengthAwarePaginator, Support\Facades\Auth, Support\Str};
 use Illuminate\Support\Facades\Redirect;
 
@@ -127,12 +127,17 @@ class ProductController extends Controller
     $productMetaTitle = $productName . ' | ' . $siteBrand;
     $categoryTitle = $category->title ?? ($productVariant->category->title ?? '');
     $productKeywords = implode(', ', array_filter([$productName, $categoryTitle, $siteBrand, 'order online']));
+    $productImageFile = $productVariant->images->first()?->gallery?->file_name ?? null;
+    $productOgImage = $productImageFile ? asset('public/uploads/media/products/images/' . $productImageFile) : null;
 
     return view('frontend.pages.products-manage.show', [
       'title' => $productName,
       'meta_title' => $productMetaTitle,
       'meta_description' => $productMetaDesc,
       'meta_keywords' => $productKeywords,
+      'og_type' => 'product',
+      'og_image' => $productOgImage,
+      'seoSchemas' => [SeoService::productSchema($productVariant, $averageRating, $totalRatings)],
       'productVariant' => $productVariant,
       'category' => $category,
       'parentCategories' => $parentCategories,

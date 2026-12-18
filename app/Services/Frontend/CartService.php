@@ -3,7 +3,7 @@
 namespace App\Services\Frontend;
 
 use App\Http\Resources\Api\Frontend\CartItemResource;
-use App\Models\{Cart, ProductVariant, Pincode, Inventory};
+use App\Models\{Cart, HomeMenu, ProductVariant, Pincode, Inventory};
 use Illuminate\Http\{JsonResponse, RedirectResponse, Request};
 use Illuminate\Support\{Facades\Auth, Str};
 use Illuminate\Support\Facades\DB;
@@ -137,6 +137,35 @@ class CartService
     return Auth::check()
       ? Cart::where('user_id', Auth::id())->where('product_variant_id', $variantId)->exists()
       : collect(session('guest_cart', []))->contains('product_variant_id', $variantId);
+  }
+
+  public function addHomeMenuToCart(int $homeMenuId, ?string $plateType, int $quantity, Request $request): RedirectResponse|JsonResponse
+  {
+    $homeMenu = HomeMenu::active()->find($homeMenuId);
+    if (!$homeMenu) {
+      return response()->json([
+        'success' => false,
+        'message' => 'This menu item is currently unavailable.',
+      ], 404);
+    }
+
+    $variant = $homeMenu->resolveCartVariant();
+    $resolvedPlate = null;
+    if ($homeMenu->hasPlateOptions()) {
+      $requested = strtolower((string) $plateType);
+      $resolvedPlate = in_array($requested, ['half', 'full'], true)
+        ? $requested
+        : ($homeMenu->half_plate_price !== null ? 'half' : 'full');
+    }
+
+    $request->merge(['product_variant_id' => $variant->id]);
+
+    return $this->addToCart([
+      'product_variant_id' => $variant->id,
+      'quantity' => max(1, $quantity),
+      'plate_type' => $resolvedPlate,
+      'is_saved_for_later' => false,
+    ], 'add_to_cart', $request);
   }
 
   public function addToCart(array $data, string $action, Request $request): RedirectResponse|JsonResponse

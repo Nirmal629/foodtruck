@@ -85,7 +85,7 @@
   align-items: center;
   gap: 5px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(236, 97, 0, 0.18);
   color: #7c3812;
@@ -195,9 +195,9 @@
 
 .modern-theme-footer ul.footer_details li .footer-contact-icon {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
   background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%);
   color: #ffffff;
   display: inline-flex;

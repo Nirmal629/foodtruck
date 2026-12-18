@@ -63,7 +63,20 @@
                   />
                 </td>
                 <td class="fw-semibold">{{ $item->name }}</td>
-                <td class="fw-bold text-dark">{{ $item->formatPrice() }}</td>
+                <td class="fw-bold text-dark">
+                  @if ($item->hasPlateOptions())
+                    <div class="d-flex flex-column gap-1">
+                      @if ($item->formatHalfPrice() !== null)
+                        <span class="badge bg-warning-subtle text-dark border">Half: {{ $item->formatHalfPrice() }}</span>
+                      @endif
+                      @if ($item->formatFullPrice() !== null)
+                        <span class="badge bg-success-subtle text-dark border">Full: {{ $item->formatFullPrice() }}</span>
+                      @endif
+                    </div>
+                  @else
+                    {{ $item->formatPrice() }}
+                  @endif
+                </td>
                 <td>{{ $item->sort_order }}</td>
                 <td>
                   <div class="d-flex justify-content-start align-items-center">

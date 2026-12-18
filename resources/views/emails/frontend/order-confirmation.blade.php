@@ -27,31 +27,31 @@
     </table>
 
     <!-- Title -->
-    <h1 style="margin: 0 0 16px; font-size: 24px; font-weight: 800; color: #0f172a; line-height: 1.3; letter-spacing: -0.4px;">
+    <h1 style="margin: 0 0 16px; font-size: 24px; font-weight: 800; color: #23140d; line-height: 1.3; letter-spacing: -0.4px;">
       Thank You for Your Order!
     </h1>
 
     <!-- Greeting & Message -->
-    <p style="margin: 0 0 16px; font-size: 15px; line-height: 24px; color: #334155;">
-      Hello <strong style="color: #0f172a;">{{ $resolvedCustomerName }}</strong>,
+    <p style="margin: 0 0 16px; font-size: 15px; line-height: 24px; color: #3b2418;">
+      Hello <strong style="color: #23140d;">{{ $resolvedCustomerName }}</strong>,
     </p>
-    <p style="margin: 0 0 28px; font-size: 15px; line-height: 24px; color: #475569;">
-      Great news! We have received your order and our fulfillment team is preparing it with care. You can find your order overview and tracking link below:
+    <p style="margin: 0 0 28px; font-size: 15px; line-height: 24px; color: #5b4031;">
+      Great news! We have received your order and our kitchen team is preparing it fresh with care. You can find your order overview and tracking link below:
     </p>
 
     <!-- Order Summary Card -->
-    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; background: #fffaf4; border: 1px solid #f2dfd0; border-radius: 10px; overflow: hidden;">
       <tr>
-        <td style="padding: 16px 20px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 16px 20px; background: #fff3e6; border-bottom: 1px solid #f2dfd0;">
           <table border="0" cellpadding="0" cellspacing="0" width="100%">
             <tr>
               <td>
-                <span style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Order Number</span>
-                <span style="display: block; font-size: 16px; font-weight: 800; color: #0f172a;">#{{ $order->order_number }}</span>
+                <span style="font-size: 12px; font-weight: 700; color: #8c6852; text-transform: uppercase; letter-spacing: 0.5px;">Order Number</span>
+                <span style="display: block; font-size: 16px; font-weight: 800; color: #23140d;">#{{ $order->order_number }}</span>
               </td>
               <td align="right">
-                <span style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Order Total</span>
-                <span style="display: block; font-size: 18px; font-weight: 800; color: #2563eb;">
+                <span style="font-size: 12px; font-weight: 700; color: #8c6852; text-transform: uppercase; letter-spacing: 0.5px;">Order Total</span>
+                <span style="display: block; font-size: 18px; font-weight: 800; color: #ec6100;">
                   {{ function_exists('displayPrice') ? displayPrice($order->net_total) : ('₹' . number_format($order->net_total, 2)) }}
                 </span>
               </td>
@@ -140,8 +140,8 @@
         <td align="center">
           <table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
             <tr>
-              <td align="center" style="background: #2563eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
-                <a href="{{ route('order.details', ['order_number' => $order->order_number]) }}" target="_blank" style="display: inline-block; padding: 14px 36px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px;">
+              <td align="center" bgcolor="#ec6100" style="background-color: #ec6100; background: linear-gradient(135deg, #f99603 0%, #ec6100 55%, #cc2823 100%); border-radius: 999px; box-shadow: 0 6px 16px rgba(236, 97, 0, 0.28);">
+                <a href="{{ route('order.details', ['order_number' => $order->order_number]) }}" target="_blank" style="display: inline-block; padding: 13px 34px; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 999px;">
                   View &amp; Track Order Details &rarr;
                 </a>
               </td>
@@ -152,29 +152,29 @@
     </table>
 
     <!-- Order Timeline / Next Steps -->
-    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; background: #fffaf4; border: 1px solid #f2dfd0; border-radius: 10px; padding: 16px;">
       <tr>
         <td>
-          <span style="display: block; font-size: 13px; font-weight: 700; color: #1e293b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
+          <span style="display: block; font-size: 13px; font-weight: 700; color: #23140d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
             What happens next?
           </span>
-          <p style="margin: 0 0 6px; font-size: 13px; color: #475569;">
-            <strong>1. Order Processing:</strong> Our pharmaceutical logistics team is verifying and preparing your medicines.
+          <p style="margin: 0 0 6px; font-size: 13px; color: #5b4031;">
+            <strong>1. Fresh Preparation:</strong> Our kitchen team is preparing your dishes fresh to order.
           </p>
-          <p style="margin: 0 0 6px; font-size: 13px; color: #475569;">
-            <strong>2. Shipping Notification:</strong> You will receive an email update with tracking details once your package is dispatched.
+          <p style="margin: 0 0 6px; font-size: 13px; color: #5b4031;">
+            <strong>2. Live Delivery ETA:</strong> Once dispatched, track your live delivery countdown right from your order profile.
           </p>
-          <p style="margin: 0; font-size: 13px; color: #475569;">
-            <strong>3. Delivery:</strong> Inspect your package upon arrival and reach out if you have any questions.
+          <p style="margin: 0; font-size: 13px; color: #5b4031;">
+            <strong>3. Enjoy Your Meal:</strong> Receive your hot order at your doorstep and reach out anytime if you need help.
           </p>
         </td>
       </tr>
     </table>
 
     <!-- Support Help -->
-    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #64748b;">
-      Need to modify your order or have questions? Contact our customer support team at 
-      <a href="mailto:{{ config('app.support_email', 'fortiercustomersupport@gmail.com') }}" style="color: #2563eb; text-decoration: underline;">{{ config('app.support_email', 'fortiercustomersupport@gmail.com') }}</a>.
+    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #7c5c4b;">
+      Need to modify your order or have questions? Contact our support team at 
+      <a href="mailto:{{ config('app.support_email', 'support@tingtongthela.com') }}" style="color: #ec6100; font-weight: 600; text-decoration: underline;">{{ config('app.support_email', 'support@tingtongthela.com') }}</a>.
     </p>
   </td>
 </tr>

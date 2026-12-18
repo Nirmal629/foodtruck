@@ -31,7 +31,34 @@
                 </div>
               </div>
 
-              <div class="col-md-4">
+              @php
+                $hasPlateOptions = (bool) ($homeMenu->has_plate_options ?? false);
+                $formatNumericValue = static fn($val) => isset($val) && $val !== ''
+                  ? (fmod((float) $val, 1.0) === 0.0 ? (int) $val : $val)
+                  : '';
+              @endphp
+
+              <div class="col-md-12">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-3 rounded-3 border bg-light-subtle">
+                  <div>
+                    <label class="form-label mb-0 fw-semibold" for="has_plate_options">Half Plate &amp; Full Plate Pricing</label>
+                    <small class="d-block text-muted">Turn ON to set Half Plate and Full Plate prices; turn OFF for a single Price.</small>
+                  </div>
+                  <div class="form-check form-switch form-switch-lg m-0">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      role="switch"
+                      name="has_plate_options"
+                      id="has_plate_options"
+                      value="1"
+                      {{ $hasPlateOptions ? 'checked' : '' }}
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 {{ $hasPlateOptions ? 'd-none' : '' }}" id="singlePriceCol">
                 <div class="required">
                   <label for="price" class="form-label">Price (₹)</label>
                   <div class="input-group">
@@ -42,14 +69,58 @@
                       id="price"
                       class="form-control"
                       placeholder="e.g. 120"
-                      value="{{ isset($homeMenu->price) ? (fmod((float) $homeMenu->price, 1.0) === 0.0 ? (int) $homeMenu->price : $homeMenu->price) : '' }}"
+                      value="{{ $formatNumericValue($homeMenu->price ?? null) }}"
                       step="0.01"
                       min="0"
                       max="999999.99"
-                      required
+                      {{ $hasPlateOptions ? '' : 'required' }}
                     >
                   </div>
                   <div id="price-error-container" class="error"></div>
+                </div>
+              </div>
+
+              <div class="col-md-4 {{ $hasPlateOptions ? '' : 'd-none' }}" id="halfPlateCol">
+                <div class="required">
+                  <label for="half_plate_price" class="form-label">Half Plate Price (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input
+                      type="number"
+                      name="half_plate_price"
+                      id="half_plate_price"
+                      class="form-control"
+                      placeholder="e.g. 70"
+                      value="{{ $formatNumericValue($homeMenu->half_plate_price ?? null) }}"
+                      step="0.01"
+                      min="0"
+                      max="999999.99"
+                      {{ $hasPlateOptions ? 'required' : '' }}
+                    >
+                  </div>
+                  <div id="half_plate_price-error-container" class="error"></div>
+                </div>
+              </div>
+
+              <div class="col-md-4 {{ $hasPlateOptions ? '' : 'd-none' }}" id="fullPlateCol">
+                <div class="required">
+                  <label for="full_plate_price" class="form-label">Full Plate Price (₹)</label>
+                  <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input
+                      type="number"
+                      name="full_plate_price"
+                      id="full_plate_price"
+                      class="form-control"
+                      placeholder="e.g. 130"
+                      value="{{ $formatNumericValue($homeMenu->full_plate_price ?? null) }}"
+                      step="0.01"
+                      min="0"
+                      max="999999.99"
+                      {{ $hasPlateOptions ? 'required' : '' }}
+                    >
+                  </div>
+                  <div id="full_plate_price-error-container" class="error"></div>
                 </div>
               </div>
 
@@ -153,7 +224,11 @@
                 </span>
                 <div class="d-flex align-items-center justify-content-center flex-wrap gap-2">
                   <span class="home-menu-preview-price" id="previewDishPrice">
-                    ₹{{ isset($homeMenu->price) ? (fmod((float) $homeMenu->price, 1.0) === 0.0 ? (int) $homeMenu->price : $homeMenu->price) : '120' }}
+                    @if ($hasPlateOptions)
+                      Half ₹{{ $formatNumericValue($homeMenu->half_plate_price ?? 70) }} | Full ₹{{ $formatNumericValue($homeMenu->full_plate_price ?? 130) }}
+                    @else
+                      ₹{{ isset($homeMenu->price) ? (fmod((float) $homeMenu->price, 1.0) === 0.0 ? (int) $homeMenu->price : $homeMenu->price) : '120' }}
+                    @endif
                   </span>
                   <span class="home-menu-preview-status {{ (int) ($homeMenu->status ?? 1) === 1 ? 'is-active' : 'is-inactive' }}" id="previewDishStatus">
                     {{ (int) ($homeMenu->status ?? 1) === 1 ? 'Active' : 'Inactive' }}
@@ -182,7 +257,23 @@
           maxlength: 150
         },
         price: {
-          required: true,
+          required: function() {
+            return !$('#has_plate_options').is(':checked');
+          },
+          number: true,
+          min: 0
+        },
+        half_plate_price: {
+          required: function() {
+            return $('#has_plate_options').is(':checked');
+          },
+          number: true,
+          min: 0
+        },
+        full_plate_price: {
+          required: function() {
+            return $('#has_plate_options').is(':checked');
+          },
           number: true,
           min: 0
         },
@@ -207,6 +298,16 @@
           required: "{{ __('validation.required', ['attribute' => 'Price']) }}",
           number: "Please enter a valid numeric price.",
           min: "Price must be 0 or greater."
+        },
+        half_plate_price: {
+          required: "{{ __('validation.required', ['attribute' => 'Half Plate Price']) }}",
+          number: "Please enter a valid numeric half plate price.",
+          min: "Half plate price must be 0 or greater."
+        },
+        full_plate_price: {
+          required: "{{ __('validation.required', ['attribute' => 'Full Plate Price']) }}",
+          number: "Please enter a valid numeric full plate price.",
+          min: "Full plate price must be 0 or greater."
         },
         image: {
           required: "{{ __('validation.required', ['attribute' => 'Dish Image']) }}"
@@ -297,10 +398,30 @@
       $('#previewDishName').text(val || 'Classic Crispy Burger');
     });
 
-    $('#price').on('input', function() {
-      const val = $(this).val().trim();
-      $('#previewDishPrice').text('₹' + (val !== '' ? val : '120'));
-    });
+    function syncHomeMenuPricePreview() {
+      const isPlate = $('#has_plate_options').is(':checked');
+      if (isPlate) {
+        const half = $('#half_plate_price').val().trim();
+        const full = $('#full_plate_price').val().trim();
+        $('#previewDishPrice').text(`Half ₹${half !== '' ? half : '70'} | Full ₹${full !== '' ? full : '130'}`);
+      } else {
+        const val = $('#price').val().trim();
+        $('#previewDishPrice').text('₹' + (val !== '' ? val : '120'));
+      }
+    }
+
+    function toggleHomeMenuPlatePricing() {
+      const isPlate = $('#has_plate_options').is(':checked');
+      $('#singlePriceCol').toggleClass('d-none', isPlate);
+      $('#halfPlateCol, #fullPlateCol').toggleClass('d-none', !isPlate);
+      $('#price').prop('required', !isPlate);
+      $('#half_plate_price, #full_plate_price').prop('required', isPlate);
+      syncHomeMenuPricePreview();
+    }
+
+    $('#has_plate_options').on('change', toggleHomeMenuPlatePricing);
+    $('#price, #half_plate_price, #full_plate_price').on('input', syncHomeMenuPricePreview);
+    toggleHomeMenuPlatePricing();
 
     $('input[name="status"]').on('change', function() {
       const isActive = $(this).val() === '1';

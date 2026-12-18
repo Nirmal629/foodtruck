@@ -37,9 +37,9 @@
       margin: 0 !important;
       padding: 0 !important;
       width: 100% !important;
-      background-color: #f1f5f9;
-      color: #334155;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fff7ed;
+      color: #3b2418;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
     @media only screen and (max-width: 640px) {
@@ -59,9 +59,9 @@
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f1f5f9; -webkit-font-smoothing: antialiased;">
+<body style="margin: 0; padding: 0; background-color: #fff7ed; -webkit-font-smoothing: antialiased;">
   <!-- Full Width Background Wrapper -->
-  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f1f5f9; table-layout: fixed;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fff7ed; table-layout: fixed;">
     <tr>
       <td align="center" style="padding: 32px 16px 40px;">
         <!--[if (gte mso 9)|(IE)]>
@@ -71,7 +71,7 @@
         <![endif]-->
         
         <!-- Main Card Container -->
-        <table class="email-container" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0; margin: 0 auto;">
+        <table class="email-container" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(173, 74, 14, 0.10); border: 1px solid #f2dfd0; margin: 0 auto;">
           <!-- Header -->
           @include('backend.includes.mail-header')
 

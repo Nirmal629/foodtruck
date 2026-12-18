@@ -12,14 +12,24 @@
       @endphp
 
       <div class="cart_page_block" id="product-cart-item-{{ $item->productVariant->id }}">
+        @php
+          $isHomeMenuCartItem = str_starts_with((string) ($item->productVariant->sku ?? ''), 'HM-');
+          $itemDetailUrl = $isHomeMenuCartItem ? route('home') : route('product.show', $item->productVariant->sku);
+          $cartThumb = !empty($item->productVariant->galleries[0]['file_name'])
+              ? asset('public/uploads/media/products/images/' . $item->productVariant->galleries[0]['file_name'])
+              : null;
+          if (!$cartThumb && $isHomeMenuCartItem) {
+              $hmId = (int) str_replace('HM-', '', $item->productVariant->sku);
+              $cartThumb = \App\Models\HomeMenu::find($hmId)?->thumbnail_url;
+          }
+          $cartThumb = $cartThumb ?: asset('public/backend/assetss/images/products/product_thumb.jpg');
+        @endphp
         <div class="product_thumb">
           <figure class="m-0">
-            <a href="{{ route('product.show', $item->productVariant->sku) }}"
+            <a href="{{ $itemDetailUrl }}"
               title="{{ $item->productVariant->name ?? '' }}">
               <img
-                src="{{ !empty($item->productVariant->galleries[0]['file_name'])
-                    ? asset('public/uploads/media/products/images/' . $item->productVariant->galleries[0]['file_name'])
-                    : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
+                src="{{ $cartThumb }}"
                 alt="{{ $item->productVariant->name ?? '' }}" class="imageFit">
             </a>
           </figure>
@@ -28,7 +38,7 @@
         <div class="product_info">
           <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div class="product_name_category">
-              <a style="all: unset; cursor: pointer;" href="{{ route('product.show', $item->productVariant->sku) }}">
+              <a style="all: unset; cursor: pointer;" href="{{ $itemDetailUrl }}">
                 <h5>
                   {{ $item->productVariant->name ?? '' }}
                   @if (!empty($item->plate_type))

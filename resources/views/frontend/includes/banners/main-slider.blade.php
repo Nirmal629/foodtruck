@@ -149,7 +149,7 @@
     height: 540px !important;
     min-height: 540px !important;
     max-height: 540px !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     overflow: hidden !important;
     border: none !important;
     outline: none !important;
@@ -165,7 +165,7 @@
     height: 100% !important;
     min-height: 100% !important;
     max-height: 100% !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     border: none !important;
     outline: none !important;
     background: transparent !important;
@@ -185,7 +185,7 @@
     margin: 0 !important;
     padding: 0 !important;
     position: relative !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     overflow: hidden !important;
     border: none !important;
     background: transparent !important;
@@ -199,7 +199,7 @@
     object-fit: cover !important;
     object-position: center top !important;
     display: block !important;
-    border-radius: 10px !important;
+    border-radius: 5px !important;
     border: none !important;
     transform: none !important;
   }
@@ -318,6 +318,7 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
     pointer-events: auto !important;
     margin: 0 auto !important;
+    border-radius: 5px !important;
   }
 
   .modern-home-hero .arrow-wrap .inside {
@@ -328,7 +329,7 @@
   .modern-home-hero .swipper_button {
     width: 34px !important;
     height: 34px !important;
-    border-radius: 50% !important;
+    border-radius: 5px !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
@@ -368,7 +369,7 @@
   .modern-home-hero .swiper-pagination .swiper-pagination-bullet {
     width: 8px !important;
     height: 8px !important;
-    border-radius: 999px !important;
+    border-radius: 5px !important;
     background: rgba(255, 255, 255, 0.45) !important;
     border: none !important;
     opacity: 1 !important;
@@ -431,7 +432,7 @@
       height: 360px !important;
       min-height: 360px !important;
       max-height: 360px !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     section.living__home-hero.modern-home-hero .swiper__1,
@@ -442,7 +443,7 @@
       height: 100% !important;
       min-height: 100% !important;
       max-height: 100% !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
   }
@@ -457,7 +458,7 @@
       height: 240px !important;
       min-height: 240px !important;
       max-height: 240px !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     section.living__home-hero.modern-home-hero .swiper__1,
@@ -468,7 +469,7 @@
       height: 100% !important;
       min-height: 100% !important;
       max-height: 100% !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
       border: none !important;
     }
     .modern-home-hero .arrow-wrap {

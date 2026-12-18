@@ -192,8 +192,8 @@
 }
 
 .popular-dishes-grid .showingbag .add-to-cart-btn {
-  width: 44px !important;
-  height: 44px !important;
+  width: 30px !important;
+  height: 30px !important;
   border-radius: 50% !important;
   background: rgba(255, 250, 244, 0.96) !important;
   color: var(--accent, #cc2823) !important;

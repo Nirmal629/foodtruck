@@ -7,6 +7,13 @@ use Illuminate\Validation\Rule;
 
 class HomeMenuRequest extends BaseRequest
 {
+  protected function prepareForValidation(): void
+  {
+    $this->merge([
+      'has_plate_options' => $this->boolean('has_plate_options') ? 1 : 0,
+    ]);
+  }
+
   /**
    * Get the validation rules that apply to the request.
    *
@@ -26,8 +33,11 @@ class HomeMenuRequest extends BaseRequest
           ->ignore($id)
           ->whereNull('deleted_at'),
       ],
-      'price'      => ['required', 'numeric', 'min:0', 'max:999999.99'],
-      'sort_order' => ['nullable', 'integer', 'min:0', 'max:99999'],
+      'has_plate_options' => ['required', 'in:0,1'],
+      'price'             => ['required_if:has_plate_options,0', 'nullable', 'numeric', 'min:0', 'max:999999.99'],
+      'half_plate_price'  => ['required_if:has_plate_options,1', 'nullable', 'numeric', 'min:0', 'max:999999.99'],
+      'full_plate_price'  => ['required_if:has_plate_options,1', 'nullable', 'numeric', 'min:0', 'max:999999.99'],
+      'sort_order'        => ['nullable', 'integer', 'min:0', 'max:99999'],
       'status'     => ['required', 'in:0,1'],
       'image'      => [
         $id ? 'nullable' : 'required',
@@ -47,10 +57,20 @@ class HomeMenuRequest extends BaseRequest
       'name.max'            => __('validation.max', ['attribute' => 'Dish Name', 'max' => '150']),
       'name.unique'         => __('validation.unique', ['attribute' => 'Dish Name']),
 
-      'price.required'      => __('validation.required', ['attribute' => 'Price']),
-      'price.numeric'       => 'The Price must be a valid number.',
-      'price.min'           => 'The Price must be at least 0.',
-      'price.max'           => 'The Price may not exceed 999999.99.',
+      'price.required_if'     => __('validation.required', ['attribute' => 'Price']),
+      'price.numeric'         => 'The Price must be a valid number.',
+      'price.min'             => 'The Price must be at least 0.',
+      'price.max'             => 'The Price may not exceed 999999.99.',
+
+      'half_plate_price.required_if' => __('validation.required', ['attribute' => 'Half Plate Price']),
+      'half_plate_price.numeric'     => 'The Half Plate Price must be a valid number.',
+      'half_plate_price.min'         => 'The Half Plate Price must be at least 0.',
+      'half_plate_price.max'         => 'The Half Plate Price may not exceed 999999.99.',
+
+      'full_plate_price.required_if' => __('validation.required', ['attribute' => 'Full Plate Price']),
+      'full_plate_price.numeric'     => 'The Full Plate Price must be a valid number.',
+      'full_plate_price.min'         => 'The Full Plate Price must be at least 0.',
+      'full_plate_price.max'         => 'The Full Plate Price may not exceed 999999.99.',
 
       'sort_order.integer'  => 'The Sort Order must be a whole number.',
       'sort_order.min'      => 'The Sort Order must be at least 0.',

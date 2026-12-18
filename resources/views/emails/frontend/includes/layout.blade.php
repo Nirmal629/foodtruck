@@ -37,9 +37,9 @@
       margin: 0 !important;
       padding: 0 !important;
       width: 100% !important;
-      background-color: #f1f5f9;
-      color: #334155;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fff7ed;
+      color: #3b2418;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
     @media only screen and (max-width: 640px) {
@@ -63,16 +63,16 @@
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f1f5f9; -webkit-font-smoothing: antialiased;">
+<body style="margin: 0; padding: 0; background-color: #fff7ed; -webkit-font-smoothing: antialiased;">
   @php
     $siteLogoUrl = function_exists('siteLogo') ? siteLogo() : null;
     $appName = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
-    $supportEmail = config('app.support_email', 'fortiercustomersupport@gmail.com');
+    $supportEmail = config('app.support_email', 'support@tingtongthela.com');
     $appUrl = config('app.url', '#');
   @endphp
 
   <!-- Full Background Wrapper -->
-  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f1f5f9; table-layout: fixed;">
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fff7ed; table-layout: fixed;">
     <tr>
       <td align="center" style="padding: 32px 16px 40px;">
         <!--[if (gte mso 9)|(IE)]>
@@ -82,29 +82,28 @@
         <![endif]-->
 
         <!-- Main Email Container -->
-        <table class="email-container" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); border: 1px solid #e2e8f0; margin: 0 auto;">
-          <!-- Header with Theme-Based Background & Properly Centered Website-Type Logo -->
+        <table class="email-container" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(173, 74, 14, 0.10); border: 1px solid #f2dfd0; margin: 0 auto;">
+          <!-- Header with Warm Food-Truck Theme Gradient & Centered Brand Card -->
           <tr>
-            <td align="center" bgcolor="#f0b334" style="padding: 26px 20px; text-align: center; background-color: #f0b334; background: linear-gradient(135deg, #f0b334 0%, #e09e1f 100%); border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom: 3px solid #d99316;">
+            <td align="center" bgcolor="#ec6100" style="padding: 28px 20px; text-align: center; background-color: #ec6100; background: linear-gradient(135deg, #f99603 0%, #ec6100 52%, #cc2823 100%); border-top-left-radius: 14px; border-top-right-radius: 14px; border-bottom: 3px solid #b91c1c;">
               <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; text-align: center;">
                 <tr>
                   <td align="center" style="text-align: center;">
                     <a href="{{ $appUrl }}" target="_blank" style="text-decoration: none; display: inline-block;">
-                      <!-- Website-Style Logo Card (matching website furniture__headerlogo design) -->
-                      <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); border: 1px solid rgba(255, 255, 255, 0.5);">
+                      <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; background-color: #ffffff; border-radius: 10px; box-shadow: 0 6px 18px rgba(35, 20, 13, 0.18); border: 1px solid rgba(255, 255, 255, 0.7);">
                         <tr>
-                          <td style="padding: 8px 18px; vertical-align: middle;">
+                          <td style="padding: 9px 20px; vertical-align: middle;">
                             <table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
                               <tr>
                                 @if(!empty($siteLogoUrl) && !str_contains($siteLogoUrl, '.svg'))
                                   <td style="vertical-align: middle; padding-right: 12px;">
-                                    <img src="{{ $siteLogoUrl }}" alt="{{ $appName }}" height="44" style="height: 44px; max-height: 44px; max-width: 130px; width: auto; display: block; border: 0; outline: none; text-decoration: none; border-radius: 4px; object-fit: contain;" />
+                                    <img src="{{ $siteLogoUrl }}" alt="{{ $appName }}" height="44" style="height: 44px; max-height: 44px; max-width: 130px; width: auto; display: block; border: 0; outline: none; text-decoration: none; border-radius: 6px; object-fit: contain;" />
                                   </td>
                                 @else
                                   <td style="vertical-align: middle; padding-right: 12px;">
                                     <table border="0" cellpadding="0" cellspacing="0">
                                       <tr>
-                                        <td style="background-color: #f0b334; width: 38px; height: 38px; border-radius: 6px; text-align: center; vertical-align: middle; color: #ffffff; font-size: 20px; font-weight: 800; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, Arial, sans-serif;">
+                                        <td style="background-color: #ec6100; width: 38px; height: 38px; border-radius: 8px; text-align: center; vertical-align: middle; color: #ffffff; font-size: 20px; font-weight: 800; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, Arial, sans-serif;">
                                           {{ strtoupper(substr($appName, 0, 1)) }}
                                         </td>
                                       </tr>
@@ -112,11 +111,11 @@
                                   </td>
                                 @endif
                                 <td style="vertical-align: middle; text-align: left;">
-                                  <span style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 800; color: #111827; letter-spacing: -0.4px; line-height: 1.15; display: block; margin: 0;">
+                                  <span style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 800; color: #23140d; letter-spacing: -0.4px; line-height: 1.15; display: block; margin: 0;">
                                     {{ $appName }}
                                   </span>
-                                  <span style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; color: #f0b334; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-top: 2px;">
-                                    Pvt. Ltd.
+                                  <span style="font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; color: #ec6100; letter-spacing: 1.3px; text-transform: uppercase; display: block; margin-top: 2px;">
+                                    Fresh Street Food &bull; Crafted Daily
                                   </span>
                                 </td>
                               </tr>
@@ -136,13 +135,13 @@
 
           <!-- Value / Trust Badges Strip -->
           <tr>
-            <td style="padding: 20px 30px; background: #f8fafc; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9;">
+            <td style="padding: 18px 24px; background: #fffaf4; border-top: 1px solid #f7e6d6; border-bottom: 1px solid #f7e6d6;">
               <table border="0" cellpadding="0" cellspacing="0" width="100%">
                 <tr>
-                  <td align="center" style="font-size: 12px; font-weight: 600; color: #64748b; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    <span style="display: inline-block; margin: 4px 10px;">🔒 100% Secure Checkout</span>
-                    <span style="display: inline-block; margin: 4px 10px;">📦 Fast Delivery</span>
-                    <span style="display: inline-block; margin: 4px 10px;">💬 24/7 Support</span>
+                  <td align="center" style="font-size: 12px; font-weight: 600; color: #7c4a2d; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <span style="display: inline-block; margin: 4px 10px;">&#128293; Freshly Prepared</span>
+                    <span style="display: inline-block; margin: 4px 10px;">&#128666; Fast Delivery</span>
+                    <span style="display: inline-block; margin: 4px 10px;">&#128274; 100% Secure</span>
                   </td>
                 </tr>
               </table>
@@ -151,19 +150,19 @@
 
           <!-- Footer -->
           <tr>
-            <td style="padding: 28px 40px 36px; background: #ffffff;">
+            <td style="padding: 28px 40px 34px; background: #ffffff;">
               <table border="0" cellpadding="0" cellspacing="0" width="100%">
                 <tr>
                   <td style="padding-bottom: 20px;">
                     <table border="0" cellpadding="0" cellspacing="0" width="100%">
                       <tr>
-                        <td class="mobile-stack" style="vertical-align: top; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                          <p style="margin: 0 0 4px; font-size: 14px; font-weight: 500; color: #64748b;">Warm regards,</p>
-                          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #0f172a;">The {{ $appName }} Team</p>
+                        <td class="mobile-stack" style="vertical-align: top; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                          <p style="margin: 0 0 3px; font-size: 13px; font-weight: 500; color: #7c5c4b;">Warm regards,</p>
+                          <p style="margin: 0; font-size: 16px; font-weight: 700; color: #23140d;">The {{ $appName }} Team</p>
                         </td>
-                        <td class="mobile-stack" style="vertical-align: top; text-align: right; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-top: 10px;">
-                          <a href="mailto:{{ $supportEmail }}" style="display: inline-block; font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none; padding: 6px 14px; background: #eff6ff; border-radius: 6px;">
-                            Contact Customer Support
+                        <td class="mobile-stack" style="vertical-align: top; text-align: right; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-top: 6px;">
+                          <a href="mailto:{{ $supportEmail }}" style="display: inline-block; font-size: 12.5px; font-weight: 600; color: #cc2823; text-decoration: none; padding: 7px 16px; background: #fff3e6; border: 1px solid #fbd5b5; border-radius: 999px;">
+                            Contact Support
                           </a>
                         </td>
                       </tr>
@@ -171,12 +170,12 @@
                   </td>
                 </tr>
                 <tr>
-                  <td style="border-top: 1px dashed #e2e8f0; padding-top: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    <p style="margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #94a3b8; text-align: center;">
+                  <td style="border-top: 1px dashed #f0d8c4; padding-top: 18px; font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <p style="margin: 0 0 6px; font-size: 12px; line-height: 18px; color: #8c6852; text-align: center;">
                       You received this email because of activity associated with your account on 
-                      <a href="{{ $appUrl }}" target="_blank" style="color: #64748b; text-decoration: underline;">{{ $appName }}</a>.
+                      <a href="{{ $appUrl }}" target="_blank" style="color: #ec6100; font-weight: 600; text-decoration: underline;">{{ $appName }}</a>.
                     </p>
-                    <p style="margin: 0; font-size: 12px; color: #94a3b8; text-align: center;">
+                    <p style="margin: 0; font-size: 12px; color: #a17f6b; text-align: center;">
                       &copy; {{ date('Y') }} {{ $appName }}. All rights reserved.
                     </p>
                   </td>

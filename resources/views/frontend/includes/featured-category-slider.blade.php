@@ -57,7 +57,7 @@
       </div>
 
       <div class="filterswrap popular-dishes-viewall d-flex align-items-center justify-content-center">
-        <a href="{{ route('category.list') }}" class="btn learnmore_btn" style="text-decoration: none;" title="View All Menu Items">
+        <a href="{{ route('category.list') }}" class="btn learnmore_btn popular-dishes-viewall-btn" style="text-decoration: none;" title="View All Menu Items">
           View All
         </a>
       </div>
@@ -109,7 +109,7 @@
                   <div class="price font18 fw-bold text-dark d-flex align-items-center flex-wrap gap-2">
                     <span class="fs-6">{{ $dish['price'] }}</span>
                   </div>
-                  <a href="{{ route('category.list') }}" class="viewbtn btn-sm rounded-pill px-3 details_link">View</a>
+                  <a href="{{ route('category.list') }}" class="viewbtn btn-sm px-3 details_link">View</a>
                 </div>
               </div>
             </div>
@@ -126,4 +126,30 @@
   <link
     href="{{ asset('public/frontend/assets/dart-scss/popular-dishes.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/popular-dishes.css')) }}"
     rel="stylesheet">
+  <style>
+    main .modern-home-page .popular-dishes-section .popular-dishes-viewall a.btn.learnmore_btn.popular-dishes-viewall-btn,
+    .popular-dishes-section .popular-dishes-viewall a.btn.learnmore_btn.popular-dishes-viewall-btn {
+      border-radius: 5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px !important;
+    }
+
+    .popular-dishes-section .product-card .viewbtn,
+    .popular-dishes-section .product-card a.viewbtn.rounded-pill {
+      border-radius: 5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.2px !important;
+      transition: all 0.22s ease !important;
+    }
+
+    .popular-dishes-section .product-card .viewbtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -2px rgba(236, 97, 0, 0.28);
+    }
+
+    .popular-dishes-section .showingbag .add-to-cart-btn,
+    .popular-dishes-section .product-card .add-to-cart-btn {
+      border-radius: 5px !important;
+    }
+  </style>
 @endpush

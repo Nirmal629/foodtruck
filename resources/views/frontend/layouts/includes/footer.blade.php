@@ -66,7 +66,7 @@
           <h2 class="head">Contact Us</h2>
           @php
             $footerPhone = $siteSettings['site_primary_phone'] ?? ($siteSettings['phone'] ?? '+91 91 730 69721');
-            $footerEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'fortiercustomersupport@gmail.com');
+            $footerEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'support@tingtongthela.in');
             $footerAddr1 = !empty($siteSettings['address1']) ? $siteSettings['address1'] : ($siteSettings['address'] ?? 'Rajkot, Gujarat, India');
             $footerAddr2 = !empty($siteSettings['address2']) ? $siteSettings['address2'] : ($siteSettings['sector'] ?? '');
           @endphp
