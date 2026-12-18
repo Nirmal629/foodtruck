@@ -1,6 +1,6 @@
 <div class="modal genericmodal fade AddNewAddressModal modern_address_modal" id="createOrUpdateAddressModal" tabindex="-1" aria-labelledby="createOrUpdateAddressModalLabel"
   aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content modern_modal_content">
       <div class="modal-header modern_modal_header">
         <div class="d-flex align-items-center gap-3">
@@ -14,9 +14,9 @@
         </div>
         <button type="button" class="btn-close modern_close_btn" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
-      <div class="modal-body modern_modal_body">
-        <form class="allForm modern_address_form" id="address_add_edit_form">
-          @csrf
+      <form class="allForm modern_address_form d-flex flex-column overflow-hidden flex-grow-1" id="address_add_edit_form">
+        @csrf
+        <div class="modal-body modern_modal_body">
           <input type="hidden" name="id" id="address_id">
 
           <div class="form-element name">
@@ -62,16 +62,16 @@
             <label class="form-label">Pincode <em>*</em></label>
             <input name="pincode" type="text" class="form-field" placeholder="6-digit PIN code">
           </div>
-          <div class="form-check modern_default_check defaultaddress mb-3">
+          <div class="form-check modern_default_check defaultaddress">
             <input class="form-check-input" type="checkbox" name="is_default" id="defaultaddress">
-            <label class="form-check-label font14 fw-medium" for="defaultaddress">Make this as my default address</label>
+            <label class="form-check-label font13 fw-medium text-dark" for="defaultaddress">Make this as my default address</label>
           </div>
-          <div class="action modern_modal_actions d-flex align-items-center gap-3 pt-2">
-            <button type="button" class="btn modern_cancel_btn custom-btn-close" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn modern_save_btn">Save Details</button>
-          </div>
-        </form>
-      </div>
+        </div>
+        <div class="modal-footer action modern_modal_actions d-flex align-items-center gap-2">
+          <button type="button" class="btn modern_cancel_btn custom-btn-close w-50" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn modern_save_btn w-50">Save Details</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

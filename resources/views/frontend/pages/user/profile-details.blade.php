@@ -17,7 +17,7 @@
     </div>
   </section> -->
   <section class="furniture_myaccount_wrap account-theme-section pt-2 pb-5">
-    <div class="container">
+    <div class="container-xxl">
       <div class="row mb-4">
         <div class="col-lg-12">
           <div class="account-page-header">
@@ -33,7 +33,7 @@
             @include('frontend.pages.user.includes.profile-sidebar')
             <div class="right_content">
               <div class="profile_details modern_profile_card h-100">
-                <div class="heading d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                <div class="heading d-flex justify-content-between align-items-center border-bottom pb-3">
                   <div>
                     <h2 class="font22 fw-bold text-dark m-0">Profile Details</h2>
                     <p class="text-muted font13 mb-0 mt-1">Your registered personal information</p>

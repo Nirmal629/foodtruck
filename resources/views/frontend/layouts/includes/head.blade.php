@@ -15,7 +15,8 @@
       'og_image' => $og_image ?? null,
       'robots' => $meta_robots ?? null,
   ]);
-  $headFaviconUrl = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('public/favicon.ico');
+  $headFaviconBase = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('public/favicon.ico');
+  $headFaviconUrl = $headFaviconBase . (str_contains($headFaviconBase, '?') ? '&' : '?') . 'v=' . substr(md5($headFaviconBase), 0, 8);
   $jsonLdSchemas = array_merge(
       [\App\Services\Frontend\SeoService::organizationSchema()],
       is_array($seoSchemas ?? null) ? $seoSchemas : []

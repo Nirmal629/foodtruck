@@ -64,7 +64,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
    LEFT ACCOUNT SIDEBAR — THEME STYLED & MOBILE-FRIENDLY PILL NAV
    ========================================================================== */
 .orders-page-section .my_account_wrap {
-  gap: 26px !important;
+  gap: 12px !important;
   align-items: flex-start !important;
 }
 
@@ -73,7 +73,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   min-width: 300px !important;
   background: #ffffff !important;
   border: 1px solid rgba(236, 97, 0, 0.14) !important;
-  border-radius: 20px !important;
+  border-radius: 5px !important;
   box-shadow: 0 18px 42px -20px rgba(45, 22, 9, 0.14) !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -171,17 +171,17 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 .orders-page-section .right_content .profile_details {
   background: #ffffff !important;
   border: 1px solid rgba(236, 97, 0, 0.14) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 22px 46px -22px rgba(45, 22, 9, 0.14) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 10px 26px -14px rgba(42, 24, 16, 0.12) !important;
   position: relative;
   overflow: hidden !important;
 }
 
-.my_account_wrap .right_content .profile_details {
+/* .my_account_wrap .right_content .profile_details {
   padding: 2rem 1.5rem;
-}
+} */
 
-.orders-page-section .right_content .profile_details::before {
+/* .orders-page-section .right_content .profile_details::before {
   content: "";
   position: absolute;
   top: 0;
@@ -191,10 +191,11 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
   pointer-events: none;
   z-index: 2;
-}
+} */
 
 .orders-page-section .right_content .profile_details>.heading {
-  padding: 22px 28px 16px !important;
+  /* padding: 22px 28px 16px !important; */
+  padding: 20px !important;
   background: #fffcf8;
   border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
 }
@@ -207,7 +208,8 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 }
 
 .orders-page-section .right_content .profile_details>.info {
-  padding: 24px 10px !important;
+  padding: 20px !important;
+  margin-top: 0px !important;
 }
 
 /* Order Card Box */
@@ -246,7 +248,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 
 .orders-page-section .order_status_wrap .status_wrap {
   display: flex !important;
-  align-items: center !important;
+  align-items: start !important;
   gap: 14px !important;
   min-width: 0;
   flex: 1 1 auto;
@@ -254,10 +256,10 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 
 .orders-page-section .status_wrap .icon,
 .orders-page-section .status_wrap .icon.active {
-  width: 44px !important;
-  height: 44px !important;
+  width: 35px !important;
+  height: 35px !important;
   flex-shrink: 0 !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
   color: #ffffff !important;
   box-shadow: 0 6px 14px -4px rgba(236, 97, 0, 0.38);
@@ -342,7 +344,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   height: 92px !important;
   max-width: none !important;
   aspect-ratio: auto !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
   background: #fff9f2 !important;
   border: 1px solid rgba(236, 97, 0, 0.14) !important;
   padding: 6px;
@@ -430,7 +432,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   padding: 16px 18px !important;
   background: #fffaf4 !important;
   border: 1px solid rgba(236, 97, 0, 0.14) !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
 }
 
 .orders-page-section .delivery_address h4 {
@@ -460,7 +462,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   padding: 18px 18px 6px !important;
   background: #fffcf8 !important;
   border: 1px solid rgba(236, 97, 0, 0.12) !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
 }
 
 .orders-page-section .track_card_wrap .track_card:before {
@@ -548,7 +550,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   border: 1px solid rgba(236, 97, 0, 0.2);
   color: #23140d !important;
   padding: 7px 25px;
-  border-radius: 9999px;
+  border-radius: 5px;
   font-size: 13.5px !important;
   font-weight: 700 !important;
 }
@@ -562,7 +564,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 .orders-page-section .empty-orders-card .learnmore_btn {
   height: 44px !important;
   padding: 0 22px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   background-color: var(--primary, #ec6100) !important;
   background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
   background-origin: border-box !important;
@@ -668,7 +670,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   position: relative;
 }
 
-#HelpModal .modal-content::before {
+/* #HelpModal .modal-content::before {
   content: "";
   position: absolute;
   top: 0;
@@ -677,7 +679,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   height: 4px;
   background: linear-gradient(90deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
   z-index: 3;
-}
+} */
 
 #HelpModal .modal-header {
   background: #fffcf8 !important;
@@ -859,4 +861,671 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   .my_account_wrap .right_content .profile_details {
     padding: 2rem 0.5rem;
   }
+}
+
+
+/* Orders Page Profile-Matched Theme & 5px Radius Polish */
+.orders-page-section .profile_details {
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 26px -14px rgba(42, 24, 16, 0.12) !important;
+}
+
+.orders-page-section .profile_details>.heading {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%);
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.orders-page-section .profile_order_return_box {
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  background: #ffffff !important;
+  box-shadow: 0 6px 18px -14px rgba(42, 24, 16, 0.14);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.orders-page-section .profile_order_return_box:hover {
+  border-color: rgba(236, 97, 0, 0.34) !important;
+  box-shadow: 0 12px 24px -16px rgba(236, 97, 0, 0.22);
+}
+
+.orders-page-section .order_status_wrap {
+  padding: 14px 18px !important;
+  background: #fffaf4;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+}
+
+.orders-page-section .order_status_wrap .icon {
+  border-radius: 5px !important;
+}
+
+.orders-page-section .viewdetails a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 5px !important;
+  background: #ffffff;
+  border: 1px solid rgba(236, 97, 0, 0.26);
+  color: var(--primary, #ec6100);
+  font-size: 13px !important;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.orders-page-section .viewdetails a:hover {
+  background: var(--primary, #ec6100);
+  color: #ffffff;
+  border-color: var(--primary, #ec6100);
+}
+
+.orders-page-section .order-eta-pill,
+.orders-page-section .order-action-btn,
+.orders-page-section .empty-orders-card,
+.orders-page-section .btn {
+  border-radius: 5px !important;
+}
+
+/* Order History Header Chips & Order Number Pill */
+.orders-page-section .order-summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5b4031;
+  background: #fffaf4;
+  border: 1px solid rgba(236, 97, 0, 0.18);
+}
+
+.orders-page-section .order-summary-chip.is-active {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.orders-page-section .order-summary-chip.is-delivered {
+  color: #15803d;
+  background: #f0fdf4;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.orders-page-section .order-num-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(236, 97, 0, 0.1);
+  color: var(--primary, #ec6100);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orders-page-section .product_details {
+  border-bottom: 1px dashed rgba(236, 97, 0, 0.1);
+}
+
+.orders-page-section .product_details:last-of-type {
+  border-bottom: none;
+}
+
+/* Rate & Write Review Bar + Star Rating + Modal Design (5px Radius) */
+.review-prompt-bar {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 5px;
+  background: #fffaf4;
+  border: 1px solid rgba(236, 97, 0, 0.16);
+  text-decoration: none !important;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.review-prompt-bar:hover {
+  background: #fff5ea;
+  border-color: rgba(236, 97, 0, 0.36);
+  box-shadow: 0 6px 14px -10px rgba(236, 97, 0, 0.25);
+}
+
+.review-stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.review-stars-row .star,
+.review-modal-stars .star {
+  font-size: 20px;
+  color: #d6c3b3;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.review-modal-stars .star {
+  font-size: 26px;
+}
+
+.review-modal-stars .star:hover {
+  transform: scale(1.15);
+  color: #f59e0b;
+}
+
+.review-stars-row .star.active,
+.review-modal-stars .star.active {
+  color: #f59e0b !important;
+}
+
+.review-rating-hint {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6b4e3d;
+}
+
+.review-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px -4px rgba(236, 97, 0, 0.4);
+}
+
+.review-cta-pill .material-symbols-outlined {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#WriteReviewModal .modal-content {
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.16);
+  overflow: hidden;
+}
+
+#WriteReviewModal .review-modal-header {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%);
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12);
+  padding: 16px 24px;
+}
+
+#WriteReviewModal .review-modal-dish-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 5px;
+  background: #fffaf4;
+  border: 1px solid rgba(236, 97, 0, 0.14);
+}
+
+#WriteReviewModal .review-modal-dish-card figure {
+  max-width: 72px;
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+#WriteReviewModal .form-control,
+#WriteReviewModal .upload__btn,
+#WriteReviewModal .modal-cancel-btn,
+#WriteReviewModal .modal-submit-btn {
+  border-radius: 5px !important;
+}
+
+#WriteReviewModal .modal-submit-btn {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Consistent 20px Order Card Alignment & Review Bar Padding */
+.orders-page-section .order_status_wrap {
+  padding: 16px 20px !important;
+}
+
+.orders-page-section .product_details {
+  padding: 16px 20px !important;
+  gap: 14px;
+}
+
+.orders-page-section .rate_write {
+  padding: 4px 20px 16px !important;
+}
+
+.orders-page-section .review-prompt-bar {
+  padding: 12px 16px !important;
+}
+
+.orders-page-section .exchange {
+  padding: 14px 20px !important;
+}
+
+/* Keep Rate & Write Review Link in Normal Flow (No Absolute Positioning) */
+.orders-page-section .profile_order_return_box .rate_write>a,
+.profile_order_return_box .rate_write>a {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Enhanced Write Review Modal UI/UX */
+#WriteReviewModal .modal-dialog {
+  max-width: 540px;
+}
+
+#WriteReviewModal .form-control {
+  border: 1px solid #e7d5c5;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#WriteReviewModal .form-control:focus {
+  border-color: var(--primary, #ec6100);
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.14);
+}
+
+#WriteReviewModal .review-upload-zone {
+  padding: 12px 14px;
+  border-radius: 5px;
+  background: #fffaf4;
+  border: 1px dashed rgba(236, 97, 0, 0.35);
+}
+
+#WriteReviewModal .upload__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid rgba(236, 97, 0, 0.24);
+  color: var(--primary, #ec6100);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#WriteReviewModal .upload__btn:hover {
+  background: #fff3e6;
+  border-color: var(--primary, #ec6100);
+}
+
+#WriteReviewModal .modal-cancel-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-weight: 600;
+  padding: 10px 18px;
+}
+
+#WriteReviewModal .modal-cancel-btn:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+#WriteReviewModal .modal-submit-btn {
+  padding: 10px 20px;
+}
+
+/* High-Specificity #WriteReviewModal Polish (Overrides Legacy .genericmodal Rules) */
+#WriteReviewModal.genericmodal .modal-dialog {
+  max-width: 540px !important;
+  margin: 1.5rem auto !important;
+}
+
+#WriteReviewModal.genericmodal .modal-content {
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.2) !important;
+  box-shadow: 0 24px 48px -16px rgba(35, 20, 13, 0.28) !important;
+}
+
+/*
+#WriteReviewModal.genericmodal .modal-body {
+  padding: 20px 24px 24px !important;
+} */
+
+#WriteReviewModal.genericmodal .review-modal-dish-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card figure {
+  width: 68px !important;
+  height: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  background: #ffffff;
+  border: 1px solid rgba(236, 97, 0, 0.14);
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card figure img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card .details {
+  padding: 0 !important;
+  width: auto !important;
+  flex: 1 1 auto !important;
+}
+
+#WriteReviewModal.genericmodal #ratingText:not(:empty) {
+  display: inline-block;
+  margin-top: 6px !important;
+  padding: 2px 10px;
+  border-radius: 5px;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+#WriteReviewModal.genericmodal .upload__btn-box {
+  width: 100% !important;
+  display: block !important;
+}
+
+#WriteReviewModal.genericmodal .upload__btn {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#WriteReviewModal.genericmodal .upload__img-wrap {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+#WriteReviewModal.genericmodal .upload__img-box {
+  width: 68px !important;
+  height: 68px !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(236, 97, 0, 0.22);
+}
+
+#WriteReviewModal.genericmodal .upload__img-box .img-bg {
+  width: 100% !important;
+  height: 100% !important;
+  padding-bottom: 0 !important;
+}
+
+/* Refined Dish Card Inside Write Review Modal */
+#WriteReviewModal.genericmodal .review-modal-dish-card {
+  background: linear-gradient(135deg, #fffaf4 0%, #fff3e6 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.2) !important;
+  border-left: 3px solid var(--primary, #ec6100) !important;
+  padding: 14px !important;
+  gap: 14px !important;
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card figure {
+  width: 72px !important;
+  height: 72px !important;
+  min-width: 72px !important;
+  max-width: 72px !important;
+  padding: 2px;
+  background: #ffffff;
+  border: 1px solid rgba(236, 97, 0, 0.2);
+  box-shadow: 0 4px 10px -4px rgba(42, 24, 16, 0.16);
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card .review-dish-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--primary, #ec6100);
+  margin-bottom: 2px;
+}
+
+#WriteReviewModal.genericmodal .review-modal-dish-card #modal_variant_name {
+  font-size: 16.5px !important;
+  line-height: 1.3 !important;
+  color: #23140d !important;
+}
+
+/* Theme-Matched Consent Checkbox & Footer Polish in #WriteReviewModal */
+#WriteReviewModal.genericmodal .review-consent-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px !important;
+  margin-top: 8px !important;
+  margin-bottom: 12px !important;
+  margin-left: 0 !important;
+  border-radius: 5px;
+  background: #fffaf4;
+  border: 1px solid rgba(236, 97, 0, 0.14);
+}
+
+/* #WriteReviewModal.genericmodal .review-modal-actions {
+  margin-left: -24px !important;
+  margin-right: -24px !important;
+  padding: 14px 24px 0 !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.14) !important;
+} */
+
+#WriteReviewModal.genericmodal .review-modal-actions .btn {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+}
+
+#WriteReviewModal.genericmodal .review-consent-box .form-check-input {
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px !important;
+  border-color: rgba(236, 97, 0, 0.45);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#WriteReviewModal.genericmodal .review-consent-box .form-check-input:checked {
+  background-color: var(--primary, #ec6100) !important;
+  border-color: var(--primary, #ec6100) !important;
+}
+
+#WriteReviewModal.genericmodal .review-consent-box .form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.18) !important;
+}
+
+#WriteReviewModal.genericmodal .review-consent-box .form-check-label {
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* Always-Visible Theme-Colored Notched Border for Review Textarea */
+#WriteReviewModal.genericmodal .form-textarea {
+  position: relative !important;
+  margin-top: 18px !important;
+}
+
+#WriteReviewModal.genericmodal .form-textarea .form-label {
+  position: absolute !important;
+  top: -10px !important;
+  left: 12px !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  background: #ffffff !important;
+  color: var(--primary, #ec6100) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#WriteReviewModal.genericmodal .form-textarea textarea.form-control {
+  border: 1.5px solid rgba(236, 97, 0, 0.55) !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  padding: 14px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#WriteReviewModal.genericmodal .form-textarea textarea.form-control:focus {
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.14) !important;
+  outline: none !important;
+}
+
+/* Fixed Header & Footer with Scrollable Body in #WriteReviewModal */
+#WriteReviewModal.genericmodal .modal-content {
+  max-height: 90vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#WriteReviewModal.genericmodal #reviewForm {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#WriteReviewModal.genericmodal .review-modal-header {
+  flex-shrink: 0 !important;
+}
+
+#WriteReviewModal.genericmodal .modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 20px 24px 16px !important;
+}
+
+#WriteReviewModal.genericmodal .review-modal-actions {
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+  margin: 0 !important;
+  padding: 14px 24px !important;
+  background: #ffffff !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.14) !important;
+}
+
+/* Match #HelpModal (Cancel / Return Order Modal) to #WriteReviewModal */
+#HelpModal.genericmodal .modal-dialog {
+  max-width: 540px !important;
+  margin: 1.5rem auto !important;
+}
+
+#HelpModal.genericmodal .modal-content {
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.2) !important;
+  box-shadow: 0 24px 48px -16px rgba(35, 20, 13, 0.28) !important;
+  max-height: 90vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+#HelpModal.genericmodal .review-modal-header {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%);
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12);
+  padding: 16px 24px;
+  flex-shrink: 0 !important;
+}
+
+#HelpModal.genericmodal .modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 20px 24px 16px !important;
+}
+
+#HelpModal.genericmodal .form-textarea {
+  position: relative !important;
+  margin-top: 10px !important;
+}
+
+#HelpModal.genericmodal .form-textarea .form-label {
+  position: absolute !important;
+  top: -10px !important;
+  left: 12px !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  background: #ffffff !important;
+  color: var(--primary, #ec6100) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+#HelpModal.genericmodal .form-textarea textarea.form-control {
+  border: 1.5px solid rgba(236, 97, 0, 0.55) !important;
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  padding: 14px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#HelpModal.genericmodal .form-textarea textarea.form-control:focus {
+  border-color: var(--primary, #ec6100) !important;
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.14) !important;
+  outline: none !important;
+}
+
+#HelpModal.genericmodal .review-modal-actions {
+  flex-shrink: 0 !important;
+  flex-wrap: nowrap !important;
+  margin: 0 !important;
+  padding: 14px 24px !important;
+  background: #ffffff !important;
+  border-top: 1px solid rgba(236, 97, 0, 0.14) !important;
+}
+
+#HelpModal.genericmodal .review-modal-actions .btn {
+  flex: 1 1 50% !important;
+  width: 50% !important;
+  border-radius: 5px !important;
+}
+
+#HelpModal.genericmodal .modal-cancel-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-weight: 600;
+  padding: 10px 18px;
+}
+
+#HelpModal.genericmodal .modal-submit-btn {
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 10px 20px;
 }

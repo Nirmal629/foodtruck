@@ -1,5 +1,6 @@
 @extends('frontend.layouts.app')
 @push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/account-profile.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/account-profile.css')) }}" rel="stylesheet">
   <link href="{{ asset('public/frontend/assets/dart-scss/orders-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/orders-page.css')) }}" rel="stylesheet">
   <style>
     .disabled-link {
@@ -14,20 +15,30 @@
   // pd($orders);
 @endphp
 @section('content')
-
-  <section class="breadcrumb-wrapper py-4 border-top">
+  <section class="furniture_myaccount_wrap account-theme-section orders-page-section pt-3 pb-5">
     <div class="container-xxl">
-      <ul class="breadcrumbs">
-        <li><a href="{{ route('home') }}">Home</a></li>
-        <li>Account</li>
-      </ul>
-    </div>
-  </section>
-  <section class="furniture_myaccount_wrap orders-page-section pt-4">
-    <div class="container flow-rootX3">
-      <div class="row">
+      <div class="row mb-4">
         <div class="col-lg-12">
-          <h1 class="fw-normal mt-0 font45 c--blackc">Account</h1>
+          <div class="account-page-header account-hero-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+              <span class="account-hero-eyebrow">
+                <span class="material-symbols-outlined">receipt_long</span>
+                Order #{{ $order['order_number'] }}
+              </span>
+              <h1 class="fw-bold m-0 font28 text-dark mt-1">Order Details</h1>
+              <p class="text-muted m-0 font14 mt-1">View order items, live delivery countdown, status timeline, and invoice.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="{{ route('orders') }}" class="btn account-btn-outline">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Orders
+              </a>
+              <a href="{{ route('category.list') }}" class="btn account-btn-primary">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                Order Fresh Food
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -37,8 +48,12 @@
             @include('frontend.pages.user.includes.profile-sidebar')
             <div class="right_content">
               <div class="profile_details overflow-hidden border flow-rootX3 h-100">
-                <div class="heading border-bottom pb-4">
-                  <h2 class="font25 fw-medium m-0 c--blackc">Order Details</h2>
+                <div class="heading border-bottom px-4 py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <h2 class="font20 fw-bold m-0 c--blackc">Order Overview</h2>
+                    <span class="font12 text-muted">Placed on {{ \Carbon\Carbon::parse($order['created_at'])->format('D, j M Y, h:i A') }}</span>
+                  </div>
+                  <span class="order-num-pill">#{{ $order['order_number'] }}</span>
                 </div>
                 @php
                   use App\Enums\OrderStatus;
@@ -119,77 +134,72 @@
                   // $latestStatusIds = $order->orderHistories->sortBy('created_at')->take(3)->pluck('status')->toArray();
                 @endphp
 
-                <div class="info flow-rootX2">
-                  <div class="profile_order_return_box border">
-                    <div class="order_status_wrap pb-4 border-bottom">
-                      <div class="status_wrap">
-                        <div class="icon active"><span
-                            class="material-symbols-outlined font22">{{ $statusIcons[$currentStatus] ?? 'help_outline' }}</span>
+                <div class="info flow-rootX2 p-3 p-md-4">
+                  <div class="profile_order_return_box border mb-0">
+                    <div class="order_status_wrap d-flex align-items-center justify-content-between flex-wrap gap-3">
+                      <div class="status_wrap d-flex align-items-center gap-3">
+                        <div class="icon active d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; border-radius: 5px;">
+                          <span class="material-symbols-outlined font22">{{ $statusIcons[$currentStatus] ?? 'help_outline' }}</span>
                         </div>
-                        <div class="txts flow-rootx2">
+                        <div class="txts">
                           <div class="txt">
-                            <h4 class="font20 mb-0 fw-normal c--blackc">
-                              {{ $labels[$currentStatus] ?? 'Unknown Status' }}</h4>
-                            <div class="date font14 c--gry">on
-                              {{ \Carbon\Carbon::parse($latestStatusLog->created_at)->format('D, j M') }}</div>
-                            <div class="date font14 c--gry">
-                              {{ '#' . $order['order_number'] }}</div>
+                            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                              <h4 class="font16 mb-0 fw-bold c--blackc">
+                                {{ $labels[$currentStatus] ?? 'Unknown Status' }}
+                              </h4>
+                              <span class="order-num-pill">#{{ $order['order_number'] }}</span>
+                            </div>
+                            <div class="date font13 text-muted">
+                              Updated on {{ \Carbon\Carbon::parse($latestStatusLog->created_at ?? $order['created_at'])->format('D, j M Y, h:i A') }}
+                            </div>
                             @include('frontend.includes.order-eta-badge', [
                               'status' => $currentStatus,
                               'estimatedDeliveryAt' => $order['estimated_delivery_at'] ?? null,
                             ])
                           </div>
-
                         </div>
+                      </div>
+                      <div class="text-end ms-auto">
+                        <span class="d-block font11 text-uppercase text-muted fw-semibold">Order Total</span>
+                        <span class="font18 fw-bold text-dark">{{ displayPrice($order['net_total']) }}</span>
                       </div>
                     </div>
+
                     @foreach ($items as $item)
                       @php
+                        $isHomeMenuItem = str_starts_with((string) ($item->variant->sku ?? ''), 'HM-');
+                        $itemLink = $isHomeMenuItem ? route('home') : route('product.show', $item->variant->sku);
                         $defaultImage = $item->variant->images[0]->gallery->file_name ?? null;
+                        $itemThumb = $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : null;
+                        if (!$itemThumb && $isHomeMenuItem) {
+                          $hmId = (int) str_replace('HM-', '', (string) $item->variant->sku);
+                          $itemThumb = \App\Models\HomeMenu::find($hmId)?->thumbnail_url;
+                        }
+                        $itemThumb = $itemThumb ?: asset('public/backend/assetss/images/products/product_thumb.jpg');
                       @endphp
-                      <div class="product_details edit my-4">
-                        <a href="{{ route('product.show', $item->variant->sku) }}" title="{{ $item->variant->name }}"></a>
-                        <figure class="ratio ratio-1000x1000 mb-0"><img
-                            src="{{ $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
-                            alt="Mayuri" title="Mayuri" /></figure>
+                      <div class="product_details">
+                        <a href="{{ $itemLink }}" title="{{ $item->variant->name }}"></a>
+                        <figure class="ratio ratio-1000x1000 mb-0" style="max-width: 84px; border-radius: 5px; overflow: hidden;"><img
+                            src="{{ $itemThumb }}"
+                            alt="{{ $item->variant->name }}" title="{{ $item->variant->name }}" /></figure>
 
-                        <div class="details flow-rootX">
-                          <div class="top flow-rootX">
-                            <h3 class="font35 fw-normal c--blackc">{{ $item->variant->name }}</h3>
-                            <p class="font20 fw-normal c--blackc mb-0">Unit Selected :{{ $item->quantity ?? 0 }}</p>
-                          </div>
-                          @php
-                            $regularPrice = $item->regular_price;
-                            $sellPrice = $item->sell_price;
-                            $showDiscount = $regularPrice > $sellPrice && $regularPrice > 0;
-                            $discountPercent = $showDiscount
-                                ? round((($regularPrice - $sellPrice) / $regularPrice) * 100)
-                                : 0;
-                          @endphp
-                          <div class="bottom">
-                            <h2 class="font35 fw-normal c--blackc">{{ displayPrice($sellPrice) }}</h2>
-                            {{-- @if ($showDiscount)
-                            <span class="c--oldprice text-decoration-line-through">
-                              {{ displayPrice($regularPrice) }}
-                            </span>
-                          @endif --}}
-                          </div>
+                        <div class="details ps-3">
+                          <h3 class="font18 fw-semibold c--blackc mb-1">
+                            {{ $item->variant->name }}@if(!empty($item->plate_type)) ({{ ucfirst($item->plate_type) }} Plate)@endif
+                          </h3>
+                          <p class="font13 text-muted mb-0">Qty: {{ $item->quantity ?? 1 }} &bull; Price: {{ displayPrice($item->sell_price) }}</p>
                         </div>
                       </div>
 
-                      {{-- <div class="exchange border-top border-bottom py-4">Exchange/Return window closed on Tue, 17 Dec
-                      </div> --}}
                       @include('frontend.includes.review-items', [
                           'variantId' => $item->variant->id,
                           'variantName' => $item->variant->name,
                           'review' => $item->review,
                           'orderStatus' => $item->order->order_status,
-                          'image' => $defaultImage
-                              ? asset('public/uploads/media/products/images/' . $defaultImage)
-                              : asset('public/backend/assetss/images/products/product_thumb.jpg'),
+                          'image' => $itemThumb,
                       ])
                     @endforeach
-                    <div class="delivery_address pt-4 flow-rootX border-top mt-3">
+                    <div class="delivery_address px-4 py-3 flow-rootX border-top">
                       @php
                         $shippingAddress = json_decode($order->shipping_address, true);
                       @endphp
@@ -213,10 +223,8 @@
                         @endisset
                       </address>
 
-                      </address>
-
                     </div>
-                    <div class="profile_trak_wrap border-top mt-4 pt-4 flow-rootX">
+                    <div class="profile_trak_wrap border-top px-4 py-3 flow-rootX">
                       <div class="track_card_wrap">
                         @foreach ($finalStatuses as $index => $status)
                           <div
@@ -250,12 +258,12 @@
 
 
 
-                    <div class="total_item_wrap border-top mt-4 pt-4 d-flex align-items-center justify-content-between">
-                      <h4 class="font20 fw-medium c--blackc mb-0">Total Item Price</h4>
-                      <h3 class="font28 fw-normal c--blackc mb-0">{{ displayPrice($order['net_total']) }}
+                    <div class="total_item_wrap border-top px-4 py-3 d-flex align-items-center justify-content-between">
+                      <h4 class="font17 fw-semibold c--blackc mb-0">Total Order Price</h4>
+                      <h3 class="font22 fw-bold c--blackc mb-0">{{ displayPrice($order['net_total']) }}
                       </h3>
                     </div>
-                    <div class="download_invoicewrap pt-4 d-flex align-items-center justify-content-between">
+                    <div class="download_invoicewrap border-top px-4 py-3 bg-light-subtle d-flex align-items-center justify-content-between flex-wrap gap-2">
                       <div class="payment_method font16 c--success">
                         {{ $order['payment_method_display'] }}:
                         {{ displayPrice($order['net_total']) }}</div>

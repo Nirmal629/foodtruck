@@ -633,7 +633,7 @@ select:after {
   width: 100%;
   float: left;
   position: relative;
-  margin-bottom: 35px
+  margin-bottom: 10px
 }
 
 .allForm .form-element.required label {
@@ -6021,9 +6021,9 @@ div#searchModal .modal-dialog {
   color: #005ae0
 }
 
-.my_account_wrap .right_content .profile_details {
+/* .my_account_wrap .right_content .profile_details {
   padding: 2rem 2.5rem
-}
+} */
 
 .my_account_wrap .right_content .profile_details .info .no_saved_adress {
   display: grid;
@@ -6268,7 +6268,8 @@ div#searchModal .modal-dialog {
 
 #WriteReviewModal .modal-dialog .action {
   width: 100%;
-  float: left
+  float: left;
+  margin-top: 10px !important;
 }
 
 #WriteReviewModal .modal-dialog .upload__box {
@@ -11943,7 +11944,7 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 #listOfAddressModal .modal-body,
 .modern_address_modal .modal-body,
 .modern_modal_body {
-  padding: 24px 28px 28px 28px !important;
+  padding: 16px 24px !important;
   max-height: calc(85vh - 85px) !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
@@ -13638,13 +13639,13 @@ div#searchModal .searchable-dropdown-menu {
 }
 
 /* Modern Profile Card (Details & Edit) */
-.modern_profile_card {
+/* .modern_profile_card {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
   border-radius: 16px !important;
   padding: 28px 32px !important;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
-}
+} */
 
 .modern_edit_profile_btn {
   background-color: #f0b334 !important;
@@ -13687,6 +13688,7 @@ div#searchModal .searchable-dropdown-menu {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 18px !important;
+  padding: 20px;
 }
 
 .profile_info_box {

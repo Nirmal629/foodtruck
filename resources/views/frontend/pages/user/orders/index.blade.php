@@ -1,5 +1,6 @@
 @extends('frontend.layouts.app')
 @push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/account-profile.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/account-profile.css')) }}" rel="stylesheet">
   <link href="{{ asset('public/frontend/assets/dart-scss/orders-page.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/orders-page.css')) }}" rel="stylesheet">
   <style>
     .disabled-link {
@@ -11,22 +12,29 @@
 @endpush
 @section('title', @$title)
 @section('content')
-
-  <section class="breadcrumb-wrapper py-4 border-top">
+  <section class="furniture_myaccount_wrap account-theme-section orders-page-section pt-3 pb-5">
     <div class="container-xxl">
-      <ul class="breadcrumbs">
-        <li><a href="{{ route('home') }}">Home</a></li>
-        <li>Account</li>
-      </ul>
-    </div>
-  </section>
-  <section class="furniture_myaccount_wrap orders-page-section pt-2 pb-5">
-    <div class="container flow-rootX3">
       <div class="row mb-4">
         <div class="col-lg-12">
-          <div class="account-page-header">
-            <h1 class="fw-bold m-0 font32 text-dark">My Orders</h1>
-            <p class="text-muted m-0 font14 mt-1">Track, view and manage your order history</p>
+          <div class="account-page-header account-hero-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+              <span class="account-hero-eyebrow">
+                <span class="material-symbols-outlined">receipt_long</span>
+                Order History
+              </span>
+              <h1 class="fw-bold m-0 font28 text-dark mt-1">My Orders</h1>
+              <p class="text-muted m-0 font14 mt-1">Track live delivery countdowns, view invoices, and manage your orders.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="{{ route('profile') }}" class="btn account-btn-outline">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Account Overview
+              </a>
+              <a href="{{ route('category.list') }}" class="btn account-btn-primary">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                Order Fresh Food
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -37,10 +45,23 @@
             @include('frontend.pages.user.includes.profile-sidebar')
             <div class="right_content">
               <div class="profile_details overflow-hidden border flow-rootX3 h-100">
-                <div class="heading border-bottom pb-3 px-4 pt-3">
-                  <h2 class="font22 fw-bold m-0 c--blackc">All Orders</h2>
+                @php
+                  $ordersTotalCount = $orders->count();
+                  $ordersActiveCount = $orders->filter(fn($o) => !in_array((int) $o->order_status, [3, 5, 6, 7], true))->count();
+                  $ordersDeliveredCount = $orders->where('order_status', 5)->count();
+                @endphp
+                <div class="heading border-bottom  d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <h2 class="font20 fw-bold m-0 c--blackc">All Orders</h2>
+                    <span class="font12 text-muted">Click any order to view full timeline &amp; invoice</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="order-summary-chip">Total: <strong>{{ $ordersTotalCount }}</strong></span>
+                    <span class="order-summary-chip is-active">Active: <strong>{{ $ordersActiveCount }}</strong></span>
+                    <span class="order-summary-chip is-delivered">Delivered: <strong>{{ $ordersDeliveredCount }}</strong></span>
+                  </div>
                 </div>
-                <div class="info flow-rootX2 p-4">
+                <div class="info ">
                   @forelse ($orders as $order)
                     @php
                       $statuses = getStatusesLog();
@@ -55,20 +76,21 @@
                       $returnType = $order->order_status > 4 ? 'Return' : 'Cancel';
                     @endphp
                     <div class="profile_order_return_box border">
-                      <div class="order_status_wrap pb-3 border-bottom d-flex align-items-center justify-content-between flex-wrap gap-2">
-                        <div class="status_wrap d-flex align-items-center gap-3">
-                          <div class="icon active rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                      <div class="order_status_wrap d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div class="status_wrap d-flex align-items-start gap-3">
+                          <div class="icon active d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; border-radius: 5px;">
                             <span class="material-symbols-outlined font22">{{ $statusIcons[$currentStatus] ?? 'help_outline' }}</span>
                           </div>
                           <div class="txts">
                             <div class="txt">
-                              <h4 class="font18 mb-1 fw-bold c--blackc">
-                                {{ $statuses[$currentStatus] ?? 'Unknown Status' }}
-                              </h4>
+                              <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                                <h4 class="font16 mb-0 fw-bold c--blackc">
+                                  {{ $statuses[$currentStatus] ?? 'Unknown Status' }}
+                                </h4>
+                                <span class="order-num-pill">#{{ $order['order_number'] }}</span>
+                              </div>
                               <div class="date font13 text-muted">
-                                Placed on {{ \Carbon\Carbon::parse($order['created_at'])->format('D, j M Y') }} &bull; 
-                                <span class="fw-medium text-dark">{{ '#' . $order['order_number'] }}</span> &bull; 
-                                <span class="fw-bold text-dark">{{ displayPrice($order['net_total']) }}</span>
+                                Placed on {{ \Carbon\Carbon::parse($order['created_at'])->format('D, j M Y, h:i A') }}
                               </div>
                               @include('frontend.includes.order-eta-badge', [
                                 'status' => $currentStatus,
@@ -77,27 +99,43 @@
                             </div>
                           </div>
                         </div>
-                        <div class="viewdetails">
-                          <a href="{{ route('order.details', $order['order_number']) }}"
-                            title="View Details" class="font15">
-                            View Details <span class="material-symbols-outlined font18">arrow_forward</span>
-                          </a>
+                        <div class="d-flex align-items-center gap-3 flex-wrap ms-auto">
+                          <div class="text-end">
+                            <span class="d-block font11 text-uppercase text-muted fw-semibold">Order Total</span>
+                            <span class="font18 fw-bold text-dark">{{ displayPrice($order['net_total']) }}</span>
+                          </div>
+                          <div class="viewdetails">
+                            <a href="{{ route('order.details', $order['order_number']) }}"
+                              title="View Details" class="font14">
+                              View Details <span class="material-symbols-outlined font17">arrow_forward</span>
+                            </a>
+                          </div>
                         </div>
                       </div>
-                      
+
                       @foreach ($order->orderProducts as $item)
                         @php
+                          $isHomeMenuItem = str_starts_with((string) ($item->variant->sku ?? ''), 'HM-');
+                          $itemLink = $isHomeMenuItem ? route('home') : route('product.show', $item->variant->sku);
                           $defaultImage = $item->variant->images[0]->gallery->file_name ?? null;
+                          $itemThumb = $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : null;
+                          if (!$itemThumb && $isHomeMenuItem) {
+                            $hmId = (int) str_replace('HM-', '', (string) $item->variant->sku);
+                            $itemThumb = \App\Models\HomeMenu::find($hmId)?->thumbnail_url;
+                          }
+                          $itemThumb = $itemThumb ?: asset('public/backend/assetss/images/products/product_thumb.jpg');
                         @endphp
-                        <div class="product_details py-4 px-4">
-                          <a href="{{ route('product.show', $item->variant->sku) }}"
+                        <div class="product_details py-3 px-4">
+                          <a href="{{ $itemLink }}"
                             title="{{ $item->variant->name }}"></a>
-                          <figure class="ratio ratio-1000x1000 mb-0" style="max-width: 100px; border-radius: 8px; overflow: hidden;"><img
-                              src="{{ $defaultImage ? asset('public/uploads/media/products/images/' . $defaultImage) : asset('public/backend/assetss/images/products/product_thumb.jpg') }}"
+                          <figure class="ratio ratio-1000x1000 mb-0" style="max-width: 84px; border-radius: 5px; overflow: hidden;"><img
+                              src="{{ $itemThumb }}"
                               alt="{{ $item->variant->name }}" title="{{ $item->variant->name }}" /></figure>
                           <div class="details ps-3">
-                            <h3 class="font22 fw-normal c--blackc mb-2">{{ $item->variant->name }}</h3>
-                            <p class="font14 text-muted mb-0">Qty: {{ $item->quantity ?? 1 }} &bull; Price: {{ displayPrice($item->sell_price) }}</p>
+                            <h3 class="font18 fw-semibold c--blackc mb-1">
+                              {{ $item->variant->name }}@if(!empty($item->plate_type)) ({{ ucfirst($item->plate_type) }} Plate)@endif
+                            </h3>
+                            <p class="font13 text-muted mb-0">Qty: {{ $item->quantity ?? 1 }} &bull; Price: {{ displayPrice($item->sell_price) }}</p>
                           </div>
                         </div>
                         @include('frontend.includes.review-items', [
@@ -105,9 +143,7 @@
                             'variantName' => $item->variant->name,
                             'review' => $item->review,
                             'orderStatus' => $item->order->order_status,
-                            'image' => $defaultImage
-                                ? asset('public/uploads/media/products/images/' . $defaultImage)
-                                : asset('public/backend/assetss/images/products/product_thumb.jpg'),
+                            'image' => $itemThumb,
                         ])
                       @endforeach
 
@@ -144,31 +180,37 @@
 
   @include('frontend.includes.review-modal')
 
-  {{-- Help Modal --}}
+  {{-- Help / Cancel Order Modal --}}
   <div class="modal genericmodal fade" id="HelpModal" tabindex="-1" aria-labelledby="HelpModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title font22 fw-bold"><span id="help_title"></span> Order</h5>
+        <div class="modal-header review-modal-header">
+          <div>
+            <h5 class="modal-title font20 fw-bold mb-0"><span id="help_title"></span> Order</h5>
+            <small class="text-muted">Please share your reason so our team can assist you</small>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body flow-rootX2">
-          <div id="newHelp">
-            <form id="helpForm">
-              @csrf
-              <div class="form-element form-textarea mb-4 mt-2">
-                <label class="form-label font14 fw-medium text-dark">Please describe your concern or cancellation reason:</label>
-                <textarea id="help_text" name="help_text" class="form-field form-control" rows="3" placeholder="Write your reason here..."></textarea>
+        <div id="newHelp" class="d-flex flex-column overflow-hidden flex-grow-1">
+          <form id="helpForm" class="allForm d-flex flex-column overflow-hidden flex-grow-1">
+            @csrf
+            <div class="modal-body flow-rootX2">
+              <div class="form-element form-textarea mb-2">
+                <label for="help_text" class="form-label">Reason for Request</label>
+                <textarea id="help_text" name="help_text" class="form-field form-control" rows="4"
+                  placeholder="Write your cancellation or return reason here..."></textarea>
                 <input type="hidden" name="order_type" id="order_type" value="">
                 <div id="help-error-container" class="text-danger font12 mt-1"></div>
               </div>
-              <div class="action d-flex justify-content-end align-items-center gap-3">
-                <button type="button" class="btn modal-cancel-btn w-50" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn modal-submit-btn w-50">Submit Request</button>
-              </div>
-            </form>
-          </div>
-          <div id="alreadyHelp" style="display: none" class="p-3 bg-light rounded-3">
+            </div>
+            <div class="modal-footer review-modal-actions d-flex align-items-center gap-2">
+              <button type="button" class="btn modal-cancel-btn w-50" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn modal-submit-btn w-50">Submit Request</button>
+            </div>
+          </form>
+        </div>
+        <div id="alreadyHelp" style="display: none" class="modal-body">
+          <div class="p-3 rounded border" style="background: #fffaf4; border-color: rgba(236, 97, 0, 0.2) !important; border-radius: 5px !important;">
             <h5 class="fw-bold font16 mb-3 text-dark">Previous Request Status</h5>
             <p class="font14 mb-1"><strong>Request Type:</strong> <span id="userRequest"></span></p>
             <p class="font14 mb-1"><strong>Your Reason:</strong> <span id="userReason"></span></p>
