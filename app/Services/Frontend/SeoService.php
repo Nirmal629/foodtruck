@@ -37,14 +37,33 @@ class SeoService
     return $limit > 0 ? Str::limit($plain, $limit) : $plain;
   }
 
+  public static function sanitizeBrandText(?string $text, string $brand = 'TingTong Thela'): string
+  {
+    $value = (string) $text;
+    if ($value === '') {
+      return '';
+    }
+
+    if (preg_match('/fortier|pharmaceutical|medical supplies|wellness products/i', $value)) {
+      $value = preg_replace('/fortier\s*healthcare(\s*pvt\.?\s*ltd\.?)?/i', $brand, $value);
+      $value = preg_replace('/\bfortier\b/i', $brand, $value);
+      if (preg_match('/pharmaceutical|medical supplies|wellness products/i', $value)) {
+        return '';
+      }
+    }
+
+    return trim($value);
+  }
+
   public static function buildMeta(array $input = []): array
   {
-    $brand = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+    $rawBrand = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+    $brand = self::sanitizeBrandText($rawBrand, 'TingTong Thela') ?: 'TingTong Thela';
     $logo = function_exists('siteLogo') && siteLogo() ? siteLogo() : asset('public/favicon.ico');
 
-    $titleInput = trim((string) ($input['meta_title'] ?? ''));
+    $titleInput = self::sanitizeBrandText(trim((string) ($input['meta_title'] ?? '')), $brand);
     if ($titleInput === '') {
-      $rawTitle = trim((string) ($input['title'] ?? ''));
+      $rawTitle = self::sanitizeBrandText(trim((string) ($input['title'] ?? '')), $brand);
       if ($rawTitle === '') {
         $titleInput = $brand . ' — Fresh Street Food & Food Truck Specials';
       } elseif (str_contains(strtolower($rawTitle), strtolower($brand))) {
@@ -54,12 +73,12 @@ class SeoService
       }
     }
 
-    $descInput = self::cleanText($input['meta_description'] ?? '');
+    $descInput = self::sanitizeBrandText(self::cleanText($input['meta_description'] ?? ''), $brand);
     if ($descInput === '') {
       $descInput = self::cleanText($brand . ' — Freshly prepared street food, signature dishes, half & full plate specials, and fast delivery.', 160);
     }
 
-    $keywords = self::cleanText($input['meta_keywords'] ?? '', 250);
+    $keywords = self::sanitizeBrandText(self::cleanText($input['meta_keywords'] ?? '', 250), $brand);
     if ($keywords === '') {
       $keywords = $brand . ', food truck, street food, online food order, fresh snacks, fast delivery';
     }
