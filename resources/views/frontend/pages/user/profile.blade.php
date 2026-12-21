@@ -17,7 +17,7 @@
     $latestOrder = \App\Models\Order::where('user_id', $authUser->id)->latest('id')->first();
   @endphp
 
-  <section class="furniture_myaccount_wrap account-theme-section pt-3 pb-5">
+  <section class="furniture_myaccount_wrap account-theme-section profile-overview-page pt-3 pb-5">
     <div class="container-xxl">
       <div class="row mb-4">
         <div class="col-lg-12">
@@ -121,7 +121,7 @@
               </div>
 
               {{-- Quick Account Stats --}}
-              <div class="account-stats-grid mt-3">
+              <div class="account-stats-grid">
                 <div class="account-stat-box">
                   <div class="stat-icon">
                     <span class="material-symbols-outlined">shopping_bag</span>
@@ -154,7 +154,7 @@
               </div>
 
               {{-- Recent Order Snapshot --}}
-              <div class="account-recent-card mt-3">
+              <div class="account-recent-card">
                 @if ($latestOrder)
                   <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                     <div>

@@ -1529,3 +1529,59 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   font-weight: 600;
   padding: 10px 20px;
 }
+
+/* Sidebar Nav Links (Order History Active & Hover) 5px Radius */
+.orders-page-section .modern_profile_sidebar .profile_nav_link,
+.orders-page-section .modern_profile_sidebar .profile_nav_link:hover,
+.orders-page-section .modern_profile_sidebar .profile_nav_link.active {
+  border-radius: 5px !important;
+}
+
+/* Match Orders Sidebar Header to Overview Sidebar Header Design */
+.orders-page-section .modern_profile_sidebar {
+  border-radius: 5px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(236, 97, 0, 0.14) !important;
+  box-shadow: 0 10px 26px -14px rgba(42, 24, 16, 0.12) !important;
+}
+
+.orders-page-section .modern_profile_usercard {
+  border-radius: 5px !important;
+  background: linear-gradient(135deg, #fffaf4 0%, #fff1e2 100%) !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  border-left: 3px solid var(--primary, #ec6100) !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 6px 16px -10px rgba(236, 97, 0, 0.2) !important;
+}
+
+.orders-page-section .user_avatar_figure {
+  border-radius: 5px !important;
+  border: 2px solid rgba(236, 97, 0, 0.35) !important;
+  padding: 2px !important;
+  background: #ffffff !important;
+  flex-shrink: 0;
+}
+
+.orders-page-section .user_avatar_img {
+  border-radius: 5px !important;
+  object-fit: cover !important;
+}
+
+.orders-page-section .user-member-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  border-radius: 5px !important;
+  background: linear-gradient(135deg, #f99603 0%, #ec6100 100%) !important;
+  color: #ffffff !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px !important;
+  text-transform: uppercase !important;
+  padding: 3px 9px !important;
+  line-height: 1.2 !important;
+}
+
+/* Modal Overlay Handled Globally (#000000bd) */

@@ -4,6 +4,19 @@
 
 @push('styles')
   @include('frontend.pages.user.auth.includes.auth-styles')
+  <style>
+    .living__signupwrap .inswrp,
+    .living__signupwrap .inswrp .left,
+    .living__signupwrap .inswrp .left figure,
+    .living__signupwrap .inswrp .left img,
+    .living__signupwrap #forgot-password,
+    .living__signupwrap #forgot-password .form-field,
+    .living__signupwrap #forgot-password .btn,
+    .living__signupwrap #forgot-password .btn-auth-submit,
+    .living__signupwrap #forgot-password * {
+      border-radius: 5px !important;
+    }
+  </style>
 @endpush
 
 @section('content')

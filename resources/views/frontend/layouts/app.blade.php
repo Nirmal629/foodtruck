@@ -87,6 +87,16 @@
       border-radius: 5px !important;
     }
 
+    .modal-backdrop.show {
+      background-color: #000000bd !important;
+      opacity: 1 !important;
+    }
+
+    .modal.show,
+    .genericmodal.show {
+      background: transparent !important;
+    }
+
     .error {
       color: red;
     }
