@@ -78,7 +78,12 @@
     header .dropdown-menu .badge,
     header .dropdown-menu .tag,
     .profile-dropdown,
-    .profile-dropdown * {
+    .profile-dropdown *,
+    header .login-btn,
+    header .btn-login,
+    header a[href*="signin"],
+    .living__signupwrap .btn,
+    .living__signupwrap button[type="submit"] {
       border-radius: 5px !important;
     }
 

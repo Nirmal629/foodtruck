@@ -468,7 +468,7 @@ body.sidebar-open {
   min-width: 118px;
   height: 44px;
   padding: 0 20px;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   font-size: 14px;
   font-weight: 700;
   display: inline-flex;
@@ -1110,7 +1110,7 @@ body {
   font-weight: 600 !important;
   letter-spacing: 0.25px !important;
   padding: 9px 22px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   border: none !important;
   box-shadow: 0 4px 15px rgba(236, 97, 0, 0.34) !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -1298,7 +1298,7 @@ body {
   background-color: #fff0dd !important;
   border: 1px solid rgba(236, 97, 0, 0.26) !important;
   padding: 2px 9px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
 }
