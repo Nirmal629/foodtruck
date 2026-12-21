@@ -103,6 +103,20 @@ class SeoService
     ];
   }
 
+  public static function websiteSchema(): array
+  {
+    $rawBrand = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');
+    $brand = self::sanitizeBrandText($rawBrand, 'TingTong Thela') ?: 'TingTong Thela';
+
+    return [
+      '@context' => 'https://schema.org',
+      '@type' => 'WebSite',
+      'name' => $brand,
+      'alternateName' => ['Ting Tong Thela', 'tingtongthela.in'],
+      'url' => url('/'),
+    ];
+  }
+
   public static function organizationSchema(): array
   {
     $brand = function_exists('siteName') ? siteName() : config('app.name', 'TingTong Thela');

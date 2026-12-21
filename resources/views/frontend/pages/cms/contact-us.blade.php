@@ -4,7 +4,7 @@
       : asset('public/uploads/banners/1796281269_6b1113b54f4f9.png');
 
   $contactPhone = $siteSettings['site_primary_phone'] ?? ($siteSettings['phone'] ?? '+91 91 730 69721');
-  $contactEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'support@tingtongthela.in');
+  $contactEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'tingtongthela@gmail.com');
   $contactAddress = !empty($siteSettings['address1'])
       ? $siteSettings['address1']
       : ($siteSettings['address'] ?? 'Rajkot, Gujarat, India');
