@@ -14,6 +14,7 @@ use Illuminate\View\View;
 use Laravel\Socialite\Facades\Socialite;
 use Vinkla\Hashids\Facades\Hashids;
 use App\Services\Frontend\BannerService;
+use App\Services\Frontend\SeoService;
 use App\Services\UserAgentService;
 use App\Services\LoginService;
 
@@ -28,9 +29,12 @@ class AuthController extends Controller
   public function __construct(protected BannerService $bannerService, protected UserAgentService $userAgentService) {}
   public function showRegisterForm(): View
   {
+    $brand = SeoService::sanitizeBrandText(siteName(), 'TingTong Thela') ?: 'TingTong Thela';
     $data = [];
-
     $data['title'] = 'Register';
+    $data['meta_title'] = "Create Account | {$brand}";
+    $data['meta_description'] = "Create your {$brand} account to order fresh street food online, save delivery addresses, and track your orders live.";
+    $data['meta_keywords'] = "register, sign up, {$brand}, food truck, street food";
     $data['showDisclaimer'] = false;
     $data['login_page_banner'] = $this->bannerService->getBanner('login_page_banner', true);
     return view('frontend.pages.user.auth.register', $data);
@@ -59,10 +63,19 @@ class AuthController extends Controller
 
   public function showLoginRegisterForm(): View
   {
+    $brand = SeoService::sanitizeBrandText(siteName(), 'TingTong Thela') ?: 'TingTong Thela';
+    $banner = $this->bannerService->getBanner('login_page_banner', true);
+    $bannerSettings = json_decode($banner['settings'] ?? '{}', true) ?: [];
+    $bannerImage = !empty($bannerSettings['image']) ? asset(config('defaults.banner_image_path') . $bannerSettings['image']) : null;
+
     $data = [];
     $data['title'] = 'Login';
+    $data['meta_title'] = "Login | {$brand}";
+    $data['meta_description'] = "Sign in to your {$brand} account to order fresh street-food favorites, view order history, and track live delivery countdowns.";
+    $data['meta_keywords'] = "login, sign in, {$brand}, street food order, online food truck";
+    $data['og_image'] = $bannerImage;
     $data['showDisclaimer'] = false;
-    $data['login_page_banner'] = $this->bannerService->getBanner('login_page_banner', true);
+    $data['login_page_banner'] = $banner;
 
     $previousUrl = url()->previous();
     $currentUrl  = request()->fullUrl();
