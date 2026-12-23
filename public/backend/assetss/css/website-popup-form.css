@@ -1,0 +1,260 @@
+.wp-admin-card {
+  border: 1px solid #e5e9f2;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.wp-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.wp-section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background: rgba(236, 97, 0, 0.1);
+  color: #ec6100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.wp-field-block {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed #e8edf4;
+}
+
+.wp-field-block:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.wp-device-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.wp-device-option {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+
+.wp-device-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wp-device-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 5px;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.wp-device-option input[type="radio"]:checked + .wp-device-box {
+  border-color: #ec6100;
+  background: #fff8f3;
+  box-shadow: 0 0 0 3px rgba(236, 97, 0, 0.1);
+}
+
+.wp-device-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.wp-device-option input[type="radio"]:checked + .wp-device-box .wp-device-icon {
+  background: #ec6100;
+  border-color: #ec6100;
+  color: #ffffff;
+}
+
+.wp-duration-group .form-control,
+.wp-duration-group .input-group-text {
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.wp-duration-group .form-control {
+  border-radius: 5px 0 0 5px;
+}
+
+.wp-duration-group .input-group-text {
+  border-radius: 0 5px 5px 0;
+}
+
+.wp-status-box {
+  height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  background: #f8fafc;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wp-status-switch-input {
+  cursor: pointer;
+  width: 2.35em;
+  height: 1.2em;
+  margin-top: 0;
+}
+
+.wp-dropzone {
+  position: relative;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 5px;
+  background: #f8fafc;
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wp-dropzone:hover,
+.wp-dropzone.is-dragover {
+  border-color: #ec6100;
+  background: #fff9f5;
+}
+
+.wp-dropzone-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.wp-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  border-radius: 5px;
+  background: rgba(236, 97, 0, 0.1);
+  color: #ec6100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.wp-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: #eef2ff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wp-preview-sticky {
+  position: sticky;
+  top: 84px;
+}
+
+.wp-preview-stage {
+  border-radius: 5px;
+  background: #000000bd;
+  padding: 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-preview-frame {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  border-radius: 5px;
+  border: 1px solid rgba(236, 97, 0, 0.35);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transition: max-width 0.25s ease;
+}
+
+.wp-preview-frame.is-app-frame {
+  max-width: 240px;
+}
+
+.wp-preview-timer {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(35, 20, 13, 0.8);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wp-preview-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: rgba(35, 20, 13, 0.8);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.wp-preview-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  display: block;
+  background: #fff7ed;
+}
+
+.wp-preview-progress {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #f99603 0%, #ec6100 55%, #cc2823 100%);
+}
