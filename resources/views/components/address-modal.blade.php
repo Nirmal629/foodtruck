@@ -4,9 +4,9 @@
     <div class="modal-content modern_modal_content">
       <div class="modal-header modern_modal_header">
         <div class="d-flex align-items-center gap-3">
-          <div class="modal_header_icon">
+          <!-- <div class="modal_header_icon">
             <span class="material-symbols-outlined">home_pin</span>
-          </div>
+          </div> -->
           <div>
             <h5 class="modal-title modern_modal_title" id="AddressModalLabel">Select Delivery Address</h5>
             <p class="modal_subtitle mb-0">Choose a saved address or add a new one</p>

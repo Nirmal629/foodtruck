@@ -1991,8 +1991,8 @@ section.bg-- {
 
 .product-card .main-image-wrap .showingbag {
   position: absolute;
-  right: 1.5rem;
-  top: 1.5rem;
+  right: 0.5rem;
+  top: 0.5rem;
   z-index: 99
 }
 

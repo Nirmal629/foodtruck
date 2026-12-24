@@ -20,9 +20,9 @@
               <figure class="mb-0">
                 <img id="modal_variant_image" src="" alt="Dish Image">
               </figure>
-              <div class="details flow-rootX">
+              <div class="details">
                 <span class="review-dish-eyebrow">Dish Ordered</span>
-                <h3 id="modal_variant_name" class="font17 fw-bold c--blackc mb-1"></h3>
+                <h3 id="modal_variant_name" class="font17 fw-bold c--blackc"></h3>
                 <div class="d-flex align-items-center flex-wrap gap-2 mt-1">
                   <div class="stars review-modal-stars d-flex align-items-center gap-1">
                     <ion-icon class="star" id="star1" name="star-outline" data-value="1"

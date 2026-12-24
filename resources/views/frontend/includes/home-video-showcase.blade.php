@@ -175,7 +175,6 @@
         <p class="video-cinema-desc" id="homeVideoCinemaDesc"></p>
         <a href="{{ route('category.list') }}" class="video-cinema-cta">
           Explore Menu
-          <span class="material-symbols-outlined">arrow_forward</span>
         </a>
       </div>
     </div>

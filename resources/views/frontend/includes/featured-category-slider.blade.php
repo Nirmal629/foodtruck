@@ -43,6 +43,7 @@
 <section class="furniture__products_scroller_wrap flow-rootX3 featured-category-section popular-dishes-section py-4 py-lg-5 my-4 my-lg-5">
   <div class="container-xxl">
     <div class="popular-dishes-header mb-4">
+      <div class="popular-dishes-header-spacer d-none d-lg-block" aria-hidden="true"></div>
       <div class="popular-dishes-header-center text-center">
         <span class="popular-dishes-eyebrow">
           <span class="material-symbols-outlined">local_fire_department</span>
@@ -55,10 +56,9 @@
           Top-ordered street food &amp; freshly prepared specials ready for your cart
         </p>
       </div>
-
-      <div class="filterswrap popular-dishes-viewall d-flex align-items-center justify-content-center">
-        <a href="{{ route('category.list') }}" class="btn learnmore_btn popular-dishes-viewall-btn" style="text-decoration: none;" title="View All Menu Items">
-          View All
+      <div class="popular-dishes-viewall">
+        <a href="{{ route('category.list') }}" class="popular-dishes-viewall-btn" title="View All Menu Items" aria-label="View All Menu Items">
+          <span class="material-symbols-outlined">grid_view</span>
         </a>
       </div>
     </div>
@@ -71,7 +71,7 @@
           <div class="swiper-slide">
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 product-card">
               <div class="main-image-wrap position-relative bg-light">
-                <div class="showingbag position-absolute bottom-0 end-0 m-3 z-1">
+                <div class="showingbag position-absolute  z-1">
                   <a href="{{ route('category.list') }}" class="add-to-cart-btn shadow-sm d-flex align-items-center justify-content-center bg-white" title="Order Now">
                     <span class="material-symbols-outlined" style="font-size: 20px; line-height: 1;">local_mall</span>
                   </a>
@@ -109,7 +109,9 @@
                   <div class="price font18 fw-bold text-dark d-flex align-items-center flex-wrap gap-2">
                     <span class="fs-6">{{ $dish['price'] }}</span>
                   </div>
-                  <a href="{{ route('category.list') }}" class="viewbtn btn-sm px-3 details_link">View</a>
+                  <a href="{{ route('category.list') }}" class="viewbtn btn-sm details_link" title="View Dish" aria-label="View Dish">
+                    <span class="material-symbols-outlined">visibility</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -137,14 +139,7 @@
     .popular-dishes-section .product-card .viewbtn,
     .popular-dishes-section .product-card a.viewbtn.rounded-pill {
       border-radius: 5px !important;
-      font-weight: 600 !important;
-      letter-spacing: 0.2px !important;
-      transition: all 0.22s ease !important;
-    }
-
-    .popular-dishes-section .product-card .viewbtn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px -2px rgba(236, 97, 0, 0.28);
+      letter-spacing: 0 !important;
     }
 
     .popular-dishes-section .showingbag .add-to-cart-btn,

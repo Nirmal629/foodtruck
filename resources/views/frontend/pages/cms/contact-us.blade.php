@@ -155,7 +155,6 @@
                 <div class="action mt-2">
                   <button type="submit" class="btn contact-submit-btn" id="sendMessageBtn">
                     <span>Send Message</span>
-                    <span class="material-symbols-outlined">arrow_forward</span>
                   </button>
                 </div>
               </form>
@@ -170,7 +169,7 @@
 @push('scripts')
   <script>
     $(document).ready(function() {
-      const defaultSubmitHtml = '<span>Send Message</span><span class="material-symbols-outlined">arrow_forward</span>';
+      const defaultSubmitHtml = '<span>Send Message</span>';
 
       $("#contactForm").validate({
         rules: {

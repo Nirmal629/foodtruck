@@ -302,24 +302,27 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
-  padding: 8px 16px !important;
-  border-radius: 9999px !important;
-  background: #ffffff !important;
-  border: 1.5px solid rgba(236, 97, 0, 0.28) !important;
-  color: #c2410c !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 5px !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  background-color: var(--primary, #ec6100) !important;
+  border: 1px solid transparent !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 10px -4px rgba(236, 97, 0, 0.18);
-  transition: all 0.22s ease !important;
+  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.45) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
 }
 
 .orders-page-section .viewdetails a:hover {
-  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
   border-color: transparent !important;
   color: #ffffff !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 8px 16px -4px rgba(236, 97, 0, 0.38);
+  filter: brightness(1.06);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 22px -6px rgba(204, 40, 35, 0.5) !important;
 }
 
 /* Product Line Row Inside Orders */
@@ -595,15 +598,8 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 .orders-page-section .order-action-btn::after,
 .orders-page-section .exchange .custom-submit-btn::after,
 .orders-page-section .empty-orders-card .learnmore_btn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: static !important;
-  top: unset !important;
-  right: unset !important;
-  transform: none !important;
-  font-size: 17px !important;
-  line-height: 1 !important;
-  color: inherit !important;
+  display: none !important;
+  content: none !important;
 }
 
 .orders-page-section .download .custom-submit-btn::after {
@@ -681,10 +677,10 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   z-index: 3;
 } */
 
-#HelpModal .modal-header {
+/* #HelpModal .modal-header {
   background: #fffcf8 !important;
   border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
-}
+} */
 
 #HelpModal .modal-title {
   color: #23140d !important;
@@ -692,7 +688,7 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 }
 
 #HelpModal #help_text {
-  border-radius: 12px !important;
+  border-radius: 5px !important;
   border: 1.5px solid #edd9c8 !important;
   background-color: #fffaf4 !important;
   color: #23140d !important;
@@ -903,24 +899,31 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
 }
 
 .orders-page-section .viewdetails a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 14px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 38px !important;
+  padding: 0 16px !important;
   border-radius: 5px !important;
-  background: #ffffff;
-  border: 1px solid rgba(236, 97, 0, 0.26);
-  color: var(--primary, #ec6100);
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  background-color: var(--primary, #ec6100) !important;
+  border: 1px solid transparent !important;
+  color: #ffffff !important;
   font-size: 13px !important;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.45) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
 }
 
 .orders-page-section .viewdetails a:hover {
-  background: var(--primary, #ec6100);
-  color: #ffffff;
-  border-color: var(--primary, #ec6100);
+  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  filter: brightness(1.06);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 22px -6px rgba(204, 40, 35, 0.5) !important;
 }
 
 .orders-page-section .order-eta-pill,
@@ -1451,11 +1454,25 @@ body:has(.orders-page-section) .breadcrumbs li a:hover {
   overflow: hidden !important;
 }
 
-#HelpModal.genericmodal .review-modal-header {
-  background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%);
-  border-bottom: 1px solid rgba(236, 97, 0, 0.12);
-  padding: 16px 24px;
-  flex-shrink: 0 !important;
+#HelpModal.genericmodal .review-modal-dish-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px !important;
+  background: #fffaf4 !important;
+  border: 1px solid rgba(236, 97, 0, 0.16) !important;
+  border-radius: 5px !important;
+  margin-bottom: 14px !important;
+}
+
+#HelpModal.genericmodal .review-dish-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--primary, #ec6100);
+  margin-bottom: 2px;
 }
 
 #HelpModal.genericmodal .modal-body {

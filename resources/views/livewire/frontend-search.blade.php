@@ -25,10 +25,11 @@
       padding: 0 12px !important;
     }
 
-    #searchModal .modal-content {
+    #searchModal .modal-content,
+    div#searchModal .modal-content {
       width: 100% !important;
-      border-radius: 22px !important;
-      border: 1px solid rgba(236, 97, 0, 0.18) !important;
+      border-radius: 5px !important;
+      border: 1px solid rgba(236, 97, 0, 0.2) !important;
       box-shadow: 0 28px 60px -16px rgba(35, 20, 13, 0.3) !important;
       overflow: hidden !important;
       background: #ffffff !important;
@@ -65,7 +66,7 @@
     #searchModal .search-modal-header-icon {
       width: 40px !important;
       height: 40px !important;
-      border-radius: 50% !important;
+      border-radius: 5px !important;
       background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
       color: #ffffff !important;
       display: inline-flex !important;
@@ -97,33 +98,23 @@
       margin: 2px 0 0 0 !important;
     }
 
-    #searchModal .btn-close-modal {
+    #searchModal .btn-close {
       position: static !important;
-      background: #ffffff !important;
-      border: 1px solid rgba(236, 97, 0, 0.22) !important;
-      border-radius: 50% !important;
-      width: 34px !important;
-      height: 34px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      color: #5b4031 !important;
-      cursor: pointer !important;
-      transition: all 0.22s ease !important;
-      flex-shrink: 0 !important;
+      background-color: #fff2e2 !important;
+      border: 1px solid rgba(236, 97, 0, 0.18) !important;
+      border-radius: 5px !important;
+      width: 32px !important;
+      height: 32px !important;
       padding: 0 !important;
+      margin: 0 !important;
+      opacity: 1 !important;
+      box-shadow: none !important;
+      transition: background-color 0.2s ease !important;
+      flex-shrink: 0 !important;
     }
 
-    #searchModal .btn-close-modal:hover {
-      background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 55%, var(--accent, #cc2823) 100%) !important;
-      color: #ffffff !important;
-      border-color: transparent !important;
-      transform: rotate(90deg) !important;
-    }
-
-    #searchModal .btn-close-modal .material-symbols-outlined {
-      font-size: 18px !important;
-      line-height: 1 !important;
+    #searchModal .btn-close:hover {
+      background-color: #ffe3c2 !important;
     }
 
     #searchModal .modal-body {
@@ -150,7 +141,7 @@
       position: relative !important;
       padding: 10px 14px !important;
       border: 1.5px solid #edd9c8 !important;
-      border-radius: 9999px !important;
+      border-radius: 5px !important;
       display: flex !important;
       align-items: center !important;
       gap: 10px !important;
@@ -193,7 +184,7 @@
     #searchModal .clear-search-btn {
       background: #fff1df !important;
       border: 1px solid rgba(236, 97, 0, 0.2) !important;
-      border-radius: 50% !important;
+      border-radius: 5px !important;
       width: 28px !important;
       height: 28px !important;
       display: inline-flex !important;
@@ -255,7 +246,7 @@
     }
 
     #searchModal .searchable-dropdown-item {
-      border-radius: 14px !important;
+      border-radius: 5px !important;
       border: 1px solid rgba(236, 97, 0, 0.14) !important;
       background: #ffffff !important;
       transition: all 0.2s ease !important;
@@ -284,7 +275,7 @@
       width: 54px !important;
       height: 54px !important;
       flex-shrink: 0 !important;
-      border-radius: 12px !important;
+      border-radius: 5px !important;
       overflow: hidden !important;
       border: 1px solid rgba(236, 97, 0, 0.14) !important;
       background: #fff9f2 !important;
@@ -298,7 +289,7 @@
       width: 100% !important;
       height: 100% !important;
       object-fit: contain !important;
-      border-radius: 8px !important;
+      border-radius: 5px !important;
     }
 
     /* Item Info in Dropdown */
@@ -334,7 +325,7 @@
       font-size: 11px !important;
       font-weight: 700 !important;
       padding: 3px 9px !important;
-      border-radius: 9999px !important;
+      border-radius: 5px !important;
       background: #fff3e4 !important;
       color: #c2410c !important;
       border: 1px solid rgba(236, 97, 0, 0.22) !important;
@@ -352,7 +343,7 @@
       font-size: 11.5px !important;
       font-weight: 700 !important;
       padding: 3px 9px !important;
-      border-radius: 9999px !important;
+      border-radius: 5px !important;
       background: rgba(204, 40, 35, 0.09) !important;
       color: var(--accent, #cc2823) !important;
       border: 1px solid rgba(204, 40, 35, 0.2) !important;
@@ -377,7 +368,7 @@
       justify-content: space-between !important;
       background: #fffaf4 !important;
       border: 1px solid rgba(236, 97, 0, 0.14) !important;
-      border-radius: 12px !important;
+      border-radius: 5px !important;
       padding: 9px 12px !important;
       transition: all 0.2s ease !important;
       margin-bottom: 8px !important;
@@ -425,7 +416,7 @@
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      border-radius: 50% !important;
+      border-radius: 5px !important;
       width: 24px !important;
       height: 24px !important;
       transition: all 0.2s ease !important;
@@ -453,7 +444,7 @@
       align-items: center !important;
       gap: 4px !important;
       transition: all 0.2s ease !important;
-      border-radius: 9999px !important;
+      border-radius: 5px !important;
     }
 
     #searchModal .btn-clear-history:hover {
@@ -475,7 +466,7 @@
     #searchModal .no-results-icon-wrap {
       width: 52px !important;
       height: 52px !important;
-      border-radius: 50% !important;
+      border-radius: 5px !important;
       background: #fff1df !important;
       border: 1px solid rgba(236, 97, 0, 0.22) !important;
       color: var(--primary, #ec6100) !important;
@@ -513,7 +504,7 @@
 
     #searchModal .searchable-dropdown-menu::-webkit-scrollbar-thumb {
       background: rgba(236, 97, 0, 0.25) !important;
-      border-radius: 10px !important;
+      border-radius: 5px !important;
     }
 
     #searchModal .searchable-dropdown-menu::-webkit-scrollbar-thumb:hover {
@@ -530,7 +521,7 @@
       }
 
       #searchModal .modal-content {
-        border-radius: 18px !important;
+        border-radius: 5px !important;
         max-height: calc(100vh - 1.5rem) !important;
       }
 
@@ -566,9 +557,7 @@
               <p class="search-modal-subtitle">Find your favorite items quickly by name or category</p>
             </div>
           </div>
-          <button type="button" class="btn-close-modal" data-bs-dismiss="modal" aria-label="Close" title="Close">
-            <span class="material-symbols-outlined">close</span>
-          </button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
         <div class="modal-body">
@@ -578,7 +567,7 @@
               <div class="searchable-input-wrapper">
                 <span class="material-symbols-outlined search-main-icon">search</span>
                 <input name="search" type="text" class="searchcontent" id="mainSearchInput"
-                  placeholder="Search medicine by name or category..."
+                  placeholder="Search dishes, combos, or categories..."
                   wire:model.live.debounce.250ms="search_products"
                   autocomplete="off">
 
@@ -597,8 +586,8 @@
                 @if ($variants->isNotEmpty())
                   <div class="dropdown-section-header">
                     <span class="header-label">
-                      <span class="material-symbols-outlined">medication</span>
-                      <span>Medicines Found ({{ $variants->count() }})</span>
+                      <span class="material-symbols-outlined">restaurant_menu</span>
+                      <span>Dishes Found ({{ $variants->count() }})</span>
                     </span>
                     <span class="text-muted" style="font-size: 11px; text-transform: none;">Click to view details</span>
                   </div>
@@ -644,7 +633,7 @@
                     <div class="no-results-icon-wrap">
                       <span class="material-symbols-outlined">search_off</span>
                     </div>
-                    <h6 class="no-results-text">No medicines found</h6>
+                    <h6 class="no-results-text">No dishes found</h6>
                     <p class="no-results-subtext">No matches found for "<strong>{{ $search_products }}</strong>".</p>
                   </div>
                 @endif

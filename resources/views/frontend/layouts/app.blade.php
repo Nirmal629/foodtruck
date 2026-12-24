@@ -6,6 +6,7 @@
 
   @stack('component-styles')
   @stack('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/modals-theme.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/modals-theme.css')) }}" rel="stylesheet">
 
   @php
     $appSeoMeta = \App\Services\Frontend\SeoService::buildMeta([
@@ -19,6 +20,7 @@
     .add-to-cart-btn,
     .viewbtn,
     .viewbtn.rounded-pill,
+    .popular-dishes-viewall-btn,
     .home-menu-add-cart-btn,
     .top-nav-item,
     .top-nav-item.search-icon,
@@ -92,9 +94,22 @@
       opacity: 1 !important;
     }
 
-    .modal.show,
+    /* .modal.show,
     .genericmodal.show {
       background: transparent !important;
+    } */
+
+    /* Fast, snappy, smooth interactive hover transitions across the site */
+    .btn,
+    button,
+    .viewbtn,
+    .add-to-cart-btn,
+    .learnmore_btn,
+    .custom-submit-btn,
+    header .navbar-nav .nav-link,
+    header .dropdown-menu .dropdown-item {
+      transition-duration: 0.16s !important;
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .error {
@@ -661,13 +676,24 @@
           $('.modal-backdrop:not(.modal-stacked)').css('z-index', zIndex - 5).addClass('modal-stacked');
         }, 0);
 
-        $('html, body').addClass('modal-open').css('overflow', 'hidden');
+        if (!document.documentElement.classList.contains('modal-open')) {
+          var sbWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+          document.documentElement.style.setProperty('--tt-modal-sb-width', sbWidth + 'px');
+        }
+        $('html, body').addClass('modal-open');
+      });
+
+      // Keep scroll locked smoothly on html during fade-out so body never spawns a second scrollbar
+      $(document).on('hide.bs.modal', '.modal', function() {
+        if ($('.modal.show').length <= 1) {
+          $('html').addClass('modal-open');
+        }
       });
 
       // 3. When modal is shown: Guarantee pointer events, focus/write access, and body scrolling
       $(document).on('shown.bs.modal', '.modal', function() {
         var $modal = $(this);
-        $('html, body').addClass('modal-open').css('overflow', 'hidden');
+        $('html, body').addClass('modal-open');
 
         // Guarantee pointer-events and focus access on all interactive elements
         $modal.find('.modal-content, .modal-body, .modal-dialog').css('pointer-events', 'auto');
@@ -697,11 +723,16 @@
         }
       });
 
-      // 4. On modal close: Restore page scroll & resume Lenis when all modals are closed
+      // 4. On modal close: Restore page scroll & resume Lenis atomically when all modals are closed
       $(document).on('hidden.bs.modal', '.modal', function() {
         if ($('.modal.show').length === 0) {
-          $('html, body').removeClass('modal-open').css('overflow', '');
           $('.modal-backdrop').remove();
+          document.documentElement.classList.remove('modal-open');
+          document.body.classList.remove('modal-open');
+          document.documentElement.style.removeProperty('--tt-modal-sb-width');
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+          document.body.style.paddingRight = '';
           if (window.lenis && typeof window.lenis.start === 'function') {
             window.lenis.start();
           }

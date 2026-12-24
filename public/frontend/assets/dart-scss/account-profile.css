@@ -1165,8 +1165,8 @@ body:has(.account-theme-section) .breadcrumbs li a:hover {
 }
 
 #createOrUpdateAddressModal.genericmodal .modern_modal_header {
-  background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%) !important;
-  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important;
+  /* background: linear-gradient(135deg, #ffffff 0%, #fffaf4 100%) !important;
+  border-bottom: 1px solid rgba(236, 97, 0, 0.12) !important; */
   padding: 16px 24px !important;
   flex-shrink: 0 !important;
 }

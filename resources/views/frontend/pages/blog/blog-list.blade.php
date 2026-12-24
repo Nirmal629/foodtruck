@@ -55,7 +55,6 @@
           <div class="blog-post-footer">
             <a href="{{ $detailsUrl }}" class="blog-read-btn">
               Read More
-              <span class="material-symbols-outlined">arrow_forward</span>
             </a>
           </div>
         </div>
@@ -83,7 +82,6 @@
         @else
           <a href="{{ route('category.list') }}" class="blog-read-btn">
             Explore Our Menu
-            <span class="material-symbols-outlined">arrow_forward</span>
           </a>
         @endif
       </div>

@@ -6,7 +6,7 @@
       color: #fff;
       font-size: 14px;
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 5px;
     }
 
     .tooltip.bs-tooltip-top .tooltip-arrow::before {

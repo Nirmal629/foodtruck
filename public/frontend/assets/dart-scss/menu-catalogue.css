@@ -3,7 +3,7 @@
    ========================================================= */
 .menu-catalogue-section {
   position: relative;
-  padding: 46px 0 64px;
+  padding: 30px 0 30px;
   margin-top: 0 !important;
   background-color: #fff8f0;
   background-image:
@@ -89,8 +89,8 @@
 .menu-catalogue-section .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 34px;
+  column-gap: 15px;
+  row-gap: 15px;
   width: 100%;
 }
 
@@ -114,11 +114,11 @@
   border-radius: 0 !important;
   box-shadow: none !important;
   overflow: visible !important;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: none !important;
 }
 
 .menu-catalogue-section .product-card:hover {
-  transform: translateY(-5px);
+  transform: none !important;
   box-shadow: none !important;
 }
 
@@ -132,7 +132,7 @@
     0 16px 32px -14px rgba(42, 24, 16, 0.26),
     0 6px 14px -6px rgba(236, 97, 0, 0.12);
   flex-shrink: 0;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: none !important;
 }
 
 .menu-catalogue-section .main-image-wrap::after {
@@ -142,13 +142,14 @@
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(28, 14, 8, 0.42) 100%);
   pointer-events: none;
   z-index: 0;
+  transition: none !important;
 }
 
 .menu-catalogue-section .product-card:hover .main-image-wrap {
-  border-color: rgba(236, 97, 0, 0.42);
+  border-color: rgba(236, 97, 0, 0.16);
   box-shadow:
-    0 22px 42px -14px rgba(236, 97, 0, 0.3),
-    0 10px 20px -8px rgba(42, 24, 16, 0.2);
+    0 16px 32px -14px rgba(42, 24, 16, 0.26),
+    0 6px 14px -6px rgba(236, 97, 0, 0.12);
 }
 
 .menu-catalogue-section .image-container {
@@ -162,11 +163,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none !important;
 }
 
 .menu-catalogue-section .product-card:hover .image-container img.product-image {
-  transform: scale(1.07);
+  transform: none !important;
 }
 
 .menu-catalogue-section .tag.primary {
@@ -221,11 +222,11 @@
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  transition: color 0.2s ease;
+  transition: none !important;
 }
 
 .menu-catalogue-section .product-card:hover .product_title_featured {
-  color: var(--accent, #cc2823) !important;
+  color: #23140d !important;
 }
 
 .menu-catalogue-section .title_featured {
@@ -262,31 +263,45 @@
 }
 
 .menu-catalogue-section .viewbtn {
-  background: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
-  background-color: var(--primary, #ec6100) !important;
-  color: #ffffff !important;
-  border: 1px solid transparent !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  padding: 0 !important;
+  background-color: #fff6ea !important;
+  background-image: none !important;
+  color: #c2410c !important;
+  border: 1.5px solid rgba(236, 97, 0, 0.28) !important;
   border-radius: 5px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  padding: 3px 18px !important;
   text-decoration: none;
-  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.45);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease !important;
+  box-shadow: 0 4px 10px -4px rgba(236, 97, 0, 0.18) !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease !important;
   z-index: 1;
 }
 
-.menu-catalogue-section .viewbtn::before {
+.menu-catalogue-section .viewbtn .material-symbols-outlined {
+  font-size: 15px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+  color: inherit !important;
+}
+
+.menu-catalogue-section .viewbtn::before,
+.menu-catalogue-section .viewbtn::after {
   display: none !important;
   content: none !important;
 }
 
 .menu-catalogue-section .viewbtn:hover {
+  background-color: var(--primary, #ec6100) !important;
+  background-image: none !important;
   color: #ffffff !important;
-  border-color: transparent !important;
-  transform: translateY(-2px);
-  filter: brightness(1.06);
-  box-shadow: 0 12px 22px -6px rgba(204, 40, 35, 0.5);
+  border-color: var(--primary, #ec6100) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 8px 18px -6px rgba(236, 97, 0, 0.45) !important;
 }
 
 /* Empty State */

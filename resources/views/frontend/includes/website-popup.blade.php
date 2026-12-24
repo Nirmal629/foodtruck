@@ -1,6 +1,7 @@
 @php
-  $activeWebsitePopups = \App\Models\WebsitePopup::getActivePopupsForFrontend();
-  $hasAnyPopup = !empty($activeWebsitePopups['web']) || !empty($activeWebsitePopups['app']);
+  $isHomeRoute = request()->routeIs('home');
+  $activeWebsitePopups = $isHomeRoute ? \App\Models\WebsitePopup::getActivePopupsForFrontend() : ['web' => null, 'app' => null];
+  $hasAnyPopup = $isHomeRoute && (!empty($activeWebsitePopups['web']) || !empty($activeWebsitePopups['app']));
 @endphp
 
 @if ($hasAnyPopup)
@@ -60,17 +61,6 @@
       animation: ttPopupPopIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 767.98px) {
-      .tt-popup-overlay {
-        padding: 14px;
-      }
-
-      .tt-popup-dialog {
-        max-width: 94vw;
-        max-height: 84vh;
-      }
-    }
-
     @keyframes ttPopupPopIn {
       from {
         transform: scale(0.93) translateY(10px);
@@ -87,8 +77,9 @@
       top: 12px;
       right: 12px;
       z-index: 10;
-      width: 36px;
-      height: 36px;
+      width: 25px;
+      height: 25px;
+      min-heigtht:25px;
       border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(24, 16, 12, 0.78);
@@ -128,13 +119,6 @@
       max-height: 86vh;
       object-fit: contain;
       display: block;
-    }
-
-    @media (max-width: 767.98px) {
-      .tt-popup-media,
-      .tt-popup-media img {
-        max-height: 82vh;
-      }
     }
 
     .tt-popup-body {
@@ -187,6 +171,59 @@
       filter: brightness(1.06);
       transform: translateY(-1px);
     }
+
+    @media (max-width: 767.98px) {
+      .tt-popup-overlay {
+        padding: 58px 16px 20px;
+      }
+
+      .tt-popup-dialog {
+        width: fit-content;
+        max-width: 92vw;
+        max-height: 80vh;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible;
+      }
+
+      .tt-popup-close {
+        top: 0px;
+        right: 0;
+        width: 25px;
+        height: 25px;
+        min-height:25px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        background: rgba(24, 16, 12, 0.85);
+      }
+
+      .tt-popup-media {
+        width: auto;
+        max-width: 100%;
+        max-height: 78vh;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: visible;
+      }
+
+      .tt-popup-media img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 78vh;
+        border-radius: 5px;
+      }
+
+      .tt-popup-body {
+        width: min(360px, 90vw);
+        border-radius: 5px;
+        box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+      }
+    }
   </style>
 
   <script>
@@ -196,6 +233,13 @@
       const activePopup = isAppScreen ? popups.app : popups.web;
 
       if (!activePopup) return;
+
+      const storageKey = 'tt_website_popup_seen_' + activePopup.id + '_' + activePopup.version;
+      try {
+        if (sessionStorage.getItem(storageKey) === '1') {
+          return;
+        }
+      } catch (e) {}
 
       const overlay = document.getElementById('ttWebsitePopupOverlay');
       const closeBtn = document.getElementById('ttPopupCloseBtn');
@@ -242,6 +286,9 @@
       }
 
       function openPopup() {
+        try {
+          sessionStorage.setItem(storageKey, '1');
+        } catch (e) {}
         previousBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         overlay.classList.add('is-open');
