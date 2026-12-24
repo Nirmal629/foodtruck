@@ -4,9 +4,9 @@
     <div class="modal-content modern_modal_content">
       <div class="modal-header modern_modal_header">
         <div class="d-flex align-items-center gap-3">
-          <div class="modal_header_icon">
+          <!-- <div class="modal_header_icon">
             <span class="material-symbols-outlined">location_on</span>
-          </div>
+          </div> -->
           <div>
             <h5 class="modal-title modern_modal_title address-modal-title">Add Address</h5>
             <p class="modal_subtitle mb-0">Enter your complete address details</p>

@@ -4,7 +4,7 @@
       : asset('public/uploads/banners/1796281269_6b1113b54f4f9.png');
 
   $contactPhone = $siteSettings['site_primary_phone'] ?? ($siteSettings['phone'] ?? '+91 91 730 69721');
-  $contactEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'support@tingtongthela.in');
+  $contactEmail = $siteSettings['site_email'] ?? ($siteSettings['email'] ?? 'tingtongthela@gmail.com');
   $contactAddress = !empty($siteSettings['address1'])
       ? $siteSettings['address1']
       : ($siteSettings['address'] ?? 'Rajkot, Gujarat, India');
@@ -155,7 +155,6 @@
                 <div class="action mt-2">
                   <button type="submit" class="btn contact-submit-btn" id="sendMessageBtn">
                     <span>Send Message</span>
-                    <span class="material-symbols-outlined">arrow_forward</span>
                   </button>
                 </div>
               </form>
@@ -170,7 +169,7 @@
 @push('scripts')
   <script>
     $(document).ready(function() {
-      const defaultSubmitHtml = '<span>Send Message</span><span class="material-symbols-outlined">arrow_forward</span>';
+      const defaultSubmitHtml = '<span>Send Message</span>';
 
       $("#contactForm").validate({
         rules: {

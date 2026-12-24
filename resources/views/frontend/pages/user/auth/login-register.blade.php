@@ -4,6 +4,46 @@
 
 @push('styles')
   @include('frontend.pages.user.auth.includes.auth-styles')
+  <style>
+    .living__signupwrap .inswrp,
+    .living__signupwrap .inswrp .left,
+    .living__signupwrap .inswrp .left figure,
+    .living__signupwrap .inswrp .left img,
+    .living__signupwrap .commonforms,
+    .living__signupwrap .commonforms .form-field,
+    .living__signupwrap .commonforms .form-control,
+    .living__signupwrap .commonforms .btn,
+    .living__signupwrap .commonforms .nav-link,
+    .living__signupwrap .commonforms * {
+      border-radius: 5px !important;
+    }
+
+    .living__signupwrap .inswrp {
+      align-items: stretch !important;
+    }
+
+    .living__signupwrap .inswrp .left,
+    .living__signupwrap .inswrp .left figure,
+    .living__signupwrap .inswrp .left img {
+      width: 100% !important;
+      /* height: 100% !important;
+      min-height: 430px !important;
+      max-height: 460px !important; */
+      object-fit: cover !important;
+      object-position: center !important;
+      display: block !important;
+    }
+
+    @media (max-width: 767.98px) {
+      .living__signupwrap .inswrp .left,
+      .living__signupwrap .inswrp .left figure,
+      .living__signupwrap .inswrp .left img {
+        min-height: 240px !important;
+        max-height: 240px !important;
+        height: 240px !important;
+      }
+    }
+  </style>
 @endpush
 
 @section('content')

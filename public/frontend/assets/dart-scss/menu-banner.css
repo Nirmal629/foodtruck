@@ -234,3 +234,14 @@ body.theme_mayuri .furniture__home_content_blockwrp.category_hero.menu-page-hero
     font-size: 14px;
   }
 }
+
+/* Menu Banner Section Unified 5px Border Radius */
+.menu-page-hero-section,
+.menu-page-hero-section .menu-page-hero-shell,
+.menu-page-hero-section .menu-hero-chip,
+.menu-page-hero-section .menu-hero-cta,
+.menu-page-hero-section .menu-hero-image-card,
+.menu-page-hero-section .menu-hero-image-card img,
+.menu-page-hero-section .menu-hero-floating-badge {
+  border-radius: 5px !important;
+}

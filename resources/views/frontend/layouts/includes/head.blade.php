@@ -15,13 +15,17 @@
       'og_image' => $og_image ?? null,
       'robots' => $meta_robots ?? null,
   ]);
-  $headFaviconBase = (function_exists('siteLogo') && siteLogo()) ? siteLogo() : asset('public/favicon.ico');
-  $headFaviconUrl = $headFaviconBase . (str_contains($headFaviconBase, '?') ? '&' : '?') . 'v=' . substr(md5($headFaviconBase), 0, 8);
+  $faviconIcoVer = file_exists(public_path('favicon.ico')) ? filemtime(public_path('favicon.ico')) : time();
+  $faviconPngVer = file_exists(public_path('frontend/assets/img/favicon/favicon-48x48.png')) ? filemtime(public_path('frontend/assets/img/favicon/favicon-48x48.png')) : $faviconIcoVer;
   $jsonLdSchemas = array_merge(
-      [\App\Services\Frontend\SeoService::organizationSchema()],
+      [
+          \App\Services\Frontend\SeoService::websiteSchema(),
+          \App\Services\Frontend\SeoService::organizationSchema(),
+      ],
       is_array($seoSchemas ?? null) ? $seoSchemas : []
   );
 @endphp
+<meta name="theme-color" content="#ec6100">
 <meta name="robots" content="{{ $seo['robots'] }}">
 <link rel="canonical" href="{{ $seo['canonical'] }}">
 <meta name="keywords" content="{{ $seo['keywords'] }}">
@@ -41,9 +45,14 @@
   <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endforeach
 
-<link rel="icon" href="{{ $headFaviconUrl }}">
-<link rel="shortcut icon" href="{{ $headFaviconUrl }}">
-<link rel="apple-touch-icon" href="{{ $headFaviconUrl }}">
+<link rel="icon" href="{{ asset('public/favicon.ico') }}?v={{ $faviconIcoVer }}" sizes="48x48" type="image/x-icon">
+<link rel="shortcut icon" href="{{ asset('public/favicon.ico') }}?v={{ $faviconIcoVer }}" type="image/x-icon">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('public/frontend/assets/img/favicon/favicon-16x16.png') }}?v={{ $faviconPngVer }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('public/frontend/assets/img/favicon/favicon-32x32.png') }}?v={{ $faviconPngVer }}">
+<link rel="icon" type="image/png" sizes="48x48" href="{{ asset('public/frontend/assets/img/favicon/favicon-48x48.png') }}?v={{ $faviconPngVer }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('public/frontend/assets/img/favicon/android-chrome-192x192.png') }}?v={{ $faviconPngVer }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('public/frontend/assets/img/favicon/apple-touch-icon.png') }}?v={{ $faviconPngVer }}">
+<link rel="manifest" href="{{ asset('public/site.webmanifest') }}?v={{ $faviconPngVer }}">
 <!-- Libraries Stylesheet -->
 <link href="{{ asset('public/frontend/assets/lib/swiper@9/swiper-bundle.min.css') }}" rel="stylesheet">
 

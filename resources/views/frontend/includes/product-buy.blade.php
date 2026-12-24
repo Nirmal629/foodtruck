@@ -10,9 +10,17 @@
     <span class="product-sku-pill">SKU: {{ $productVariant->sku }}</span>
   </div>
 
-  <!-- Title & Description -->
+  <!-- Title, Tagline & Description -->
+  @php
+    $displayProductName = $productVariant->product->name ?? $productVariant->name;
+    $productTagline = trim((string) ($productVariant->name ?? ''));
+    $showTagline = $productTagline !== '' && strcasecmp($productTagline, trim((string) $displayProductName)) !== 0;
+  @endphp
   <div>
-    <h1 class="modern-product-title">{{ $productVariant->name }}</h1>
+    <h1 class="modern-product-title">{{ $displayProductName }}</h1>
+    @if ($showTagline)
+      <p class="modern-product-tagline">{{ $productTagline }}</p>
+    @endif
     @if ($productVariant->product->description)
       <p class="modern-product-desc mt-2">
         {{ $productVariant->product->description }}
@@ -114,7 +122,7 @@
               class="btn btn-sm js-detail-plate-btn {{ $defaultPlate === 'half' ? 'active' : '' }}"
               data-plate="half"
               data-price-text="{{ displayPrice($productVariant->half_plate_price) }}"
-              style="padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'half' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'half' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
+              style="padding: 7px 14px; border-radius: 5px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'half' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'half' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
             >
               Half Plate — {{ displayPrice($productVariant->half_plate_price) }}
             </button>
@@ -125,7 +133,7 @@
               class="btn btn-sm js-detail-plate-btn {{ $defaultPlate === 'full' ? 'active' : '' }}"
               data-plate="full"
               data-price-text="{{ displayPrice($productVariant->full_plate_price) }}"
-              style="padding: 6px 14px; border-radius: 999px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'full' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'full' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
+              style="padding: 7px 14px; border-radius: 5px; border: 1.5px solid rgba(236,97,0,0.4); background: {{ $defaultPlate === 'full' ? '#ec6100' : '#fff7ed' }}; color: {{ $defaultPlate === 'full' ? '#ffffff' : '#9a3412' }}; font-weight: 700; font-size: 13px;"
             >
               Full Plate — {{ displayPrice($productVariant->full_plate_price) }}
             </button>
@@ -255,7 +263,7 @@
       </button>
     </div>
   @else
-    <div class="p-3 bg-light border border-danger rounded-3 text-center">
+    <div class="p-3 bg-light border border-danger text-center" style="border-radius: 5px;">
       <span class="text-danger fw-bold font16">Currently Out of Stock</span>
       <p class="text-muted font13 mb-0 mt-1">This product is currently unavailable. Please check back later.</p>
     </div>

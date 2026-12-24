@@ -247,11 +247,8 @@
 .living__signupwrap .btn-dark::after,
 .living__signupwrap button[type="submit"]::after,
 .btn-auth-submit::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  right: 20px !important;
-  font-size: 19px !important;
-  transition: transform 0.25s ease !important;
+  display: none !important;
+  content: none !important;
 }
 
 .living__signupwrap .btn-auth-submit:hover,

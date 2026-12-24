@@ -15,15 +15,15 @@ class ReviewController extends Controller
   public function __construct(protected ReviewService $reviewService) {}
   public function getReview(Request $request)
   {
-    $review = $this->reviewService->getReviewById($request->review_id);
+    $review = $this->reviewService->getReviewById($request->input('review_id'));
 
     if ($review) {
       return response()->json([
         'success' => true,
         'data' => [
           'review' => $review->review,
-          'rating' => $review->rating,
-          'productreview' => $review->productreview,
+          'rating' => (int) $review->rating,
+          'productreview' => (string) ($review->productreview ?? ''),
           'images' => $review->reviewImages->map(function ($img) {
             return url('public/reviews/' . $img->image);
           })->toArray()
@@ -31,7 +31,7 @@ class ReviewController extends Controller
       ]);
     }
 
-    return response()->json(['success' => false]);
+    return response()->json(['success' => false, 'message' => 'Review not found.'], 404);
   }
 
   public function submitReview(ReviewRequest $request): JsonResponse

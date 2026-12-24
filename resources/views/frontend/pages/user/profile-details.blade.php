@@ -16,13 +16,29 @@
       </ul>
     </div>
   </section> -->
-  <section class="furniture_myaccount_wrap account-theme-section pt-2 pb-5">
+  <section class="furniture_myaccount_wrap account-theme-section profile-details-page pt-3 pb-5">
     <div class="container-xxl">
       <div class="row mb-4">
         <div class="col-lg-12">
-          <div class="account-page-header">
-            <h1 class="fw-bold m-0 font32 text-dark">My Account</h1>
-            <p class="text-muted m-0 font14 mt-1">Manage your account information, orders, and addresses</p>
+          <div class="account-page-header account-hero-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+              <span class="account-hero-eyebrow">
+                <span class="material-symbols-outlined">person</span>
+                Account Information
+              </span>
+              <h1 class="fw-bold m-0 font28 text-dark mt-1">Profile Details</h1>
+              <p class="text-muted m-0 font14 mt-1">View and manage your personal contact information and account profile.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="{{ route('profile') }}" class="btn account-btn-outline">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Account Overview
+              </a>
+              <a href="{{ route('user.profile.edit') }}" class="btn account-btn-primary">
+                <span class="material-symbols-outlined">edit</span>
+                Edit Details
+              </a>
+            </div>
           </div>
         </div>
       </div>

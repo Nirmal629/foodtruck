@@ -90,7 +90,6 @@
               title="Subscribe"
             >
               <span class="newsletter-btn-label">Subscribe</span>
-              <span class="material-symbols-outlined newsletter-btn-icon" aria-hidden="true">arrow_forward</span>
             </button>
 
             <div

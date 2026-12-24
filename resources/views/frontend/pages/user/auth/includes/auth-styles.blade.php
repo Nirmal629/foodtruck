@@ -420,17 +420,8 @@
   .living__signupwrap .btn-dark::after,
   .living__signupwrap button[type="submit"]::after,
   .btn-auth-submit::after {
-    content: 'arrow_forward' !important;
-    font-family: 'Material Symbols Outlined' !important;
-    position: absolute !important;
-    top: 50% !important;
-    right: 18px !important;
-    transform: translateY(-50%) !important;
-    font-size: 18px !important;
-    font-weight: 400 !important;
-    color: inherit !important;
-    z-index: 2 !important;
-    transition: all 0.5s !important;
+    display: none !important;
+    content: none !important;
   }
 
   .living__signupwrap .btn-auth-submit::before,

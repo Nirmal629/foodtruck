@@ -42,14 +42,14 @@
               <div class="d-flex align-items-center justify-content-center" style="aspect-ratio: 1/1; padding: 4px;">
                 @if ($item->gallery->file_type == 'video/mp4')
                   <video src="{{ asset('public/uploads/media/products/videos/' . $item->gallery->file_name) }}"
-                    controls title="{{ $productVariant->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;"></video>
+                    controls title="{{ $productVariant->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;"></video>
                 @elseif (
                     $item->gallery->file_type == 'image/jpeg' ||
                         $item->gallery->file_type == 'image/png' ||
                         $item->gallery->file_type == 'image/jpg' ||
                         $item->gallery->file_type == 'image/webp')
                   <img src="{{ asset('public/uploads/media/products/images/' . $item->gallery->file_name) }}"
-                    alt="{{ $productVariant->name }}" title="{{ $productVariant->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                    alt="{{ $productVariant->name }}" title="{{ $productVariant->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;">
                 @endif
               </div>
             </div>
@@ -57,7 +57,7 @@
             <div class="swiper-slide">
               <div class="d-flex align-items-center justify-content-center" style="aspect-ratio: 1/1; padding: 4px;">
                 <img src="{{ asset('public/backend/assetss/images/products/product_thumb.jpg') }}" alt=""
-                  title="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;" />
+                  title="" style="width: 100%; height: 100%; object-fit: cover; border-radius: 5px;" />
               </div>
             </div>
           @endforelse

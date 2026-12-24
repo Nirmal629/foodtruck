@@ -745,6 +745,15 @@
         @endforeach
       @endif
 
+      @if (\Illuminate\Support\Facades\Route::has('admin.website-popups'))
+        <li class="side-nav-item {{ request()->is('admin/system/website-popups*') ? 'menuitem-active' : '' }}">
+          <a href="{{ route('admin.website-popups') }}" class="side-nav-link {{ request()->is('admin/system/website-popups*') ? 'active' : '' }}">
+            <i class="ri-window-2-line"></i>
+            <span> Website Popups </span>
+          </a>
+        </li>
+      @endif
+
     </ul>
   </div>
 

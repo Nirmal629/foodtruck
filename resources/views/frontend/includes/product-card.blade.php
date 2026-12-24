@@ -38,19 +38,13 @@
           <input type="hidden" name="action" value="add_to_cart">
         </form>
 
-        @if ($isDiscount && !$isOutOfStock)
-          <div class="tag primary font12 position-absolute top-0 start-0 m-3 z-1 shadow-sm rounded-pill px-3 py-1  text-white">
-            {{ $discount_percent }} Off
-          </div>
-        @endif
-
         @if ($isOutOfStock)
           <div class="tag out-of-stock font12 position-absolute top-0 start-0 m-3 z-1 shadow-sm rounded-pill px-3 py-1" style="background-color: #dc3545; color: #fff;">
             Out of Stock
           </div>
         @endif
 
-        <div class="showingbag position-absolute bottom-0 end-0 m-3 z-1 {{ isInCart($variant->id) || $isOutOfStock ? 'd-none' : '' }}">
+        <div class="showingbag position-absolute  z-1 {{ isInCart($variant->id) || $isOutOfStock ? 'd-none' : '' }}">
           <a href="javascript:void(0)" class="add-to-cart-btn shadow-sm d-flex align-items-center justify-content-center bg-white" data-id="{{ Hashids::encode($variant->id) }}"
             data-serial="{{ $variant->id }}" title="Add To Cart" style="width: 40px; height: 40px; border-radius: 5px; text-decoration: none; transition: all 0.2s;">
             <span class="material-symbols-outlined" style="font-size: 20px; line-height: 1; margin: 0; padding: 0;">local_mall</span>
@@ -146,7 +140,9 @@
               <span class="special-offer-badge-small badge bg-danger text-white rounded-pill px-2 py-1" style="font-size: 10px;">Special Offer</span>
             @endif
           </div>
-          <a href="{{ route('product.show', $variant->sku) }}" class="viewbtn btn-sm rounded-pill px-3 details_link">View</a>
+          <a href="{{ route('product.show', $variant->sku) }}" class="viewbtn btn-sm details_link" title="View Dish" aria-label="View {{ $variant->name ?? 'Dish' }}">
+            <span class="material-symbols-outlined">visibility</span>
+          </a>
         </div>
       </div>
     </div>
@@ -279,10 +275,6 @@
         if (isDiscount && sale_price) {
           this.$card.find('.price').html(`
           ${sale_price}<span class="old-price ms-2">${regular_price}</span>
-        `);
-          // Show discount badge
-          this.$card.find('.main-image-wrap').prepend(`
-          <div class="tag primary font12">${discount_percent} Off</div>
         `);
         } else {
           this.$card.find('.price').html(regular_price || sale_price || '');

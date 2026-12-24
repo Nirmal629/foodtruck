@@ -33,7 +33,8 @@ use App\Http\Controllers\Backend\ContentManage\{
   CustomBannerController,
   FoodTruckVideoController,
   HomeMenuController,
-  MenuBuilderController
+  MenuBuilderController,
+  WebsitePopupController
 };
 use App\Http\Controllers\Backend\FaqManage\FaqCategoryController;
 use App\Http\Controllers\Backend\FaqManage\FaqController;
@@ -169,6 +170,7 @@ Route::group(['middleware' => 'preventBackButton', 'prefix' => 'admin'], functio
           // Route::get('/new-store-setup/create', 'create')->name('admin.new-store-setup.create');
           Route::post('/new-store-setup/truncate-and-seed', 'truncateAndSeed')->name('admin.truncate-and-seed');
         });
+        registerCrudRoutes(['website-popups' => WebsitePopupController::class], 'admin');
       }); // end of system
 
 

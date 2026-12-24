@@ -70,7 +70,11 @@ class ProductController extends Controller
     $currentAttributes = $productVariant->variantAttributes
       ->pluck('attribute_value_id', 'attribute_id');
 
-    // Reviews logic
+    // Reviews logic (optimized eager loading with safe public columns only)
+    $reviewRelations = [
+      'user:id,first_name,middle_name,last_name',
+      'reviewImages:id,review_id,image',
+    ];
     $productReviews = collect();
     if (Auth::check()) {
       $user = Auth::user();
@@ -79,7 +83,7 @@ class ProductController extends Controller
       $hasCompletedOrder = $user->hasCompletedOrderForVariant($productVariant->id);
 
       $userReview = $productVariant->variantReviews()
-        ->with('user')
+        ->with($reviewRelations)
         ->where('user_id', $userId)
         ->where('status', 1)
         ->first();
@@ -87,7 +91,7 @@ class ProductController extends Controller
       if ($userReview) {
         $productReviews->push($userReview);
         $otherReviews = $productVariant->variantReviews()
-          ->with('user')
+          ->with($reviewRelations)
           ->where('user_id', '!=', $userId)
           ->where('status', 1)
           ->orderByDesc('created_at')
@@ -96,7 +100,7 @@ class ProductController extends Controller
         $productReviews = $productReviews->merge($otherReviews);
       } else {
         $productReviews = $productVariant->variantReviews()
-          ->with('user')
+          ->with($reviewRelations)
           ->where('status', 1)
           ->orderByDesc('created_at')
           ->take(3)
@@ -104,16 +108,19 @@ class ProductController extends Controller
       }
     } else {
       $productReviews = $productVariant->variantReviews()
-        ->with('user')
+        ->with($reviewRelations)
         ->where('status', 1)
         ->orderByDesc('created_at')
         ->take(3)
         ->get();
     }
 
-    $approvedReviewsQuery = $productVariant->variantReviews()->where('status', 1);
-    $totalRatings = $approvedReviewsQuery->count();
-    $averageRating = $totalRatings > 0 ? (float) $approvedReviewsQuery->avg('rating') : 0;
+    $ratingStats = $productVariant->variantReviews()
+      ->where('status', 1)
+      ->selectRaw('COUNT(*) as total_count, COALESCE(AVG(rating), 0) as avg_rating')
+      ->first();
+    $totalRatings = (int) ($ratingStats->total_count ?? 0);
+    $averageRating = $totalRatings > 0 ? round((float) $ratingStats->avg_rating, 1) : 0.0;
     $isInCart = isInCart($productVariant->id, false);
     $isInWishlist = isInCart($productVariant->id, true);
 
@@ -155,13 +162,20 @@ class ProductController extends Controller
   }
   public function loadMoreReviews(Request $request)
   {
-    $offset = $request->input('offset', 0);
-    $sku = $request->input('sku');
+    $offset = max(0, (int) $request->input('offset', 0));
+    $sku = trim((string) $request->input('sku', ''));
 
-    $productVariant = ProductVariant::where('sku', $sku)->first();
+    $productVariant = $sku !== '' ? ProductVariant::where('sku', $sku)->first() : null;
+    if (!$productVariant) {
+      return response()->json(['html' => '', 'count' => 0], 404);
+    }
 
     $moreReviews = $productVariant->variantReviews()
-      ->with('user')
+      ->with([
+        'user:id,first_name,middle_name,last_name',
+        'reviewImages:id,review_id,image',
+      ])
+      ->where('status', 1)
       ->orderByDesc('created_at')
       ->skip($offset)
       ->take(3)

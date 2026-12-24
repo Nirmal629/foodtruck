@@ -15,7 +15,7 @@
       background-color: #333;
       color: #fff;
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 5px;
       white-space: nowrap;
       font-size: 14px;
       opacity: 0;
@@ -115,7 +115,7 @@
               </div>
               <div class="cart_trust_badge_item">
                 <span class="material-symbols-outlined">verified</span>
-                <span>100% Genuine Healthcare Products</span>
+                <span>100% Fresh &amp; Hygienic Food</span>
               </div>
             </div>
           </div>

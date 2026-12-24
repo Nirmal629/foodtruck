@@ -19,7 +19,7 @@
 .furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks {
   background: #fffaf4 !important;
   border: 1px solid rgba(236, 97, 0, 0.16) !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
   padding: 16px 18px !important;
   margin-bottom: 14px !important;
 }
@@ -64,7 +64,7 @@
   gap: 6px !important;
   margin-top: 12px !important;
   padding: 6px 14px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   background: #fff1df !important;
   border: 1px solid rgba(236, 97, 0, 0.28) !important;
   color: #c2410c !important;
@@ -101,7 +101,7 @@
   min-height: 44px !important;
   max-height: 44px !important;
   margin: 0 !important;
-  border-radius: 9999px 0 0 9999px !important;
+  border-radius: 5px 0 0 5px !important;
   border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
   border-right: none !important;
   background-color: #fffaf4 !important;
@@ -131,7 +131,7 @@
   padding: 0 22px !important;
   line-height: 1 !important;
   white-space: nowrap !important;
-  border-radius: 0 9999px 9999px 0 !important;
+  border-radius: 0 5px 5px 0 !important;
   border: none !important;
   background-color: var(--primary, #ec6100) !important;
   background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
@@ -189,7 +189,7 @@
   margin-bottom: 10px !important;
   background-color: #ffffff !important;
   border: 1.5px solid rgba(236, 97, 0, 0.18) !important;
-  border-radius: 12px !important;
+  border-radius: 5px !important;
   cursor: pointer !important;
   transition: all 0.22s ease !important;
 }
@@ -262,16 +262,16 @@
    ========================================================================== */
 .furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn {
   width: 100% !important;
-  height: 52px !important;
-  padding: 0 28px !important;
-  border-radius: 9999px !important;
+  height: 46px !important;
+  padding: 0 24px !important;
+  border-radius: 5px !important;
   background-color: var(--primary, #ec6100) !important;
-  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
   background-origin: border-box !important;
-  border: 1.5px solid transparent !important;
+  border: 1px solid transparent !important;
   color: #ffffff !important;
-  font-size: 15.5px !important;
-  font-weight: 700 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
   letter-spacing: 0.2px !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -292,17 +292,8 @@
 }
 
 .furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: static !important;
-  top: unset !important;
-  right: unset !important;
-  transform: none !important;
-  font-size: 19px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-  color: inherit !important;
-  transition: transform 0.25s ease !important;
+  display: none !important;
+  content: none !important;
 }
 
 .furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn:disabled::after {
@@ -343,11 +334,12 @@
 #AddressModal .modal-content,
 #AddNewAddressModal .modal-content,
 #couponModal .modal-content {
-  border-radius: 22px !important;
+  border-radius: 5px !important;
   border: 1px solid rgba(236, 97, 0, 0.18) !important;
   background: #ffffff !important;
   box-shadow: 0 28px 60px -16px rgba(35, 20, 13, 0.28) !important;
   position: relative;
+  overflow: hidden;
 }
 
 #AddressModal .modal-content::before,
@@ -400,6 +392,7 @@
 #couponModal .btn-close {
   background-color: #fff2e2 !important;
   border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  border-radius: 5px !important;
 }
 
 #AddressModal .btn-close:hover,
@@ -414,7 +407,7 @@
   background-color: #fff9f2 !important;
   border: 2px dashed var(--primary, #ec6100) !important;
   color: #c2410c !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
 }
 
 #AddressModal .add-new-address-btn:hover,
@@ -433,7 +426,7 @@
 #AddressModal .modern_address_card {
   border: 1.5px solid rgba(236, 97, 0, 0.16) !important;
   background-color: #ffffff !important;
-  border-radius: 14px !important;
+  border-radius: 5px !important;
 }
 
 #AddressModal .modern_address_card:hover {
@@ -464,7 +457,7 @@
   background: #fff1df !important;
   color: #c2410c !important;
   border: 1px solid rgba(236, 97, 0, 0.24) !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
 }
 
 /* Add Address Form Inputs */
@@ -481,7 +474,7 @@
 #AddNewAddressModal .form-element .form-select {
   background-color: #fffaf4 !important;
   border: 1.5px solid rgba(236, 97, 0, 0.2) !important;
-  border-radius: 12px !important;
+  border-radius: 5px !important;
   color: #23140d !important;
 }
 
@@ -495,7 +488,7 @@
 #AddNewAddressModal .modern_default_check {
   background-color: #fffaf4 !important;
   border: 1.5px solid rgba(236, 97, 0, 0.18) !important;
-  border-radius: 12px !important;
+  border-radius: 5px !important;
 }
 
 #AddNewAddressModal .modern_default_check .form-check-input:checked {
@@ -509,16 +502,19 @@
 
 /* Modal Pill Gradient CTA Buttons (Save Details & Deliver to this Address) */
 #AddressModal .submit-address-btn,
+#AddressModal .modern_save_btn.submit-address-btn,
 #AddNewAddressModal .modern_save_btn {
-  height: 48px !important;
-  padding: 0 26px !important;
-  border-radius: 9999px !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 10px 24px !important;
+  line-height: 1.2 !important;
+  border-radius: 5px !important;
   background-color: var(--primary, #ec6100) !important;
-  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 48%, var(--accent, #cc2823) 100%) !important;
-  border: 1.5px solid transparent !important;
+  background-image: linear-gradient(135deg, var(--primary-glow, #f99603) 0%, var(--primary, #ec6100) 50%, var(--accent, #cc2823) 100%) !important;
+  border: 1px solid transparent !important;
   color: #ffffff !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -535,15 +531,8 @@
 
 #AddressModal .submit-address-btn::after,
 #AddNewAddressModal .modern_save_btn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: static !important;
-  top: unset !important;
-  right: unset !important;
-  transform: none !important;
-  font-size: 18px !important;
-  line-height: 1 !important;
-  color: inherit !important;
+  display: none !important;
+  content: none !important;
 }
 
 #AddressModal .submit-address-btn:hover,
@@ -556,9 +545,9 @@
 }
 
 #AddNewAddressModal .modern_cancel_btn {
-  height: 48px !important;
+  height: 46px !important;
   padding: 0 22px !important;
-  border-radius: 9999px !important;
+  border-radius: 5px !important;
   background-color: #fff6ea !important;
   border: 1.5px solid rgba(236, 97, 0, 0.24) !important;
   color: #5b4031 !important;
@@ -577,7 +566,7 @@
 @media (max-width: 576px) {
   .furniture_cart_wrap .furniture__cartsummery-inside .individual_blocks {
     padding: 14px !important;
-    border-radius: 14px !important;
+    border-radius: 5px !important;
   }
 
   .furniture_cart_wrap .individual_blocks.paymentMmethod .suggested_accordionwrap .form-group {
@@ -590,8 +579,8 @@
   }
 
   .furniture_cart_wrap .cart_summary_action_area .cart_action #payNowBtn {
-    height: 50px !important;
-    font-size: 15px !important;
+    height: 46px !important;
+    font-size: 14px !important;
   }
 
   #AddressModal .modal-dialog,

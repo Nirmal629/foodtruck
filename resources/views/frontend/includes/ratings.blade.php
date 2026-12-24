@@ -26,10 +26,10 @@
   <div id="review-container" class="mt-3">
     @include('frontend.pages.user.includes.review-items', ['moreReviews' => $productReviews])
   </div>
-  @if ($productReviews->count() > 2)
+  @if ($totalRatings > $productReviews->count())
     <div class="loadmore text-center mt-4">
-      <a href="javascript:void(0)" id="loadMoreBtn" data-offset="3" data-sku="{{ $productVariant->sku }}"
-        class="btn btn-outline-secondary px-4 py-2 rounded-pill font13 fw-semibold d-inline-flex align-items-center gap-2">
+      <a href="javascript:void(0)" id="loadMoreBtn" data-offset="{{ $productReviews->count() }}" data-sku="{{ $productVariant->sku }}"
+        class="btn btn-outline-secondary px-4 py-2 font13 fw-semibold d-inline-flex align-items-center gap-2">
         <span class="material-symbols-outlined font18">sync</span> Load More Reviews
       </a>
     </div>
@@ -293,7 +293,7 @@
           }
 
           let formData = new FormData(form);
-          formData.append('rating', selectedRating);
+          formData.set('rating', selectedRating);
 
           // Append all selected images
           imgArray.forEach((file, index) => {

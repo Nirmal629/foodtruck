@@ -1,26 +1,36 @@
 @extends('frontend.layouts.app')
 
+@push('styles')
+  <link href="{{ asset('public/frontend/assets/dart-scss/account-profile.css') }}?ver={{ filemtime(public_path('frontend/assets/dart-scss/account-profile.css')) }}" rel="stylesheet">
+@endpush
+
 @section('title', @$title)
 
 @section('content')
 
-  <section class="breadcrumb-wrapper py-4 border-top">
-    <div class="container-xxl">
-      <ul class="breadcrumbs">
-        <li><a href="{{ route('home') }}">Home</a></li>
-        <li><a href="{{ route('profile') }}">Account</a></li>
-        <li><a href="{{ route('profile-details') }}">Profile Details</a></li>
-        <li>Edit Details</li>
-      </ul>
-    </div>
-  </section>
-  <section class="furniture_myaccount_wrap account-theme-section pt-2 pb-5">
+  <section class="furniture_myaccount_wrap account-theme-section profile-details-page pt-3 pb-5">
     <div class="container-xxl">
       <div class="row mb-4">
         <div class="col-lg-12">
-          <div class="account-page-header">
-            <h1 class="fw-bold m-0 font32 text-dark">My Account</h1>
-            <p class="text-muted m-0 font14 mt-1">Manage your account information, orders, and addresses</p>
+          <div class="account-page-header account-hero-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+              <span class="account-hero-eyebrow">
+                <span class="material-symbols-outlined">edit_note</span>
+                Account Information
+              </span>
+              <h1 class="fw-bold m-0 font28 text-dark mt-1">Edit Profile Details</h1>
+              <p class="text-muted m-0 font14 mt-1">Update your personal contact information and profile preferences.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <a href="{{ route('profile-details') }}" class="btn account-btn-outline">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Details
+              </a>
+              <a href="{{ route('profile') }}" class="btn account-btn-primary">
+                <span class="material-symbols-outlined">grid_view</span>
+                Account Overview
+              </a>
+            </div>
           </div>
         </div>
       </div>

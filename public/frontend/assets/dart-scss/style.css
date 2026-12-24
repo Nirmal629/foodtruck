@@ -2218,7 +2218,7 @@ section.bg-- {
 
 .product-card .main-image-wrap .showingbag {
   position: absolute;
-  right: 1.5rem;
+  right: 0.5rem;
   top: 0.5rem;
   z-index: 99;
   border-radius: 50%;
@@ -7707,13 +7707,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 }
 
 .living__home-hero--media .txt-wrp .btn-light::after {
-  content: 'arrow_forward';
-  font-family: 'Material Symbols Outlined';
-  position: absolute;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  font-weight: 400;
+  display: none !important;
+  content: none !important;
 }
 
 .living__home-hero--media .txt-wrp .btn-light::before {
@@ -7898,16 +7893,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 .product-details-content-info #cart-btn-wrapper .btn::after,
 .filterpop .filter-btn::after,
 .filterpop .learnmore_btn::after {
-  content: 'arrow_forward';
-  font-family: 'Material Symbols Outlined';
-  position: absolute;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  font-weight: 400;
-  font-size: 18px;
-  color: inherit;
-  z-index: 2;
+  display: none !important;
+  content: none !important;
 }
 
 .learnmore_btn::before,
@@ -8024,14 +8011,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 
 .custom-submit-btn::after,
 .custom-get-in-touch .custom-submit-btn::after {
-  content: 'arrow_forward';
-  font-family: 'Material Symbols Outlined';
-  position: absolute;
-  top: 50%;
-  right: 15px;
-  transform: translateY(-50%);
-  font-weight: 400;
-  font-size: 18px;
+  display: none !important;
+  content: none !important;
 }
 
 .custom-submit-btn::before,
@@ -11580,16 +11561,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 .cart_checkout_btn::after,
 #proceed-to-checkout::after,
 #payNowBtn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: absolute !important;
-  top: 50% !important;
-  right: 16px !important;
-  transform: translateY(-50%) !important;
-  font-weight: 400 !important;
-  font-size: 18px !important;
-  color: inherit !important;
-  z-index: 2 !important;
+  display: none !important;
+  content: none !important;
 }
 
 .cart_checkout_btn::before,
@@ -11867,7 +11840,7 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 .modern_address_modal .modal_header_icon {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 5px;
   background-color: rgba(240, 179, 52, 0.14);
   color: #f0b334;
   display: flex;
@@ -11896,19 +11869,20 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 #addressModal .btn-close,
 #listOfAddressModal .btn-close,
 .modern_address_modal .btn-close {
-  width: 20px !important;
-  height: 20px !important;
-  border-radius: 50% !important;
-  background-color: #f1f5f9 !important;
-  opacity: 0.85 !important;
-  padding: 8px !important;
-  border: none !important;
-  display: flex !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 5px !important;
+  background-color: #fff2e2 !important;
+  border: 1px solid rgba(236, 97, 0, 0.18) !important;
+  opacity: 1 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: all 0.2s ease !important;
+  transition: background-color 0.2s ease !important;
   margin: 0 !important;
-  background-size: 25px !important;
+  background-size: 12px !important;
+  box-shadow: none !important;
 }
 
 .modal.AddNewAddressModal .btn-close:hover,
@@ -11919,8 +11893,7 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 #listOfAddressModal .btn-close:hover,
 .modern_address_modal .btn-close:hover {
   opacity: 1 !important;
-  background-color: #e2e8f0 !important;
-  transform: scale(1.06);
+  background-color: #ffe3c2 !important;
 }
 
 .modal.AddNewAddressModal .btn-close:focus,
@@ -12299,7 +12272,7 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 .modern_address_modal .modern_default_check {
   background-color: #f8fafc !important;
   border: 1.5px solid #e2e8f0 !important;
-  border-radius: 10px !important;
+  border-radius: 5px !important;
   padding: 12px 16px 12px 38px !important;
   margin: 4px 0 0 0 !important;
   display: flex !important;
@@ -12440,16 +12413,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 #createOrUpdateAddressModal .action .btn-dark::after,
 #addressModal .action .btn-dark::after,
 .modern_address_modal .modern_save_btn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: absolute !important;
-  top: 50% !important;
-  right: 14px !important;
-  transform: translateY(-50%) !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  color: inherit !important;
-  z-index: 2 !important;
+  display: none !important;
+  content: none !important;
 }
 
 .modal.AddNewAddressModal .action .btn-dark::before,
@@ -12619,16 +12584,8 @@ body.theme_mayuri .ratio.ratio-1000x600 img {
 }
 
 #AddressModal .submit-address-btn::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: absolute !important;
-  top: 50% !important;
-  right: 14px !important;
-  transform: translateY(-50%) !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  color: inherit !important;
-  z-index: 2 !important;
+  display: none !important;
+  content: none !important;
 }
 
 #AddressModal .submit-address-btn::before {
@@ -12896,8 +12853,8 @@ div#searchModal .modal-dialog {
 div#searchModal .modal-content {
   width: 100% !important;
   max-height: calc(100vh - 4rem) !important;
-  border-radius: 20px !important;
-  border: 1px solid #e2e8f0 !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(236, 97, 0, 0.2) !important;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
   background: #ffffff !important;
   overflow: hidden !important;
@@ -13688,6 +13645,7 @@ div#searchModal .searchable-dropdown-menu {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 18px !important;
+  /* margin-top: 10px; */
   padding: 20px;
 }
 
@@ -14661,17 +14619,8 @@ div#searchModal .searchable-dropdown-menu {
 .living__signupwrap .btn-dark::after,
 .living__signupwrap button[type="submit"]::after,
 .btn-auth-submit::after {
-  content: 'arrow_forward' !important;
-  font-family: 'Material Symbols Outlined' !important;
-  position: absolute !important;
-  top: 50% !important;
-  right: 18px !important;
-  transform: translateY(-50%) !important;
-  font-size: 18px !important;
-  font-weight: 400 !important;
-  color: inherit !important;
-  z-index: 2 !important;
-  transition: all 0.5s !important;
+  display: none !important;
+  content: none !important;
 }
 
 .living__signupwrap .btn-auth-submit::before,

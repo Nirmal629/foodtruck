@@ -1,18 +1,18 @@
 <div class="modal genericmodal fade AddNewAddressModal modern_address_modal" id="createOrUpdateAddressModal" tabindex="-1" aria-labelledby="createOrUpdateAddressModalLabel"
   aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content modern_modal_content">
       <div class="modal-header modern_modal_header">
         <div class="d-flex align-items-center gap-3">
-          <div class="modal_header_icon">
+          <!-- <div class="modal_header_icon">
             <span class="material-symbols-outlined">location_on</span>
-          </div>
+          </div> -->
           <div>
             <h5 class="modal-title modern_modal_title address-modal-title">Add Address</h5>
             <p class="modal_subtitle mb-0">Enter your complete address details</p>
           </div>
         </div>
-        <button type="button" class="btn-close modern_close_btn" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form class="allForm modern_address_form d-flex flex-column overflow-hidden flex-grow-1" id="address_add_edit_form">
         @csrf

@@ -107,7 +107,7 @@
                           <div class="viewdetails">
                             <a href="{{ route('order.details', $order['order_number']) }}"
                               title="View Details" class="font14">
-                              View Details <span class="material-symbols-outlined font17">arrow_forward</span>
+                              View Details
                             </a>
                           </div>
                         </div>
@@ -194,9 +194,11 @@
         <div id="newHelp" class="d-flex flex-column overflow-hidden flex-grow-1">
           <form id="helpForm" class="allForm d-flex flex-column overflow-hidden flex-grow-1">
             @csrf
-            <div class="modal-body flow-rootX2">
-              <div class="form-element form-textarea mb-2">
-                <label for="help_text" class="form-label">Reason for Request</label>
+            <div class="modal-body">
+
+
+              <div class="form-element form-textarea mt-3">
+                <label for="help_text" class="form-label font13 fw-semibold text-dark mb-2">Reason for Request</label>
                 <textarea id="help_text" name="help_text" class="form-field form-control" rows="4"
                   placeholder="Write your cancellation or return reason here..."></textarea>
                 <input type="hidden" name="order_type" id="order_type" value="">
@@ -209,13 +211,18 @@
             </div>
           </form>
         </div>
-        <div id="alreadyHelp" style="display: none" class="modal-body">
-          <div class="p-3 rounded border" style="background: #fffaf4; border-color: rgba(236, 97, 0, 0.2) !important; border-radius: 5px !important;">
-            <h5 class="fw-bold font16 mb-3 text-dark">Previous Request Status</h5>
-            <p class="font14 mb-1"><strong>Request Type:</strong> <span id="userRequest"></span></p>
-            <p class="font14 mb-1"><strong>Your Reason:</strong> <span id="userReason"></span></p>
-            <p class="font14 mb-1"><strong>Current Status:</strong> <span id="adminStatus" class="badge bg-warning text-dark"></span></p>
-            <p class="font14 mb-0"><strong>Response:</strong> <span id="adminResponse"></span></p>
+        <div id="alreadyHelp" style="display: none" class="flex-column overflow-hidden flex-grow-1">
+          <div class="modal-body">
+            <div class="p-3 rounded border" style="background: #fffaf4; border-color: rgba(236, 97, 0, 0.2) !important; border-radius: 5px !important;">
+              <h5 class="fw-bold font16 mb-3 text-dark">Previous Request Status</h5>
+              <p class="font14 mb-1"><strong>Request Type:</strong> <span id="userRequest"></span></p>
+              <p class="font14 mb-1"><strong>Your Reason:</strong> <span id="userReason"></span></p>
+              <p class="font14 mb-1"><strong>Current Status:</strong> <span id="adminStatus" class="badge bg-warning text-dark"></span></p>
+              <p class="font14 mb-0"><strong>Response:</strong> <span id="adminResponse"></span></p>
+            </div>
+          </div>
+          <div class="modal-footer review-modal-actions d-flex align-items-center gap-2">
+            <button type="button" class="btn modal-cancel-btn w-100" data-bs-dismiss="modal">Close</button>
           </div>
         </div>
       </div>
@@ -479,6 +486,18 @@
     });
 
     function needHelp(id, type) {
+      const helpModalEl = document.getElementById('HelpModal');
+      const helpModal = bootstrap.Modal.getOrCreateInstance(helpModalEl);
+
+      // Prepare & open modal immediately (0ms perceived delay)
+      $('#help_title').text(type);
+      $('#order_type').val(id + '_' + type);
+      $('#help_text').val('');
+      $('#help-error-container').empty();
+      $('#newHelp').show();
+      $('#alreadyHelp').hide();
+      helpModal.show();
+
       $.ajax({
         url: '{{ route('order.return') }}',
         type: 'POST',
@@ -487,25 +506,18 @@
           value: id
         },
         success: function(response) {
-          if (response.success) {
-            if (!response.current_status) {
-              $('#order_type').val(id + '_' + type);
-              $('#newHelp').show();
-              $('#alreadyHelp').hide();
-            } else {
-              $('#userRequest').text(response.type);
-              $('#userReason').text(response.user_reason);
-              $('#adminStatus').text(response.current_status);
-              $('#adminResponse').text(response.response);
-              $('#alreadyHelp').show();
-              $('#newHelp').hide();
-            }
-            $('#help_title').text(type);
-            $('#HelpModal').modal('show');
+          if (response && response.success && response.current_status) {
+            $('#userRequest').text(response.type || '');
+            $('#userReason').text(response.user_reason || '');
+            $('#adminStatus').text(response.current_status || '');
+            $('#adminResponse').text(response.response || 'Pending review');
+            $('#newHelp').hide();
+            $('#alreadyHelp').css('display', 'flex');
           }
         },
-        error: function() {
-          iziNotify("Error!", error.responseJSON.message, "error");
+        error: function(xhr) {
+          const msg = xhr?.responseJSON?.message || 'Unable to check previous request status.';
+          iziNotify("Error!", msg, "error");
         }
       });
     }
